@@ -29,6 +29,9 @@ Find ways the change leaves stored or shared state wrong.
   caches, and memoized values that stay stale after the change.
 - Reversal paths: cancel, refund, delete, undo, and rollback leaving orphans or
   double counts.
+- Silent wrong state: an upstream read that fails, times out or returns changed
+  data, after which the code keeps going with an empty, stale or defaulted
+  value and shows or saves it as if it were real.
 
 ## 2. Contracts, compatibility, and deploy skew
 
