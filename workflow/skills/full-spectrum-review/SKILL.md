@@ -1,6 +1,6 @@
 ---
 name: full-spectrum-review
-description: Sweep a committed change with six fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. Use when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner, outer, or delivery gates.
+description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. Use when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner, outer, or delivery gates.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -8,7 +8,7 @@ metadata:
 # Full Spectrum Review
 
 A general-purpose review tends to find the same obvious issues every time and
-miss whole classes of bugs. This sweep spreads coverage on purpose: six agents
+miss whole classes of bugs. This sweep spreads coverage on purpose: seven agents
 each investigate one bug family from `lenses.md` in depth, then one fresh
 verifier confirms or refutes what they found, using disposable probes where
 source alone cannot settle a candidate.
@@ -56,11 +56,11 @@ new operator selection. Anything beyond that stays gated by `KERNEL.md`.
   acceptance. Leave out prior review findings and verdicts.
 
 Keep source, repository, and tracker state read-only throughout. Default to all
-six lenses; the operator may select a subset or add one. A repository may add
+seven lenses; the operator may select a subset or add one. A repository may add
 lenses through its adapter or review guidance; include them only when the
 operator or adapter selects them.
 
-Run one target at a time on a machine. A target already runs six agents in
+Run one target at a time on a machine. A target already runs seven agents in
 parallel and then a verifier that runs tests; overlapping targets overload a
 workstation. Queue further targets. The driver refuses to launch while another
 target holds its lock; the operator may give a run its own `FSR_LOCK` path to
@@ -239,15 +239,15 @@ a new prompt for the matching lens in `lenses.md`.
 
 ## Cost
 
-- Seven fresh agent runs per target by default (six lenses and the verifier),
+- Eight fresh agent runs per target by default (seven lenses and the verifier),
   at the selected effort, plus the verifier's focused tests.
 - At xhigh effort a target takes about ten minutes, longer under load.
-- Six parallel agents and a test-running verifier load a workstation heavily,
+- Seven parallel agents and a test-running verifier load a workstation heavily,
   which is why targets run one at a time.
 
 ## Credit
 
 Adapted from Bryan Walsh's `full-spectrum-review` skill (shared Nov 3, 2026)
 and risk grid (Oct 15, 2026). `lenses.md` is his text except one added lens 6
-prompt; `risk-grid.md` is his text. The CLI runner, routes, verifier probe and
-post-check rules were added here.
+prompt and an added lens 7 (shape); `risk-grid.md` is his text. The CLI
+runner, routes, verifier probe and post-check rules were added here.

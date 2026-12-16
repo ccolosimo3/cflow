@@ -32,4 +32,5 @@ SOFTWARE.
 
 The `full-spectrum-review` skill is adapted from Bryan Walsh's skill of the
 same name. Its `lenses.md`, `risk-grid.md` and `agents/openai.yaml` are his
-text, except one prompt added to lens 6 in `lenses.md`.
+text, except one prompt added to lens 6, plus lens 7 (shape), both added
+here, in `lenses.md`, and the lens count in `agents/openai.yaml`.

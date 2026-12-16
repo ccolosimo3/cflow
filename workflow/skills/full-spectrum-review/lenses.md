@@ -137,3 +137,27 @@ Find what is missing or wrong in meaning, which a line-by-line read misses.
   right type, shadowed names, and dead branches.
 - Stale comments, docs, and setup instructions that the change makes false, and
   leftover scaffolding from earlier iterations.
+
+## 7. Shape: built the right way, and why
+
+Judge whether the change has the right shape, not only whether it works.
+
+- Owner: does each behavior live in the existing owner that should hold it, or
+  did the change add a parallel path, wrapper or second source of truth?
+- Minimum-sufficient: is there machinery, state, configuration or abstraction
+  that no current requirement, observed failure or second real consumer
+  justifies? What could be deleted without losing accepted behavior?
+- Reuse: did it re-implement something an existing component, hook, store or
+  helper already does?
+- Residue: leftover iteration artifacts such as superseded branches of logic,
+  temporary flags, dead parameters, comments describing history, or tests for
+  paths that no longer exist.
+- Proof shape: do the tests protect durable behavior at a real boundary, or do
+  they mirror the implementation and break on refactor?
+- Why: for each load-bearing design choice, state the reason the code or spec
+  gives, and whether a simpler alternative would meet the same acceptance. Name
+  that alternative concretely.
+
+Report shape findings with a concrete simpler alternative and what it would
+remove. A candidate needs a supported consequence (maintenance cost, regression
+risk, review load), not preference.

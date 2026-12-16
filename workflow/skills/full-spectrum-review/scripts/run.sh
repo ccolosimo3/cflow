@@ -23,7 +23,7 @@ Options
   -o DIR     output folder; pass the same one to every stage
              (default: ${TMPDIR:-/tmp}/full-spectrum-review/<id>-<first 12 of tip>)
   -l LIST    space-separated lenses: numbers from lenses.md and/or extra lens files
-             (default: "1 2 3 4 5 6")
+             (default: "1 2 3 4 5 6 7")
   -s MODE    verifier sandbox (default: workspace-write); lens agents always run read-only
   -c K=V     extra Codex config override (Codex launches only), repeatable, for example -c 'service_tier="fast"'
   -p         prepare prompts only and launch nothing (native-agent route); use with lenses or verify
@@ -48,7 +48,7 @@ case ${1:-} in
   *) usage >&2; exit 64 ;;
 esac
 
-MODEL='' EFFORT='' OUT='' LENSES='1 2 3 4 5 6' VSANDBOX=workspace-write PREPARE=0 PROFILES=''
+MODEL='' EFFORT='' OUT='' LENSES='1 2 3 4 5 6 7' VSANDBOX=workspace-write PREPARE=0 PROFILES=''
 EXTRA=()
 while getopts 'm:e:L:o:l:s:c:ph' opt; do
   case $opt in
