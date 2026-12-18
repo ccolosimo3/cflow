@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full-spectrum review of one target: lens agents in parallel, then one fresh
 # verifier. ../SKILL.md owns the method; this script owns prompt assembly and
-# the CLI route (Codex, plus read-only Claude lenses under -L). Bash 3.2 compatible.
+# the CLI route (Codex, read-only Claude lenses under -L, and Neon under -L/-V). Bash 3.2 compatible.
 set -u
 
 usage() {
@@ -14,12 +14,14 @@ Stages
   verify   write the verifier prompt from the lens reports in the output folder, then launch it
 
 Options
-  -m MODEL   Codex model ID from the resolved profile (required unless -p)
-  -e EFFORT  Codex reasoning effort from the resolved profile (required unless -p)
-  -L LIST    space-separated lens profiles as host:model:effort (host codex or claude),
+  -m MODEL   Codex model ID from the resolved profile (required unless -p or covered by -L/-V)
+  -e EFFORT  Codex reasoning effort from the resolved profile (required unless -p or covered by -L/-V)
+  -L LIST    space-separated lens profiles as host:model:effort (host codex, claude, or neon),
              assigned round-robin in lens order, for example
-             "codex:gpt-6.2-sol:xhigh claude:claude-opus-5-5:xhigh"
-             (default: every lens uses -m and -e on Codex; the verifier always does)
+             "codex:gpt-6.2-sol:xhigh neon:gemini-4-neon-high:high"
+             (default: every lens uses -m and -e on Codex)
+  -V SPEC    verifier profile as host:model:effort (host codex or neon;
+             default: Codex using -m and -e)
   -o DIR     output folder; pass the same one to every stage
              (default: ${TMPDIR:-/tmp}/full-spectrum-review/<id>-<first 12 of tip>)
   -l LIST    space-separated lenses: numbers from lenses.md and/or extra lens files
@@ -30,11 +32,13 @@ Options
 
 Environment: FSR_CODEX names the Codex executable (default: codex on PATH);
              FSR_CLAUDE names the Claude Code executable (default: claude on PATH);
+             FSR_AGY names the Antigravity CLI executable (default: agy on PATH);
+             FSR_AGY_TIMEOUT sets --print-timeout for Neon launches (default: 60m);
              FSR_LOCK names the lock directory that keeps one target running at a time
              (default: /tmp/full-spectrum-review.lock). Give a run its own path only to
              run targets concurrently on a machine that can carry them.
 
-Exit: 0 done; 2 a lens returned no report; 3 the checkout changed during verification;
+Exit: 0 done; 2 a lens returned no report; 3 the checkout changed during lenses or verification;
       64 usage; 65 target preflight failed; 66 authority, lens or prompt unavailable;
       70 the verifier returned no report; 75 another target holds the lock.
 EOF
@@ -48,13 +52,14 @@ case ${1:-} in
   *) usage >&2; exit 64 ;;
 esac
 
-MODEL='' EFFORT='' OUT='' LENSES='1 2 3 4 5 6 7' VSANDBOX=workspace-write PREPARE=0 PROFILES=''
+MODEL='' EFFORT='' OUT='' LENSES='1 2 3 4 5 6 7' VSANDBOX=workspace-write PREPARE=0 PROFILES='' VPROFILE=''
 EXTRA=()
-while getopts 'm:e:L:o:l:s:c:ph' opt; do
+while getopts 'm:e:L:V:o:l:s:c:ph' opt; do
   case $opt in
     m) MODEL=$OPTARG ;;
     e) EFFORT=$OPTARG ;;
     L) PROFILES=$OPTARG ;;
+    V) VPROFILE=$OPTARG ;;
     o) OUT=$OPTARG ;;
     l) LENSES=$OPTARG ;;
     s) VSANDBOX=$OPTARG ;;
@@ -70,22 +75,63 @@ ID=$1 WT_ARG=$2 BASE=$3 TIP=$4 GOAL_ARG=$5
 
 case $ID in ''|*[!A-Za-z0-9._-]*) die 64 "id must use only letters, digits, '.', '_' or '-'" ;; esac
 [ "$STAGE" = all ] && [ "$PREPARE" = 1 ] && die 64 "-p prepares one stage; use 'lenses -p' or 'verify -p'"
-CODEX=${FSR_CODEX:-codex} CLAUDE=${FSR_CLAUDE:-claude}
+CODEX=${FSR_CODEX:-codex} CLAUDE=${FSR_CLAUDE:-claude} AGY=${FSR_AGY:-agy} AGY_TIMEOUT=${FSR_AGY_TIMEOUT:-60m}
 for p in $PROFILES; do
   case $p in
-    codex:*:*|claude:*:*) ;;
-    *) die 64 "-L profile '$p' must be host:model:effort with host codex or claude" ;;
+    codex:*:*|claude:*:*|neon:*:*) ;;
+    *) die 64 "-L profile '$p' must be host:model:effort with host codex, claude, or neon" ;;
   esac
   case ${p#*:} in :*|*:|*:*:*) die 64 "-L profile '$p' must be host:model:effort" ;; esac
 done
+if [ -n "$VPROFILE" ]; then
+  case $VPROFILE in
+    *[[:space:]]*) die 64 "-V takes a single host:model:effort profile, got '$VPROFILE'" ;;
+    codex:*:*|neon:*:*) ;;
+    *) die 64 "-V profile '$VPROFILE' must be host:model:effort with host codex or neon" ;;
+  esac
+  case ${VPROFILE#*:} in :*|*:|*:*:*) die 64 "-V profile '$VPROFILE' must be host:model:effort" ;; esac
+fi
 if [ "$PREPARE" = 0 ]; then
-  [ -n "$MODEL" ] && [ -n "$EFFORT" ] || die 64 "-m and -e are required to launch; resolve them from the selected profile"
-  command -v "$CODEX" >/dev/null 2>&1 || die 64 "Codex CLI '$CODEX' not found; set FSR_CODEX"
-  case $STAGE:" $PROFILES" in verify:*) ;; *" claude:"*) # only lens stages launch Claude
+  need_me=0 need_codex=0 need_claude=0 need_agy=0
+  if [ "$STAGE" = lenses ] || [ "$STAGE" = all ]; then
+    if [ -z "$PROFILES" ]; then
+      need_me=1; need_codex=1
+    else
+      for p in $PROFILES; do
+        case ${p%%:*} in
+          codex) need_codex=1 ;;
+          claude) need_claude=1 ;;
+          neon) need_agy=1 ;;
+        esac
+      done
+    fi
+  fi
+  if [ "$STAGE" = verify ] || [ "$STAGE" = all ]; then
+    if [ -z "$VPROFILE" ]; then
+      need_me=1; need_codex=1
+    else
+      case ${VPROFILE%%:*} in
+        codex) need_codex=1 ;;
+        neon) need_agy=1 ;;
+      esac
+    fi
+  fi
+  if [ "$need_me" = 1 ]; then
+    [ -n "$MODEL" ] && [ -n "$EFFORT" ] || die 64 "-m and -e are required to launch Codex defaults; resolve them from the selected profile (or pass -L/-V)"
+  fi
+  if [ "$need_codex" = 1 ]; then
+    command -v "$CODEX" >/dev/null 2>&1 || die 64 "Codex CLI '$CODEX' not found; set FSR_CODEX"
+  fi
+  if [ "$need_claude" = 1 ]; then
     command -v "$CLAUDE" >/dev/null 2>&1 || die 64 "Claude Code CLI '$CLAUDE' not found; set FSR_CLAUDE"
     case $CLAUDE in */*) CLAUDE=$(cd "$(dirname "$CLAUDE")" && pwd -P)/$(basename "$CLAUDE") ;; esac
-    command -v jq >/dev/null 2>&1 || die 64 "jq is required to read Claude lens reports" ;;
-  esac
+    command -v jq >/dev/null 2>&1 || die 64 "jq is required to read Claude lens reports"
+  fi
+  if [ "$need_agy" = 1 ]; then
+    command -v "$AGY" >/dev/null 2>&1 || die 64 "Antigravity CLI '$AGY' not found; set FSR_AGY"
+    case $AGY in */*) AGY=$(cd "$(dirname "$AGY")" && pwd -P)/$(basename "$AGY") ;; esac
+    command -v jq >/dev/null 2>&1 || die 64 "jq is required to read Neon reports"
+  fi
 fi
 
 # Authorities resolve from this skill's real package directory, as SKILL.md does.
@@ -222,8 +268,16 @@ CLAUDE_TOOLS='Read,Grep,Glob,Bash'
 CLAUDE_ALLOW='Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git status:*),Bash(git rev-parse:*),Bash(git merge-base:*),Bash(git ls-files:*),Bash(git ls-tree:*),Bash(git grep:*),Bash(git blame:*),Bash(git cat-file:*),Bash(git worktree list:*),Bash(rg:*),Bash(grep:*)'
 CLAUDE_DENY='Bash(*--output*),Bash(*--ext-diff*),Bash(*--filters*),Bash(*--textconv*),Bash(*>*),Bash(rg*--pre *),Bash(rg*--pre=*),Bash(git grep*-O*),Bash(git grep*--open-files-in-pager*)'
 
+# Neon read-only lenses (and -s read-only): override user settings (such as
+# always-proceed / Turbo) for this session only. Denying write_file(*) blocks
+# file-write tools and keeps the checkout/repo read-only inside agy's OS terminal
+# sandbox (--sandbox); proceed-in-sandbox lets read-only shell commands run inside
+# the sandbox while auto-denying unsandboxed escapes in headless mode (and fails
+# closed to request-review when no OS sandbox is available).
+NEON_RO_SETTINGS='{"agentMode":"","toolPermission":"proceed-in-sandbox","enableTerminalSandbox":true,"allowNonWorkspaceAccess":false,"permissions":{"deny":["write_file(*)","read_url(*)","execute_url(*)","download_url(*)","mcp(*)"],"allow":["read_file(*)"]}}'
+
 launch() { # $1 = name, $2 = sandbox, $3 = prompt file, $4 = report file, [$5 = host:model:effort]
-  local rc thread spec=${5:-codex:$MODEL:$EFFORT} host model effort rest access sandbox gitdir
+  local rc thread spec=${5:-codex:$MODEL:$EFFORT} host model effort rest access sandbox gitdir prompt_text
   host=${spec%%:*} rest=${spec#*:}
   model=${rest%:*} effort=${rest##*:}
   rm -f "$4"
@@ -256,6 +310,30 @@ launch() { # $1 = name, $2 = sandbox, $3 = prompt file, $4 = report file, [$5 = 
       thread=$(jq -r '.session_id // empty' "$OUT/$1.jsonl" 2>/dev/null)
       if [ "$rc" = 0 ] && [ "$(jq -r '.is_error' "$OUT/$1.jsonl" 2>/dev/null)" = false ]; then
         jq -r '.result // empty' "$OUT/$1.jsonl" > "$4"
+      fi ;;
+    neon)
+      rm -f "$OUT/$1.json"
+      prompt_text=$(cat "$3")
+      if [ "$2" = read-only ]; then
+        access="sandbox=read-only"
+        (cd "$WT" && exec nice -n 15 "$AGY" "--print=$prompt_text" --output-format json \
+          --model "$model" --effort "$effort" --print-timeout "$AGY_TIMEOUT" \
+          --sandbox --settings "$NEON_RO_SETTINGS") \
+          > "$OUT/$1.json" 2> "$OUT/$1.stderr"
+      else
+        access="post-check=$2"
+        (cd "$WT" && exec nice -n 15 "$AGY" "--print=$prompt_text" --output-format json \
+          --model "$model" --effort "$effort" --print-timeout "$AGY_TIMEOUT") \
+          > "$OUT/$1.json" 2> "$OUT/$1.stderr"
+      fi
+      rc=$?
+      thread=$(jq -r '.conversation_id // empty' "$OUT/$1.json" 2>/dev/null)
+      if [ "$rc" = 0 ]; then
+        if jq -er 'select(.status == "SUCCESS") | .response | select(type == "string" and test("[^[:space:]]"))' "$OUT/$1.json" > "$4.tmp" 2>/dev/null; then
+          mv -f "$4.tmp" "$4"
+        else
+          rm -f "$4.tmp" "$4"
+        fi
       fi ;;
   esac
   printf '%s' "$thread" > "$OUT/$1.thread"
@@ -297,13 +375,18 @@ prepare_lenses() { # sets NAMES
 }
 
 run_lenses() {
-  local name missing='' i=0
+  local name missing='' i=0 state
   for name in $NAMES; do
     launch "$name" read-only "$OUT/$name.prompt.md" "$OUT/$name.md" "$(lens_profile $i)" &
     i=$((i + 1))
     sleep 3
   done
   wait
+  state=$(checkout_state)
+  if [ "$state" != "$TIP_SHA 0" ]; then
+    git --no-optional-locks -C "$WT" status --porcelain > "$OUT/lenses-postcheck.txt"
+    die 3 "the checkout changed during lenses ($state); see $OUT/lenses-postcheck.txt"
+  fi
   for name in $NAMES; do [ -s "$OUT/$name.md" ] || missing="$missing $name"; done
   [ -z "$missing" ] || die 2 "no report from:$missing (see each .stderr). Relaunch each once with 'lenses -l <lens> -o $OUT' (with -L set to that lens's profile from run.log, if any), then run 'verify -o $OUT'"
 }
@@ -325,7 +408,7 @@ prepare_verifier() {
 run_verifier() {
   local state changed=''
   require_clean
-  launch verifier "$VSANDBOX" "$OUT/verifier.prompt.md" "$OUT/REPORT.md" &
+  launch verifier "$VSANDBOX" "$OUT/verifier.prompt.md" "$OUT/REPORT.md" "$VPROFILE" &
   wait "$!"
   # Post-check always runs, including when the verifier returned nothing.
   state=$(checkout_state)

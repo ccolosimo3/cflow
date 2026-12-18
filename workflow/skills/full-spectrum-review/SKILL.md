@@ -99,11 +99,25 @@ output folder and `-l` for lens selection.
 When the operator selects more than one configured profile, alternate them
 across lenses; differing models often notice different things. The verifier
 keeps the single resolved profile. On the CLI route, pass the lens profiles
-with `-L "host:model:effort ..."` (host `codex` or `claude`), assigned
+with `-L "host:model:effort ..."` (host `codex`, `claude`, or `neon`), assigned
 round-robin in lens order; Claude lenses run through `HOST.local.md`'s Claude
 CLI shape with read-only tools only. Without `-L`, every lens uses `-m` and
 `-e` on Codex. Relaunch a lens with its original profile from `run.log`, passed
 through `-L`.
+
+To drive Neon (Antigravity CLI) on the CLI route, pass `neon:<model>:<effort>`
+in `-L` for lenses and/or `-V host:model:effort` (host `codex` or `neon`;
+default: Codex `-m`/`-e`) for the verifier. Neon runs through `agy
+--print=<prompt> --output-format json --model <model> --effort <effort>
+--print-timeout <timeout>` (`FSR_AGY`, `FSR_AGY_TIMEOUT`, default `60m`),
+writes `<name>.json`, records its `conversation_id` in `<name>.thread`, and
+extracts a non-blank `.response` on `SUCCESS`. Read-only lenses (and `-s
+read-only`) enforce read-only access with `agy --sandbox --settings`
+(`toolPermission: "proceed-in-sandbox"`, `enableTerminalSandbox: true`,
+`allowNonWorkspaceAccess: false`, denying `write_file(*)`, URLs, and `mcp(*)`,
+allowing `read_file(*)`), plus a post-lens checkout cleanliness check; the
+verifier still runs the checkout cleanliness post-check. `-m` and `-e` are
+optional when `-L` and/or `-V` cover every launched stage.
 
 For the native route, `scripts/run.sh lenses -p` writes one
 `lens-<n>.prompt.md` per lens and launches nothing. Give each prompt to one
