@@ -135,9 +135,7 @@ no artifact solely for reporting format.
 
 When `KERNEL.md`'s receipt trigger applies, including to a terminal partial,
 blocked, or abandoned implementation, read `../../references/RECEIPTS.md` and
-project the evidence already gathered above into its self-report, including
-attributed completed reviews; do not rerun or recollect evidence. Keep
-the normal chat completion even when the durable write is skipped.
+append its one line from what you already know.
 
 Do not include findings or an internal ledger. When the operator asks for a PR,
 compose its body from `../../templates/pr-body.md`; pushing, opening/editing the

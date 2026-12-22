@@ -44,5 +44,4 @@ Distinguish what was proved from stronger wrapper, lifecycle, or platform claims
 still unexercised, and carry those limits forward. Continue only when the
 existing grant covers the next phase under `WORKFLOW.md`; an unresolved design
 choice still returns to the operator. When `KERNEL.md`'s receipt trigger applies, read
-`../../references/RECEIPTS.md` and write its best-effort record from evidence
-already gathered.
+`../../references/RECEIPTS.md` and append its one line.

@@ -64,5 +64,4 @@ behavior still unexercised; carry those limits into the next Task.
 Exploration alone grants no production implementation or external mutation.
 Return the result and stop unless `WORKFLOW.md`'s existing end-to-end grant
 already covers the next necessary phase. When `KERNEL.md`'s receipt trigger
-applies, read `../../references/RECEIPTS.md` and write its best-effort record from
-evidence already gathered.
+applies, read `../../references/RECEIPTS.md` and append its one line.
