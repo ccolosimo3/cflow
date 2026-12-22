@@ -201,7 +201,7 @@ OUT=$OUT_DIR
 [ "$GOAL" = "$OUT/GOAL.md" ] || cp "$GOAL" "$OUT/GOAL.md" || die 65 "cannot copy the goal file"
 echo "run.sh: $STAGE $ID $MB...$TIP_SHA -> $OUT" >&2
 
-AUTH="\`$REF/KERNEL.md\`, \`$REF/REVIEW.md\` and \`$REF/TESTING.md\` (and \`$REF/FRONTEND.md\` for UI scope); the repository's instruction chain, including a local adapter in the primary checkout when this worktree lacks one"
+AUTH="read each file in its own call; a combined read over 30,000 characters is cut to a short preview. \`$REF/KERNEL.md\`, \`$REF/REVIEW.md\` and \`$REF/TESTING.md\` (and \`$REF/FRONTEND.md\` for UI scope); the repository's instruction chain, including a local adapter in the primary checkout when this worktree lacks one"
 LEVELS="Rate likelihood and impact with the risk grid's level names, for example Possible × Moderate. Don't score or assign an action; the verifier does"
 SENSITIVE="Name paths in every search; never search, open, or print environment or credential files, data dumps, or paths the repository instructions mark sensitive. Don't read existing PR comments, review threads, or bot reviews"
 
