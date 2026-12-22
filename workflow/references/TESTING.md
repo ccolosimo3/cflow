@@ -102,6 +102,20 @@ new product defect, stop patching the harness and return to the premise and
 minimum proof shape. CI confirms a diagnosed correction; it is not the iterative
 diagnosis loop.
 
+## Prove a timing test before CI
+
+One green run doesn't prove a test that waits, polls, sleeps, or depends on
+timers, dates, random values, shared state or order. When you add or change one,
+run the repository's flake check before handoff. If there is none, run the test
+ten times, then once with the date moved past the next month.
+
+It passes only when every run is green. When one fails, fix the cause, even if a
+rerun passes:
+
+- wait for the result you assert, not for a call, a sleep or "nothing in flight";
+- set the date, and the order of random data, inside the test;
+- never add a retry, a sleep or a longer timeout to get it green.
+
 ## Inclusion disposition
 
 Judge test quality and whether it should ship as separate questions. A valid,
