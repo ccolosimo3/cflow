@@ -1,4 +1,4 @@
-# Agent Workflow V2 Testing Authority
+# cflow Testing Authority
 
 This file owns portable test quality. Repository verification and stack guides
 own commands and concrete harnesses; they may be stricter but cannot make a

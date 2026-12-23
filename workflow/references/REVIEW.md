@@ -1,4 +1,4 @@
-# Agent Workflow V2 Review Authority
+# cflow Review Authority
 
 This file owns certifying review method, handoff semantics, verdicts, and
 same-reviewer convergence. `TESTING.md` owns test quality; `WORKFLOW.md` owns

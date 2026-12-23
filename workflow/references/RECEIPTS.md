@@ -1,4 +1,4 @@
-# Agent Workflow V2 Completion Receipts
+# cflow Completion Receipts
 
 Receipts are an optional private log for spotting trends: which reviews send work
 back, what gets redone, and what wastes time. They aren't acceptance or evidence.

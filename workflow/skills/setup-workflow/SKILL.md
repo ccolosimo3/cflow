@@ -55,9 +55,9 @@ Explain more only when requested or needed for a setup decision.
    help, non-secret authentication/config status, model listing when locally
    available, skill discovery path, fresh launch/resume capability, and
    structured-output flags. Scan every active discovery root for all release
-   skill IDs and legacy V2 Cursor command/plugin registrations. An existing
+   skill IDs and older cflow Cursor command/plugin registrations. An existing
    skill link that resolves to this exact canonical package is reusable. Every
-   legacy V2 Cursor command/plugin registration and any other match blocks
+   older cflow Cursor command/plugin registration and any other match blocks
    ordinary installation; removal or replacement uses only the separately
    approved cutover path. Never print credentials or make a model/provider call
    merely to test setup.
@@ -76,7 +76,7 @@ Explain more only when requested or needed for a setup decision.
    Check the selected agent's effective skill-tool settings and permissions;
    catalog discovery and on-demand body loading are separate from kernel startup.
    For Cursor, inspect native `~/.agents/skills/` discovery,
-   `~/.cursor/rules/`, and any legacy V2 command/plugin registrations. Check for
+   `~/.cursor/rules/`, and any older cflow command/plugin registrations. Check for
    the direct `cursor-agent` binary before invoking the
    Desktop `cursor agent` wrapper because the wrapper may install it.
 3. Record exact confirmed commands and values in the host adapter. Do not invent
@@ -115,7 +115,7 @@ Explain more only when requested or needed for a setup decision.
    after `AGENTS.override.md` precedence, Claude Code's global `CLAUDE.md`
    import, a rendered user-level Cursor rule from the packaged template, or
    an absolute kernel path in OpenCode's global JSON/JSONC `instructions` list.
-   OpenCode does not import paths mentioned in `AGENTS.md`; replace an old V2
+   OpenCode does not import paths mentioned in `AGENTS.md`; replace an old
    read-pointer with the native route, preserving unrelated entries and guidance
    and avoiding duplicate kernel loads. On-demand mode leaves those owners
    untouched. Preserve unrelated global instructions and block if always-on
@@ -190,11 +190,11 @@ smoke calls as part of this check.
 An audit rechecks installed versions, command shapes, activation mode, receipt
 store configuration/access, any recorded kernel owner and scope, package
 discovery, and adapter references, then proposes only stale fields. Switching
-activation mode previews and adds or removes only V2's persistent kernel routes
+activation mode previews and adds or removes only its own persistent kernel routes
 and updates the matching activation and per-host kernel records in
-`HOST.local.md`. Uninstall first previews and then removes only V2-created kernel
-routes, skill registrations and discovery links, legacy V2 Cursor command/plugin
-registrations, and the V2 host adapter after approval. Preserve the receipt
+`HOST.local.md`. Uninstall first previews and then removes only setup-created kernel
+routes, skill registrations and discovery links, older cflow Cursor command/plugin
+registrations, and the host adapter after approval. Preserve the receipt
 store and records unless their deletion is separately requested, plus the
 central checkout unless its deletion is separately requested, repositories,
 credentials, unrelated host configuration, and other skills/plugins.

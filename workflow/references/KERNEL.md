@@ -1,6 +1,6 @@
-# Agent Workflow V2 Portable Kernel
+# cflow Portable Kernel
 
-This is the normative runtime floor for V2 skills. Repo and host adapters may add
+This is the normative runtime floor for cflow skills. Repo and host adapters may add
 facts or stricter limits; they cannot widen its authority, approval, independence,
 or review requirements.
 

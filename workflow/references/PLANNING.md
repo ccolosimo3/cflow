@@ -1,4 +1,4 @@
-# Agent Workflow V2 Planning Authority
+# cflow Planning Authority
 
 This file owns shared planning quality and artifact policy. `WORKFLOW.md` owns
 phase selection and handoffs; each phase skill owns its inputs, process, and result.

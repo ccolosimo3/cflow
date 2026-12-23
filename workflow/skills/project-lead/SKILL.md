@@ -20,11 +20,11 @@ Before substantive work, read these files completely relative to this skill:
 - `../../references/WORKFLOW.md`
 - `../../references/PLANNING.md`
 
-If any file cannot be resolved, stop and report that V2 is incomplete. Do not
+If any file cannot be resolved, stop and report that cflow is incomplete. Do not
 fall back to partial legacy or improvised semantics.
 
 Then read the repository's instruction chain and any declared repo adapter. Repo
-facts may narrow execution but cannot widen the V2 kernel's approval or review
+facts may narrow execution but cannot widen the kernel's approval or review
 requirements.
 
 ## Lead the work

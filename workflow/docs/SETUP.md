@@ -1,6 +1,6 @@
 # Setup and host configuration
 
-Agent Workflow V2 uses one canonical local checkout with shared references.
+cflow uses one canonical local checkout with shared references.
 Installations register entrypoints through host discovery or configured package
 paths; do not maintain copied skill trees. Before replacing an existing
 workflow, stage and validate this package without changing active discovery.
@@ -24,13 +24,13 @@ Setup ends with a concise summary, one example request, and any restart instruct
 
 - **On-demand** is the recommended trial mode. Register the same skills,
   including automatic advisory and user-facing discovery, but leave
-  each host's global kernel owner untouched. V2 loads only when a matching skill
+  each host's global kernel owner untouched. cflow loads only when a matching skill
   is selected by clear ordinary language or explicit invocation; unrelated tasks
   use the host's existing behavior.
 - **Always-on** is the daily-driver mode. It uses the same package and
   entrypoints, plus one persistent host route to `references/KERNEL.md`.
 
-Changing modes adds or removes only V2-owned persistent routes and updates the
+Changing modes adds or removes only its own persistent routes and updates the
 matching activation/kernel records in `HOST.local.md`. It does not reinstall the
 package, change other preferences, or alter repository adapters.
 
@@ -67,8 +67,8 @@ until the active installation is ready to switch.
 ## Host registration
 
 Before writing, scan every selected host's discovery roots for all release skill
-IDs and legacy V2 Cursor command/plugin registrations. An existing skill link
-that resolves to this exact canonical package is reusable. Every legacy V2
+IDs and older cflow Cursor command/plugin registrations. An existing skill link
+that resolves to this exact canonical package is reusable. Every older cflow
 Cursor command/plugin registration and any other match blocks ordinary
 installation rather than being left to shadow an entrypoint; removal or
 replacement requires the separately approved cutover path.
@@ -86,14 +86,14 @@ surfaces locally.
 - **Codex:** link each package skill into `~/.agents/skills/`. In always-on mode,
   resolve `CODEX_HOME` and its active global instruction owner:
   non-empty `AGENTS.override.md` takes precedence over `AGENTS.md`. Point that
-  exact owner at the central kernel when V2 owns it, or add a thin instruction
+  exact owner at the central kernel when cflow owns it, or add a thin instruction
   to read the kernel without replacing unrelated guidance; block if it cannot
   be composed safely. On-demand mode leaves that owner unchanged. `codex exec
   --json` provides JSONL; `--model`, `--profile`, and `-c key=value`
   provide invocation overrides.
 - **Claude Code:** link the package skills into `~/.claude/skills/`. In
   always-on mode, import the central kernel from `~/.claude/CLAUDE.md`, or point
-  that file at the kernel when V2 owns it; on-demand mode leaves it unchanged.
+  that file at the kernel when cflow owns it; on-demand mode leaves it unchanged.
   Non-interactive runs use `claude -p --output-format json` (or
   `stream-json`), with `--model`, `--effort`, and `--resume` when
   supported.
@@ -118,7 +118,7 @@ surfaces locally.
   `~/.config/opencode/`). Preserve other entries, agent settings, and unrelated
   `AGENTS.md` guidance. A textual instruction to read the kernel is not a host
   import: OpenCode does not automatically expand file references in `AGENTS.md`.
-  Replace an old V2 read-pointer with this native route; avoid a second kernel
+  Replace an old read-pointer with this native route; avoid a second kernel
   copy or import. On-demand installation leaves global instructions unchanged.
   Non-interactive runs use `opencode run --format json`, with `--model`,
   `--variant`, and `--session` when supported.
@@ -181,7 +181,7 @@ path; setup must not fall back to maintained copies.
 Replacing an existing registration is permitted only in a separately approved
 cutover.
 
-Do not bake permission bypasses into V2. The setup agent records the user's
+Do not bake permission bypasses into cflow. The setup agent records the user's
 existing safe mode or asks which documented mode they want; it does not enable a
 more permissive mode implicitly.
 
@@ -192,9 +192,9 @@ needs a location.
 
 Keep project facts in one tracked repository adapter, normally the repo's
 `AGENTS.md` when its hosts support it. Add only a thin native pointer/import for a
-host that does not read that owner directly. Do not copy V2 policy or host/model
+host that does not read that owner directly. Do not copy cflow policy or host/model
 preferences into the repository. The setup agent verifies the selected hosts can
-reach both the repository adapter and central V2 package before declaring setup
+reach both the repository adapter and central package before declaring setup
 complete.
 
 For durable plans, the default is a private `.agent-workflow/plans/` inside the
@@ -302,16 +302,16 @@ layer.
 
 ## Uninstall
 
-Run `setup-workflow` and request uninstall. It previews the exact V2 skill
-registrations/links, legacy V2 Cursor command/plugin registrations, kernel
+Run `setup-workflow` and request uninstall. It previews the exact cflow skill
+registrations/links, older cflow Cursor command/plugin registrations, kernel
 owners/scopes, and host adapter it will remove. After approval it removes only
-those V2-created surfaces. It preserves the canonical checkout unless the
+those surfaces. It preserves the canonical checkout unless the
 operator separately asks to delete it, and never removes host applications,
 credentials, repositories, unrelated skills/configuration, or completion
 receipt data unless that data deletion is separately requested.
 
-To pause V2's always-on kernel routing without uninstalling its skills, switch to
-on-demand mode. Setup previews and removes only V2's persistent kernel routes,
+To pause always-on kernel routing without uninstalling its skills, switch to
+on-demand mode. Setup previews and removes only its persistent kernel routes,
 updates the matching host-adapter records, and leaves automatic and explicit
 skill entrypoints plus the canonical checkout available. Removing skill
 discovery requires uninstalling those host registrations.

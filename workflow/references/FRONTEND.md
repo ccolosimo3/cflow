@@ -1,4 +1,4 @@
-# Agent Workflow V2 Frontend Authority
+# cflow Frontend Authority
 
 Load this file only when the work changes a UI surface. Repository design systems
 own tokens and primitives; this file owns portable review and proof principles.

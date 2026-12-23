@@ -1,4 +1,4 @@
-# Agent Workflow V2 Routing
+# cflow Routing
 
 This file owns phase selection, planner coordination, and shared handoff
 semantics. Phase skills own only their phase-specific work.
@@ -79,7 +79,7 @@ completed gates merely because routing guidance changed.
 
 ## Host and outer-gate policy
 
-Read `HOST.local.md` from the canonical V2 package root when present. It owns
+Read `HOST.local.md` from the canonical package root when present. It owns
 available hosts, named model profiles, workload preferences, and outer routing;
 repository adapters do not.
 Without one, use `selective` outer review and the current host/profile in separate

@@ -1,4 +1,4 @@
-# V2 Pull Request Body
+# Pull Request Body
 
 Write for a teammate who understands the product and repository but has not read
 private plans. Lead with observable behavior and motivation. Keep technical names,
