@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review someone else's pull request through evidence-first discovery, proportionate independent challenge, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
+description: Review someone else's pull request through evidence-first discovery, independent challenge sized to its risk, up to a full sweep, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
 metadata:
   opencode/autoinvoke: true
 ---

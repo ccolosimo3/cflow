@@ -1,32 +1,37 @@
-# Agent Workflow V2
+# cflow package overview
 
-Agent Workflow V2 is a portable, risk-proportionate coding workflow for Codex,
-Claude, Cursor, and OpenCode. It keeps one shared set of planning, testing, and
-review authorities while letting each user choose their hosts, models, and outer
-review policy.
+This folder is the whole package: one shared set of planning, building, testing and
+review rules, and the skills that use them. You choose the apps, the models and how much
+extra review you want. The [front page](../README.md) explains what it does and how to
+start.
 
-The package is installed once at a stable user-level path and exposed through
-each host's skill or command discovery. Users may keep it on-demand or add one
-persistent kernel route for always-on use. Repository adapters keep project
-facts separate from the portable workflow.
+It's installed once, in a place that doesn't move, and each app links to it. Use it only
+when you ask for it, or load its core rules in every session. Project facts stay in each
+project, in a small adapter.
 
 ## Workflow
 
 ```text
-plan -> explore/spike when needed -> spec -> spec review
-     -> implementation -> implementation review -> QA -> final review
-     -> draft PR -> ask who reviews
+plan -> explore or spike, when needed -> spec -> spec review
+     -> build -> inner code review -> outer code review, when there's real risk
+     -> QA -> final review, focused or full
+     -> draft pull request -> a person you pick reviews it
 ```
 
-Planning and implementation normally continue in the same task for a bounded
-item; broader programs can delegate execution. Inner review is part of formal
-spec and implementation completion and always starts fresh. Outer review is
-configurable as `broad`, `selective` (default), or `by-request`. Coworker PR review
-uses `review-pr` and the same canonical review authority with human-facing calibration.
+- **Planning and building** usually stay in the same task. Bigger projects can hand work
+  to other agents.
+- **Inner review** is part of finishing a spec or a build, and always starts fresh.
+- **Outer review** is a second reviewer: `broad`, `selective` (default) or `by-request`.
+- **QA** (`qa`) is a fresh agent that didn't build it, using the finished version. It's
+  sized to the change. `qa` can also check a whole area on its own.
+- **The final review** is one last look at the whole change: focused (`review-delivery`),
+  or full (`full-spectrum-review`) when a mistake could cost people money, data or access,
+  or the change is too big for one reader. It starts by asking for the QA report.
+- **Docs and wording** skip QA and the final review.
+- **Someone else's pull request** goes to `review-pr`, which reviews it alone, with one
+  challenger, or with the full sweep.
 
-Use `qa` to try a change, or a whole area, in the running product. Then finish own work
-with one final review, focused (`review-delivery`) or full (`full-spectrum-review`), as
-`references/WORKFLOW.md` says.
+`references/WORKFLOW.md` owns the details.
 
 ## Package
 
@@ -48,7 +53,7 @@ built and reviewed it, what reviews sent back, and what was redone. Receipts nev
 certify or block work. See `references/RECEIPTS.md`.
 
 Clear ordinary language can select the matching user-facing workflow entrypoint,
-while setup and review-control skills remain explicit/internal. The
+while setup and review-control skills remain explicit/internal.
 `typescript-engineering`, `technical-writing`, `blast-radius`, `how`, `why`, and
 `show-me` may be selected automatically when their narrow descriptions match.
 `bro` and `align` are explicit operator utilities. Use `align` to check the agent's
@@ -82,6 +87,6 @@ An approved replacement cutover points host discovery only to the canonical
 installation. Superseded workflow registrations do not remain active after the
 operator validates and finalizes cutover.
 
-Switching modes changes only V2-owned persistent kernel routes and the matching
+Switching modes changes only cflow's own persistent kernel routes and the matching
 activation/kernel records in `HOST.local.md`. The package, explicit entrypoints,
 other preferences, and repository setup remain in place.
