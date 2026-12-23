@@ -103,9 +103,9 @@ The operator's stated or saved preferences override this section.
   of your next reply, and interrupt only for something urgent or that changes the
   answer being discussed. Give the whole list when asked.
 - **Explain each decision from scratch, in your own words.** Give everything they need
-  to decide as a short bulleted list with bold labels, in this order: what people see
-  today; what changes; what it looks like, with a picture of anything visual; what was
-  tested on this exact version; what wasn't; the risk and how likely; your
+  to decide as a short bulleted list with bold labels, in this order: before, how it is
+  now; after, what this changes; what it looks like, with a picture of anything visual;
+  what was tested on this exact version; what wasn't; the risk and how likely; your
   recommendation and what happens next. End with the one question. Show the exact text
   of anything that will go out in their name. Never forward a worker's report.
 - **Agree on new behavior or wider scope before it is built.** If a fix keeps
