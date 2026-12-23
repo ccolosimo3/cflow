@@ -226,7 +226,8 @@ change it, or skip `qa` by name.
 Neither replaces inner or outer review. Under a `by-request` outer policy, `qa` still
 runs, but the final review waits for the operator to ask.
 
-Fix the problems this change caused, and send fixes back to the same reviewers.
+Fix the problems this change caused, and send fixes back to the same reviewers and `qa`
+agent, who recheck only what the fix touched.
 
 ## Planner ownership and delegation
 

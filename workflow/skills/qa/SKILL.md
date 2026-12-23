@@ -11,12 +11,15 @@ Tests show the code does what its author expected. QA shows what a person gets.
 
 Read `../../references/KERNEL.md` and the repository's setup and device guides.
 Use a fresh agent that didn't build the change, the exact version you'll name, a
-disposable environment this task owns, and test data. If no fresh agent can do it, it
-isn't done: tell the operator.
+disposable environment this task owns, and test data. If no fresh agent can do it, or
+nothing here can run it, say so once and let the operator decide.
 
+- **Match it to the change.** Small and local: what changed and the likeliest ways it
+  could go wrong, then stop. Risky: the whole path people take, with its failures. Skip
+  what the change can't affect and what the tests already prove.
 - **Think about who uses it, and try what they'd do.** The main path, then the ways
-  it would let them down: other screens and text sizes, too much or nothing in it,
-  going back, losing the connection, doing it twice.
+  it would let them down, such as other screens and text sizes, too much or nothing in
+  it, going back, losing the connection, or doing it twice.
 - **With nothing to look at, run the real thing.** Run the job or service on
   realistic data. Stop it partway, run it again, and feed it the failure it's meant
   to survive.

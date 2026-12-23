@@ -63,8 +63,8 @@ Selecting a configured host/profile through operator intent or a selected phase'
 declared routing authorizes that bounded substep: work item, profile, invocation
 count, and return condition. Subscription usage needs no separate approval or
 dollar cap; metered/API-key usage still requires its usage or spend bound.
-Required inner review, one outer selected by policy or the operator, and the one
-final review `WORKFLOW.md` calls for, with their corrections and bounded
+Required inner review, one outer selected by policy or the operator, and the `qa` and
+one final review `WORKFLOW.md` calls for, with their corrections and bounded
 unavailable-reviewer recovery under `REVIEW.md`, are authorized substeps. Extra
 reviews, helper fan-out, unconfigured profile changes, and unrelated paid activity
 remain gated.
