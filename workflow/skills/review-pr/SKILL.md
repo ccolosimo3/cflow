@@ -9,9 +9,9 @@ metadata:
 
 Run the review in this conversation. The invoking agent is the lead reviewer;
 independent helpers challenge evidence but do not own the verdict or final message.
-Keep the invoking host, model, and reasoning/effort for the lead and all helpers
-unless the operator explicitly selects otherwise. Helpers inherit the profile,
-not the lead's conversation history.
+Keep the invoking host, model, and reasoning/effort for the lead and challenger
+unless the operator explicitly selects otherwise; the sweep picks its own. Helpers
+inherit the profile, not the lead's conversation history.
 
 ## Authorities
 
@@ -74,8 +74,9 @@ The lead alone owns checkout changes, GitHub reads, services, dependencies, broa
 gates, candidate validation, and final synthesis. Unassigned helpers stay read-only
 and do not issue verdicts or severity.
 
-If the host cannot run the required challenger or sweep, continue the lead
-review, disclose the degraded topology, and do not claim challenger convergence.
+If the host cannot run the sweep, use the challenger. If it cannot run that either,
+continue the lead review, disclose the degraded topology, and do not claim challenger
+convergence.
 Do not abandon useful code/history evidence or repeatedly retry the same missing
 capability.
 

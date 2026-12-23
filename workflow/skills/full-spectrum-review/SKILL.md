@@ -17,8 +17,9 @@ It is advisory, and does not replace or satisfy inner or outer review. The invok
 agent coordinates and does not judge findings itself.
 
 Use it as the final review `WORKFLOW.md` calls for, as the full size of `review-pr`, or
-when the operator selects it for a committed branch, range, work item, or PR. Do not use
-it for specs or uncommitted work, or because another phase thinks more review might help.
+when the operator selects it for a committed branch, range or work item of our own. Do
+not use it for specs or uncommitted work, or because another phase thinks more review
+might help.
 
 ## Authorities and scope
 
@@ -228,10 +229,8 @@ The report is challenger evidence, never a verdict. Its actions are
 recommendations; the owner of the consuming review validates and calibrates
 every item.
 
-- **`review-pr`:** the sweep takes the place of that skill's challenger. The lead
-  reads the report only after its own blind discovery, then validates each item at
-  the real boundary and assigns the merge action. A verifier probe can serve as the
-  falsifying check when it is decisive.
+- **`review-pr`:** it says when to start the sweep and what to do with the report. A
+  verifier probe can serve as the falsifying check when it is decisive.
 - **`review-delivery`:** give the report to the delivery lead after the blind
   reports on the unchanged candidate are collected. The lead owns the verdict.
 - **Own-work gates:** do not show the sweep to any reviewer's initial blind pass.
