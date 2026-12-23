@@ -1,6 +1,6 @@
 ---
 name: full-spectrum-review
-description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review: use when `WORKFLOW.md` calls for it on risky or very large own work, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner or outer gates.
+description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review. Use when `WORKFLOW.md` calls for it on risky or very large own work, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, or work item; not as a replacement for inner or outer gates. For someone else's PR, use `review-pr`, which runs this when it's needed.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -14,13 +14,11 @@ verifier confirms or refutes what they found, using disposable probes where
 source alone cannot settle a candidate.
 
 It is advisory, and does not replace or satisfy inner or outer review. The invoking
-agent coordinates and does not judge findings itself unless it acts as the verifier
-under Verification.
+agent coordinates and does not judge findings itself.
 
-Use it as the final review `WORKFLOW.md` calls for, or when the operator selects it
-for a committed branch, range, work item, or PR, including a coworker's under
-`review-pr`. Do not use it for specs or uncommitted work, or because another phase
-thinks more review might help.
+Use it as the final review `WORKFLOW.md` calls for, as the full size of `review-pr`, or
+when the operator selects it for a committed branch, range, work item, or PR. Do not use
+it for specs or uncommitted work, or because another phase thinks more review might help.
 
 ## Authorities and scope
 
@@ -34,9 +32,9 @@ repository instructions and the adapter. Resolve profiles through
 `../../HOST.local.md` when present; load `../../references/FRONTEND.md` only
 for UI scope. Stop if an applicable authority is unavailable.
 
-Selection by the operator or `WORKFLOW.md` authorizes a bounded fan-out for each
-named target: one agent per selected lens and one verifier, each launched once, plus
-one recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
+Selection by the operator, `WORKFLOW.md` or `review-pr` authorizes a bounded fan-out
+for each named target: one agent per selected lens and one verifier, each launched
+once, plus one recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
 needs no further approval; metered usage needs its spend bound first. A re-run
 needs a new operator selection. Anything beyond that stays gated by `KERNEL.md`.
 
@@ -186,10 +184,6 @@ out to be a defect or an unauthorized scope change. A residual item that
 would accept an unmitigated fail-open material risk) also gets no score; the
 verifier lists it under Proof with the action `hold`.
 
-When the conversation already has that independence, such as a coworker PR
-with no authorship history here, it may act as the verifier instead of
-launching one; `scripts/run.sh verify -p` still assembles the lens reports.
-
 ## Output
 
 The output folder defaults to
@@ -230,11 +224,10 @@ The report is challenger evidence, never a verdict. Its actions are
 recommendations; the owner of the consuming review validates and calibrates
 every item.
 
-- **`review-pr`:** the lead reads the report after its own blind discovery, as
-  it reads challenger reports, then validates each item at the real boundary
-  and assigns the merge action. A verifier probe can serve as the falsifying
-  check when it is decisive. The sweep adds to that skill's challenger topology
-  and does not replace it.
+- **`review-pr`:** the sweep takes the place of that skill's challenger. The lead
+  reads the report only after its own blind discovery, then validates each item at
+  the real boundary and assigns the merge action. A verifier probe can serve as the
+  falsifying check when it is decisive.
 - **`review-delivery`:** give the report to the delivery lead after the blind
   reports on the unchanged candidate are collected. The lead owns the verdict.
 - **Own-work gates:** do not show the sweep to any reviewer's initial blind pass.
