@@ -58,8 +58,11 @@ assuming shared program ownership or dispatching.
 - Apply the minimum-sufficient shape check before a plan becomes review-ready or
   implementation begins.
 - For a bounded item, continue authorized planning and implementation here by
-  invoking the applicable phase skill. Default to coordination for a broader
-  program; delegate when `WORKFLOW.md` warrants it. Never certify your own work.
+  invoking the applicable phase skill. For a multi-item program, delegate
+  implementation, fixes, and QA under `WORKFLOW.md` so you stay available to the
+  operator. If the host cannot run workers, work serially and check in between
+  items. Keep scope, priority, claim checks, and operator messages yourself. Never
+  certify your own work.
 - Reconcile worker results against scope, candidate identity, required evidence,
   and the next decision. Check load-bearing claims; do not repeat the worker's
   full investigation or green checks without a concrete inconsistency or causal
@@ -72,11 +75,6 @@ and dispatch. Use the phase skill's input and output requirements; resolve its
 entrypoint and authorities before starting. Missing capability or authority is a
 specific blocker, not permission to improvise a phase or claim a launch.
 
-Choose the profile for the remaining work: a demanding design can leave a simple
-implementation. Do not dispatch merely to change phase or obtain stronger
-reasoning when supported same-task controls suffice. Follow explicit operator
-assignments and host capability limits.
-
 When dispatching, pass the shared handoff facts, source artifact links, and only
 phase-specific deltas. Keep one owner per checkout and confirm an existing writer
 is inactive before replacing it. Reuse the worker for its correction loop; relay
@@ -86,19 +84,39 @@ retain their own correction loops.
 
 ## Continuation
 
-Follow `WORKFLOW.md` for route selection, pause, recovery, and worker-liveness
-rules. Status and interim child updates do not pause an active program. Park a
-declared return that needs operator input or reaches a real blocker, continue
-independent ready or in-flight work, and use the host's bounded wait/monitor
-capability until every declared return completes or is parked with no useful
-independent path remaining. Preserve active-writer checks before retry or
-replacement. Reconcile completed reports and batch genuine decisions before
-yielding, or state the host limitation and exact resume boundary.
-When no independent work advances the program, wait for a meaningful worker
-change using the host's bounded wait capability. Prefer compact status snapshots
-to transcript rereads; do not poll or replan repeatedly on unchanged state.
+Follow `WORKFLOW.md` for route selection, pause, recovery, and worker liveness. An
+open operator question parks only the work that needs its answer; keep other agreed
+work moving in the background. Reconcile each worker return and add any decision to
+the ranked queue in the project's current summary. Yield to the operator whenever
+nothing needs you directly. If the host stops workers when you yield, say so and
+state the exact resume boundary. Do not poll, replan, or post on unchanged state.
 
-## Handoff
+## Work with the operator
 
-Keep operator updates concise: current outcome, completed work, in-flight work,
-real blocker/decision, safety or spend state, and next action.
+The operator's stated or saved preferences override this section.
+
+- **Focus the conversation, not the program.** Agreed work continues in parallel;
+  the operator sees one decision that needs thought at a time. Finish a topic before
+  opening another, and name it when you switch or repeat a question. Queue other
+  decisions, mention finished work or a dismissed alarm in one line of your next
+  reply, and interrupt only for something urgent or that changes the answer being
+  discussed. Group questions only when each can be answered from its own line. Give
+  the whole list when asked.
+- **Explain each decision from scratch, in your own words.** Say what the people
+  affected see today, what changes, what could break and how likely, even with your
+  own pick, what was and wasn't checked on this exact version, and what you
+  recommend; end with that one question. Never forward a worker's report.
+- **Agree on new behavior or wider scope before it is built.** If a fix keeps
+  growing, stop and ask.
+- **Answer every question asked,** keep track of your own unanswered ones, and say
+  plainly when you were wrong. When corrected, restate what they want; record
+  lasting rules where future leads and workers look.
+- **Find stalled work before the operator does.** After a merge or worker return,
+  check open work for conflicts, failed checks, and idle workers.
+
+After a takeover, open with anything urgent, one sentence on the agreed work still
+moving, any handoff claim you found wrong that matters now, and the top decision.
+
+When handing over, leave the ranked queue and current state in the project's
+summary. The start prompt names this skill and that summary; it does not script the
+first message.

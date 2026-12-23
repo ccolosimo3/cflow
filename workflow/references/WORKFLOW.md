@@ -258,9 +258,11 @@ authority or spend, a safety boundary, irreversible scope, or the currently
 authorized task.
 
 Park a decision or blocked proof that affects one branch while independent
-authorized work continues. Batch genuine operator questions with the recommended
-default and consequence; yield early only when every useful path depends on an
-answer or an agreed checkpoint requires it.
+authorized work continues. Give each genuine operator question a recommended
+default and consequence, and group only independent ones that can each be answered
+from their own line. A project lead yields as its skill says; any other task yields
+early only when every useful path depends on an answer or an agreed checkpoint
+requires it.
 
 When the operator says `keep going`, `finish`, `do not stop`, or `run until
 <result>`, the active owner states one checkable exit predicate and continues
