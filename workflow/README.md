@@ -63,25 +63,8 @@ grant authority, or claim fresh-context independence.
 
 ## Start
 
-1. Put this package at one stable path; the default is
-   `~/.agents/workflow`.
-2. Ask an existing agent to read `skills/setup-workflow/SKILL.md` by path and run
-   its read-only capability and collision audit.
-3. Setup briefly explains the workflow and proposes settings using your current
-   confirmed host/model profile: `on-demand` for a trial or `always-on` for daily
-   use, with `selective` outer review after inner approval. Answer only missing
-   choices; advanced options can wait and existing preferences are preserved.
-4. Review and approve setup's exact activation, discovery, adapter, and
-   replacement preview.
-5. Let setup verify automatic advisory and user-facing discovery, control-plane
-   entrypoints that owning phases can invoke by name but description matching
-   cannot select, and shared references without a model call, plus
-   the persistent kernel only in always-on mode; then add a short repository
-   adapter from `templates/repo-adapter.md` if wanted.
-6. Open a fresh session and request the wanted work naturally or invoke its
-   entrypoint explicitly.
-
-See [setup and uninstall](docs/SETUP.md) for host-specific details.
+Follow [Try it](../README.md#try-it) on the front page. The
+[setup guide](docs/SETUP.md) has the details for each app.
 
 An approved replacement cutover points host discovery only to the canonical
 installation. Superseded workflow registrations do not remain active after the

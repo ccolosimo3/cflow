@@ -23,10 +23,10 @@ the package and silently break its shared references.
 Give at most three short sentences, about 60 words, before presenting settings.
 Adapt this example; skip it for returning users and audits:
 
-> Describe what you want; the agent plans as needed, implements, and verifies it.
-> A fresh reviewer checks the work ("inner review"); higher-risk changes can get
-> a second independent check ("outer review"), using the same model if needed.
-> The agent handles corrections and asks you about consequential behavior or scope
+> Describe what you want; the agent plans as needed and builds it. Fresh agents review
+> the code ("inner review", plus an "outer review" when there's real risk), try the
+> finished version ("QA"), and give it a final review, on the same model if needed. The
+> agent fixes what they find and asks you about consequential behavior or scope
 > decisions.
 
 Explain more only when requested or needed for a setup decision.

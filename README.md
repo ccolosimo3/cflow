@@ -26,7 +26,7 @@ flowchart TD
 2. **Build it,** with tests.
 3. **Code review.** A fresh agent that didn't write the code reviews it. When there's real risk, a second one does too.
 4. **QA.** A fresh agent that didn't build it uses the finished version the way people will. A small fix gets a short look, and a risky change gets a thorough one.
-5. **Final review.** One last look at the whole change. It's **full**, with eight agents, when a mistake could cost people money, data or access, or the change is too big for one reader. Otherwise it's **focused,** usually with one. Your agent picks the size and tells you first, because a full one is slower and uses more of your plan.
+5. **Final review.** One last look at the whole change. It's **full**, with eight agents, when a mistake could cost people money, data or access, or the change is too big for one reader. Otherwise it's **focused,** usually with one. Your agent picks the size and tells you first, because a full one is slower and uses more of your subscription.
 6. **Draft pull request.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **A person reviews it.** Your agent asks you who.
 
@@ -64,7 +64,8 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
    git clone https://github.com/ccolosimo3/cflow ~/.agents
    ```
 
-   If you already have a `~/.agents` folder, pick another place.
+   If you already have a `~/.agents` folder, pick another place, and use its path in the
+   commands below.
 2. Tell your agent: "Read `~/.agents/workflow/skills/setup-workflow/SKILL.md` and set this up for me." It shows you every change before making any.
 3. Choose **on-demand** to use it only when you ask, or **always-on** to load its core rules in every session. You can switch later.
 4. Open a new session and ask for something.
