@@ -11,8 +11,8 @@ Tests show the code does what its author expected. QA shows what a person gets.
 
 Read `../../references/KERNEL.md` and the repository's setup and device guides.
 Use a fresh agent that didn't build the change, the exact version you'll name, a
-disposable environment this task owns, and test data. If only the builder can do it,
-say so in the report.
+disposable environment this task owns, and test data. If no fresh agent can do it, it
+isn't done: tell the operator.
 
 - **Think about who uses it, and try what they'd do.** The main path, then the ways
   it would let them down: other screens and text sizes, too much or nothing in it,

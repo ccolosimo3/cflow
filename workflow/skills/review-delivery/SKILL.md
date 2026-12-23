@@ -20,6 +20,9 @@ instructions and its adapter. Resolve profiles through `../../HOST.local.md`
 when present; load `../../references/FRONTEND.md` only for UI scope.
 Stop if an applicable authority is unavailable.
 
+Start from the `qa` report on this version, by an agent that didn't build it. If there
+isn't one, run `qa` first. Give it to the lead after the blind reports.
+
 Use the original goal, non-goals and existing acceptance. Freeze a clean,
 committed candidate and the baseline covering the selected delivery. Derive the
 integration range from repository instructions and reconcile any explicitly

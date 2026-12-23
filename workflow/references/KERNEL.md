@@ -134,10 +134,10 @@ other untracked local configuration.
 
 ## Completion
 
-Report the outcome, changed behavior, verification actually run, intentionally
-unselected or blocked checks, documentation impact, review state, remaining
-operator proof, and any real decision. Keep detailed evidence in its owner rather
-than reprinting it by default.
+Report the outcome, changed behavior, verification actually run, who did the `qa` and
+what they found, intentionally unselected or blocked checks, documentation impact,
+review state, remaining operator proof, and any real decision. Keep detailed evidence
+in its owner rather than reprinting it by default.
 
 When `HOST.local.md` configures a completion receipt store, an implementation,
 Explore, Spike or prototype that ends, finished or not, appends one line to it as

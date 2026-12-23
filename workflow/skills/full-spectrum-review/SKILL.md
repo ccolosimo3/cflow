@@ -47,6 +47,9 @@ needs a new operator selection. Anything beyond that stays gated by `KERNEL.md`.
   read-only commands and follow `review-pr`'s checkout rule: the coordinator
   alone makes the head readable in the clean checkout or a review worktree it
   owns. Every agent reviews the same `git diff <merge-base>...<tip>`.
+- **QA, for our own work:** the `qa` report on this version, by an agent that didn't
+  build it. If there isn't one, run `qa` first. Read it with the sweep's report, and
+  keep it from the lens agents.
 - **Goal:** a file holding the raw goal and acceptance, such as the PR
   description and linked issue acceptance, or the work item's ask and
   acceptance. Leave out prior review findings and verdicts.

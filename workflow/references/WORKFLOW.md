@@ -213,17 +213,18 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
-Finish own work with one final review of the whole, sized by the work. Say which size
-when the item starts, then run it when it's due; the operator can change it.
+Finish own work with `qa`, then one final review of the whole. In `qa`, a fresh agent
+that didn't build it uses the finished version; the builder trying it doesn't count.
+The review is sized by the work. Say which size when the item starts; the operator can
+change it, or skip `qa` by name.
 
 - **Full,** `full-spectrum-review`: a mistake could cost people money, data or access, or
   it's too big for one reader.
-- **None:** only docs, wording, and work nobody would notice.
-- **Focused,** `review-delivery`, after a quick `qa`: everything else, small fixes
-  included.
+- **None,** and no `qa`: only docs, wording, and work nobody would notice.
+- **Focused,** `review-delivery`: everything else, small fixes included.
 
-It never replaces inner or outer review. Under a `by-request` outer policy, it runs only
-when the operator asks.
+Neither replaces inner or outer review. Under a `by-request` outer policy, `qa` still
+runs, but the final review waits for the operator to ask.
 
 Fix the problems this change caused, and send fixes back to the same reviewers.
 
