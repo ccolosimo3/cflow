@@ -17,6 +17,8 @@ or review requirements.
   a summary or another agent's read is not a substitute. Fresh reviewers read
   their own applicable authorities. This does not waive current checkout checks
   or required source and diff inspection.
+- After compaction, reread the active skill, its required files and the current queue
+  from disk before you reply.
 - In a linked worktree missing the root `AGENTS.local.md`, resolve the primary
   checkout with `git worktree list --porcelain` and read its adapter when present.
   Treat it as additive local facts; do not copy or stage it or import
