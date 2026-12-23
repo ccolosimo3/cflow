@@ -190,7 +190,8 @@ more permissive mode implicitly.
 Defer repository storage choices until onboarding is requested or durable planning
 needs a location.
 
-Keep project facts in one tracked repository adapter, normally the repo's
+Keep project facts in one tracked repository adapter (start from
+`../templates/repo-adapter.md`), normally the repo's
 `AGENTS.md` when its hosts support it. Add only a thin native pointer/import for a
 host that does not read that owner directly. Do not copy cflow policy or host/model
 preferences into the repository. The setup agent verifies the selected hosts can
