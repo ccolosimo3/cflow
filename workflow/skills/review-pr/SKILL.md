@@ -49,7 +49,7 @@ decline a full one.
   deployment-topology, or shared tooling boundary. Review directly.
 - **Standard:** everything else. Use one blind challenger.
 
-If compact eligibility is uncertain, use standard.
+When unsure between two sizes, use the larger.
 
 ## Discover and challenge
 
