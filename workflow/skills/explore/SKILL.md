@@ -22,9 +22,10 @@ in `WORKFLOW.md` is present. Otherwise answer the question serially without
 creating an artifact or activating later phases.
 
 State the decision being informed and the evidence that would change it. Inspect
-the current owner, nearest complete patterns, relevant history, and primary
-external sources when facts may have changed. Separate verified capability,
-repository evidence, and design hypotheses.
+the current owner, nearest complete patterns, and relevant history. Then check today's
+date, look up the latest official guidance and how established projects handle it, and
+cite both with dates; recommend an approach only once that evidence supports it.
+Separate verified capability, repository evidence, and design hypotheses.
 
 Compare approaches against the intended behavior under `PLANNING.md`'s grounding
 and scope rule. Surface consequential behavioral tradeoffs alongside the options;
