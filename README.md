@@ -30,7 +30,7 @@ flowchart TD
 6. **Draft pull request.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **A person reviews it.** Your agent asks you who.
 
-What a check finds goes back to be fixed, and the same agent checks the fix. Docs and wording skip QA and the final review. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+What a check finds goes back to be fixed and checked again. Docs and wording skip QA and the final review, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
 
 ## What you can ask for
 
@@ -54,7 +54,7 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 
 - **Clearer decisions.** Your agent brings one at a time, laid out the same way: before, after, what was tested, what wasn't, the risk and what it recommends.
 - **Right-sized final reviews.** Full when a mistake would be costly, focused for the rest.
-- **Built-in QA.** Someone who didn't build it tries it before the final review.
+- **Built-in QA.** A fresh agent that didn't build it tries it before the final review.
 
 ## Try it
 
@@ -69,7 +69,7 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 3. Choose **on-demand** to use it only when you ask, or **always-on** to load its core rules in every session. You can switch later.
 4. Open a new session and ask for something.
 
-**Updating from v2:** run `git -C ~/.agents pull`, then ask your agent to run `setup-workflow` again so it adds the new `qa` skill. Your settings stay as they are.
+**Updating from v2:** run `git -C ~/.agents switch main`, then `git -C ~/.agents pull`. Then ask your agent to run `setup-workflow` again so it adds the new `qa` skill. Your settings stay as they are.
 
 **Going back to v2:** run `git -C ~/.agents switch --detach v2.0.0`, then ask your agent to remove the `qa` skill, which v2 doesn't have.
 

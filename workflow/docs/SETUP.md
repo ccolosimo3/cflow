@@ -67,7 +67,7 @@ until the active installation is ready to switch.
 ## Host registration
 
 Before writing, scan every selected host's discovery roots for all release skill
-IDs and older cflow Cursor command/plugin registrations. An existing skill link
+IDs and older cflow (`agent-workflow-v2`) Cursor command/plugin registrations. An existing skill link
 that resolves to this exact canonical package is reusable. Every older cflow
 Cursor command/plugin registration and any other match blocks ordinary
 installation rather than being left to shadow an entrypoint; removal or
@@ -303,7 +303,7 @@ layer.
 ## Uninstall
 
 Run `setup-workflow` and request uninstall. It previews the exact cflow skill
-registrations/links, older cflow Cursor command/plugin registrations, kernel
+registrations/links, older cflow (`agent-workflow-v2`) Cursor command/plugin registrations, kernel
 owners/scopes, and host adapter it will remove. After approval it removes only
 those surfaces. It preserves the canonical checkout unless the
 operator separately asks to delete it, and never removes host applications,

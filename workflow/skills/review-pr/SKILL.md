@@ -60,7 +60,8 @@ every size, also apply lens 7 of `../full-spectrum-review/lenses.md`: is this th
 simplest complete way to do it here, and does it follow how the repository already works?
 
 For standard work, give the fresh challenger only the checkout, frozen range, raw
-ask/acceptance, authority paths, and any one assigned command. Do not expose lead candidates, clean conclusions, or prior comments. Ask it to return:
+ask/acceptance, authority paths, and any one assigned command. Do not expose lead
+candidates, clean conclusions, or prior comments. Ask it to return:
 
 ```text
 Risk map and paths traced
@@ -87,9 +88,10 @@ item yourself.
 For standard work, after blind discovery, give the same challenger the combined
 candidates and important clean conclusions. Ask it to refute blockers and material
 clean claims at the actual operation boundary, challenge one potentially missed seam,
-and name the narrowest decisive proof for disagreements. Reconcile against the code, history, and real boundary; agreement is not evidence. Continue
-only while an exchange changes a material candidate, counterexample, or proof.
-One unchanged exchange establishes convergence.
+and name the narrowest decisive proof for disagreements. Reconcile against the code,
+history, and real boundary; agreement is not evidence. Continue only while an exchange
+changes a material candidate, counterexample, or proof. One unchanged exchange
+establishes convergence.
 
 Before raising a material defect that would change the recommendation, run the
 smallest practical local check that could falsify it, even when source tracing

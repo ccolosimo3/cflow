@@ -227,7 +227,7 @@ Neither replaces inner or outer review. Under a `by-request` outer policy, `qa` 
 runs, but the final review waits for the operator to ask.
 
 Fix the problems this change caused, and send fixes back to the same reviewers and `qa`
-agent, who recheck only what the fix touched.
+agent, who recheck only what the fix affects.
 
 ## Planner ownership and delegation
 
