@@ -79,8 +79,9 @@ review, disclose the degraded topology, and do not claim challenger convergence.
 Do not abandon useful code/history evidence or repeatedly retry the same missing
 capability.
 
-For full work, start the sweep, then do your own blind discovery while it runs. Open its
-reports only once yours is done, and validate and calibrate every item yourself.
+For full work, finish your own blind discovery before you start the sweep, because its
+reports can arrive in this conversation on their own. Then validate and calibrate every
+item yourself.
 
 For standard work, after blind discovery, give the same challenger the combined
 candidates and important clean conclusions. Ask it to refute blockers and material
