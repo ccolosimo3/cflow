@@ -225,7 +225,7 @@ Choose one policy; it controls frequency, independently of reviewer models:
 | --- | --- |
 | `broad` | Most formal specs and implementations; skips clearly small, well-defined work with straightforward proof and no material risk. Borderline work gets reviewed. |
 | `selective` (default) | Material risk under `WORKFLOW.md`, or an explicit request. |
-| `by-request` | Only on an explicit request, at any risk level. |
+| `by-request` | Only on an explicit request, at any risk level. The final review waits for one too. |
 
 An explicit request works in every mode. Apply the policy separately to spec and
 implementation; their fresh inner reviews remain required. Existing

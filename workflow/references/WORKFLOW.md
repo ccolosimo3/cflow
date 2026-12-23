@@ -28,19 +28,19 @@ The graph is not a mandatory pipeline. Without a clear end-to-end grant, the
 operator selects each substantive phase: explore, spike, spec, or implementation.
 A clear request to implement or own one named work item end-to-end selects the
 minimum necessary route through required preparation, formal spec and its
-declared reviews when the route requires them, implementation, and implementation
-review. It does not select another work item, manufacture explore or spike
-without a positive trigger, authorize a gated action or external publication,
-expand scope, or transfer a product-direction choice to the agent. Broad
-completion language selects this route only when current context identifies one
-work item and completion responsibility; otherwise resolve the context before
-chaining phases.
+declared reviews when the route requires them, implementation, implementation
+review, and the graph's `qa` and final review. It does not select another work
+item, manufacture explore or spike without a positive trigger, authorize a gated
+action or external publication, expand scope, or transfer a product-direction
+choice to the agent. Broad completion language selects this route only when
+current context identifies one work item and completion responsibility;
+otherwise resolve the context before chaining phases.
 
 Selecting formal spec or implementation includes its required inner review as
-that phase's completion gate; do not pause merely to ask whether to start it.
-Once a review gate starts, its same-reviewer correction loop continues
-autonomously until approved, blocked by a material decision, or its bounded retry
-limit is exhausted.
+that phase's completion gate; selecting implementation also includes the `qa` and
+final review below. Do not pause merely to ask whether to start them. Once a
+review gate starts, its same-reviewer correction loop continues autonomously until
+approved, blocked by a material decision, or its bounded retry limit is exhausted.
 
 For one bounded work item, default to planning and implementation in the same
 task through the applicable phase skills. A planning-only request stops at its
@@ -55,7 +55,8 @@ certifying reviewers always start fresh; authors never certify their own work.
 
 - **Fast:** outcome and shape are clear, the change is local and reversible, no
   consequential outer-gate surface is touched, and one focused proof can falsify
-  it. Skip formal explore/spec; implement and use the inner review floor.
+  it. Skip formal explore/spec; implement, use the inner review floor, then `qa` and
+  the final review below.
 - **Standard:** the work needs a durable implementation plan but no unresolved
   architecture bet. Use spec and implementation with their required reviews.
 - **Assured:** consequential risk is present. Use explore or spike only for real
@@ -205,8 +206,19 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
-A `full-spectrum-review` sweep is optional and advisory, selected only by the
-operator. It never replaces inner, outer, or delivery review.
+Finish own work with one final review of the whole, sized by the work. Say which size
+when the item starts, then run it when it's due; the operator can change it.
+
+- **Full,** `full-spectrum-review`: a mistake could cost people money, data or access, or
+  it's too big for one reader.
+- **None:** only docs, wording, and work nobody would notice.
+- **Focused,** `review-delivery`, after a quick `qa`: everything else, small fixes
+  included.
+
+It never replaces inner or outer review. Under a `by-request` outer policy, it runs only
+when the operator asks.
+
+Fix the problems this change caused, and send fixes back to the same reviewers.
 
 ## Planner ownership and delegation
 
@@ -260,9 +272,9 @@ authorized task.
 Park a decision or blocked proof that affects one branch while independent
 authorized work continues. Give each genuine operator question a recommended
 default and consequence, and group only independent ones that can each be answered
-from their own line. A project lead yields as its skill says; any other task yields
-early only when every useful path depends on an answer or an agreed checkpoint
-requires it.
+from their own line. A project lead asks and yields as its skill says; any other
+task yields early only when every useful path depends on an answer or an agreed
+checkpoint requires it.
 
 When the operator says `keep going`, `finish`, `do not stop`, or `run until
 <result>`, the active owner states one checkable exit predicate and continues

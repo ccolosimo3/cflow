@@ -1,6 +1,6 @@
 ---
 name: full-spectrum-review
-description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. Use when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner, outer, or delivery gates.
+description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review: use when `WORKFLOW.md` calls for it on risky or very large own work, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner or outer gates.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -13,15 +13,14 @@ each investigate one bug family from `lenses.md` in depth, then one fresh
 verifier confirms or refutes what they found, using disposable probes where
 source alone cannot settle a candidate.
 
-It is an optional, advisory sweep. It adds no required stage and does not
-replace or satisfy inner, outer, or delivery review. The invoking agent
-coordinates and does not judge findings itself unless it acts as the verifier
+It is advisory, and does not replace or satisfy inner or outer review. The invoking
+agent coordinates and does not judge findings itself unless it acts as the verifier
 under Verification.
 
-Use it when the operator selects it for a committed branch, range, PR, or work
-item, typically after the required gates or as extra challenger evidence for
-`review-pr` or `review-delivery`. Do not use it for specs or uncommitted work,
-as a gate, or because another phase thinks more review might help.
+Use it as the final review `WORKFLOW.md` calls for, or when the operator selects it
+for a committed branch, range, work item, or PR, including a coworker's under
+`review-pr`. Do not use it for specs or uncommitted work, or because another phase
+thinks more review might help.
 
 ## Authorities and scope
 
@@ -35,12 +34,11 @@ repository instructions and the adapter. Resolve profiles through
 `../../HOST.local.md` when present; load `../../references/FRONTEND.md` only
 for UI scope. Stop if an applicable authority is unavailable.
 
-The operator's selection authorizes a bounded fan-out for each named target:
-one agent per selected lens and one verifier, each launched once, plus one
-recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
-needs no further approval; metered usage needs its spend bound first. Another
-phase cannot select this skill on the operator's behalf, and a re-run needs a
-new operator selection. Anything beyond that stays gated by `KERNEL.md`.
+Selection by the operator or `WORKFLOW.md` authorizes a bounded fan-out for each
+named target: one agent per selected lens and one verifier, each launched once, plus
+one recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
+needs no further approval; metered usage needs its spend bound first. A re-run
+needs a new operator selection. Anything beyond that stays gated by `KERNEL.md`.
 
 ## Inputs
 
@@ -239,10 +237,9 @@ every item.
   and does not replace it.
 - **`review-delivery`:** give the report to the delivery lead after the blind
   reports on the unchanged candidate are collected. The lead owns the verdict.
-- **Own-work gates:** the sweep never satisfies inner, outer, or delivery
-  review. Do not show it to any reviewer's initial blind pass. Return confirmed
-  findings to the change's author; fixes follow the ordinary own-work route
-  back to the same reviewers.
+- **Own-work gates:** do not show the sweep to any reviewer's initial blind pass.
+  Return confirmed findings to the change's author; fixes follow the ordinary
+  own-work route back to the same reviewers.
 
 Apply any operator finding-calibration preference before presenting findings.
 The operator may select a re-run of the lenses a fix touches.

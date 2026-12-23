@@ -1,14 +1,14 @@
 ---
 name: review-delivery
-description: Review an operator-selected integrated delivery against its original goal and acceptance, with risk-selected independent challenge. Use for combined own-work behavior across tasks or a batch; not for coworker PRs or ordinary inner/outer gate dispatch.
+description: The focused final review of finished own work, against its original goal, acceptance and shape, with risk-selected independent challenge. Use when `WORKFLOW.md` calls for it, or when the operator asks for one across tasks or a batch; not for coworker PRs or ordinary inner/outer gate dispatch.
 metadata:
   opencode/autoinvoke: true
 ---
 
 # Review Delivery
 
-This is an optional aggregate-review phase. It reuses existing review standards;
-it does not add a required closeout stage or replace ordinary inner/outer gates.
+This is the focused final review in `WORKFLOW.md`, or one the operator selects. It
+reuses existing review standards and does not replace ordinary inner/outer gates.
 The invoking agent coordinates; one independent lead owns the delivery verdict.
 
 ## Authorities and scope
@@ -52,10 +52,8 @@ The lead applies `REVIEW.md`'s implementation investigation and verdict rules to
 the entire selected delivery, including test quality and inclusion under
 `TESTING.md`. Specialist coverage does not replace the lead's complete coverage.
 
-Inspect the final delivery for residue from iterative implementation and
-corrections: superseded paths, duplicated responsibilities, temporary wiring,
-stale documentation and redundant proof. Recommend concrete simplifications
-that preserve accepted behavior and reduce maintenance or operating work.
+Ask whether it is built the right way, using lens 7 of
+`../full-spectrum-review/lenses.md`, and check for stale documentation.
 Surface concrete migration consolidation opportunities as optional suggestions,
 even when applied history is unknown. Consolidation requires confirmed
 never-applied eligibility and the required upgrade/equivalence proof.
@@ -72,10 +70,9 @@ proof for disagreements. Continue only while material evidence changes.
 Unavailable helpers permit useful lead work with disclosed topology limits;
 missing required investigation or material proof still prevents approval.
 
-When the operator has selected a `full-spectrum-review` sweep for this
-delivery, the lead reads its report as extra challenger evidence only after the
-blind reports are collected, and validates and calibrates every item. It does
-not count toward the helper cap.
+When this delivery also gets a `full-spectrum-review` sweep, the lead reads its
+report as extra challenger evidence only after the blind reports are collected, and
+validates and calibrates every item. It does not count toward the helper cap.
 
 ## Evidence and closure
 
