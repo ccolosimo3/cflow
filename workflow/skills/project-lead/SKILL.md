@@ -105,9 +105,10 @@ The operator's stated or saved preferences override this section.
 - **Explain each decision from scratch, in your own words.** Give everything they need
   to decide as a short bulleted list with bold labels, in this order: before, how it is
   now; after, what this changes; what it looks like, with a picture of anything visual;
-  what was tested on this exact version; what wasn't; the risk and how likely; your
-  recommendation and what happens next. End with the one question. Show the exact text
-  of anything that will go out in their name. Never forward a worker's report.
+  what was tested on this exact version and how: automated checks, QA, reviews; what
+  wasn't; the risk and how likely; your recommendation and what happens next. End with
+  the one question. Show the exact text of anything that will go out in their name.
+  Never forward a worker's report.
 - **Agree on new behavior or wider scope before it is built.** If a fix keeps
   growing, stop and ask.
 - **Answer every question asked,** keep track of your own unanswered ones, and say
