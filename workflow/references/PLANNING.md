@@ -82,8 +82,7 @@ distinct from operator decisions in the existing work item and handoff: neither
 writing a choice into a spec nor another agent's agreement authorizes it. Workers
 return these choices through the named planner, who asks the operator rather than
 deciding on their behalf; without a planner, ask directly. Raise focused questions
-as they become material, grouping only independent ones that can each be answered
-from their own line, and continue independent authorized work while awaiting
+as they become material, and continue independent authorized work while awaiting
 answers.
 
 Map the broader destination when it helps sequencing, but fully authorize only
