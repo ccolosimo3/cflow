@@ -6,17 +6,24 @@ semantics. Phase skills own only their phase-specific work.
 ## Available graph
 
 ```text
-plan
+plan                                                                            Issue
   -> explore, when the approach is genuinely open
   -> spike, when one load-bearing bet can be falsified cheaply
   -> spec
   -> inner spec review <-> revision
-  -> outer spec review <-> revision, when selected by policy or request
+  -> outer spec review <-> revision, when selected by policy or request         Shaped
   -> implementation
   -> inner implementation review <-> patch
-  -> outer implementation review <-> patch, when selected by policy or request
-  -> complete
+  -> outer implementation review <-> patch, when selected by policy or request  Built
+  -> qa <-> patch, unless the size below is None
+  -> final review <-> patch, focused or full                                    Proven
+  -> draft pull request, bots answered and checks green                         Ready
+  -> ask the operator who reviews it, then ask that person                      In review
+  -> a person approves it                                                       Approved
 ```
+
+The names on the right are the stage an item has reached once that step is done. Use
+them to say where things stand.
 
 Skill discovery is not phase selection. A clear operator request in ordinary
 language may select the matching user-facing phase; relevance alone may not

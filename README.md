@@ -25,12 +25,16 @@ flowchart TD
     SP <--> SR["Independent<br/>spec review"]
     SR --> I
     I <--> IR["Independent<br/>implementation review"]
+    IR --> Q["QA: use the real thing"]
+    Q --> F["Final review<br/>focused or full"]
+    F --> PR["Draft pull request"]
+    PR --> H["You pick who reviews"]
 ```
 
 Exploration and spikes are optional. Formal specifications and implementation
 include fresh inner review; choose `broad`, `selective` (default), or `by-request`
 for outer review. Clear, local changes can take the Fast route
-without unnecessary planning ceremony.
+without unnecessary planning ceremony, but still get a quick QA and a final review.
 
 One subscription and model can run both review passes in separate fresh contexts.
 Using different hosts or model families is an optional configuration choice.
@@ -47,8 +51,9 @@ Ask for work naturally or invoke a phase directly:
 - **Implement** builds, verifies, and drives the selected work through review.
 - **Review PR** thoroughly reviews someone else's change and calibrates what is
   actually blocking.
-- **Review Delivery** optionally reviews a complete integrated outcome with
-  risk-selected independent challenge, preserving ordinary inner/outer gates.
+- **QA** uses the running product the way people do, on one change or a whole area.
+- **Final review** checks finished work whole, focused (`review-delivery`) or full
+  (`full-spectrum-review`), depending on what a mistake would cost.
 
 Planning and implementation normally share a task; independent reviewers start
 fresh. A planning-only request still stops at planning. Verification is designed

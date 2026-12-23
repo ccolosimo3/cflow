@@ -14,7 +14,8 @@ facts separate from the portable workflow.
 
 ```text
 plan -> explore/spike when needed -> spec -> spec review
-     -> implementation -> implementation review -> complete
+     -> implementation -> implementation review -> QA -> final review
+     -> draft PR -> ask who reviews
 ```
 
 Planning and implementation normally continue in the same task for a bounded
@@ -23,12 +24,9 @@ spec and implementation completion and always starts fresh. Outer review is
 configurable as `broad`, `selective` (default), or `by-request`. Coworker PR review
 uses `review-pr` and the same canonical review authority with human-facing calibration.
 
-Use `review-delivery` for an explicitly selected review of a complete integrated
-delivery, with risk-selected independent challenge. It reuses the same review
-standards and leaves ordinary inner/outer gates intact; it adds no required stage.
-
-Use `full-spectrum-review` for an operator-selected, advisory multi-lens sweep of
-a committed change; it never replaces inner, outer, or delivery review.
+Use `qa` to try a change, or a whole area, in the running product. Then finish own work
+with one final review, focused (`review-delivery`) or full (`full-spectrum-review`), as
+`references/WORKFLOW.md` says.
 
 ## Package
 
