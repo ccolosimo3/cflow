@@ -1,6 +1,6 @@
 ---
 name: setup-workflow
-description: Set up, change, update or remove this workflow. Use when someone shares its link and says "set this up", asks to change how it works ("use high from now on", "stop the extra checks"), or says "update the workflow", "go back to v2" or "remove the workflow"; also when a project needs a place for plans. Not for project work.
+description: Set up, change, update or remove this workflow. Use when someone shares its link and says "set this up", asks to change how it works ("use high from now on", "stop the extra checks", "add Gemini as a reviewer"), or says "update the workflow", "go back to v2" or "remove the workflow"; also when a project needs a place for plans. Not for project work.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -16,9 +16,9 @@ If something blocks you, say in the same plain words what they can click or who 
 
 Find this skill's real folder first if you came through a link. Then read
 `../../docs/SETUP.md` before you touch their computer; it has the steps for each app. If
-you can't run commands on their computer, say: "I can't set this up from here. On your
-computer, open the Claude app's Code tab, or the Codex app, and send me the same message
-there."
+you can't run commands on their computer, or it's a new setup in any other app, say: "I
+can't set this up from here. On your computer, open the Claude app's Code tab, the Codex app
+or OpenCode, and send me the same message there."
 
 ## First time
 
@@ -29,8 +29,7 @@ Read this from a temporary copy, never one in their folder, and delete it when y
 Ask one question at a time, with buttons if the app has them, recommended answer first.
 Start with:
 
-> With this on, I plan a piece of work, do it, and have a second AI with fresh eyes check
-> it before you see it.
+> With this on, I plan your work, do it, and have a second AI check it before you see it.
 >
 > **Shall I use the recommended setup?** That's this app with its usual settings, plus an
 > extra check when a mistake would matter.
@@ -41,19 +40,20 @@ Start with:
 
 | Ask | Answers | Saves |
 |---|---|---|
-| **1 of 3. Which AI do you pay for?** With two, one can check the other's work. | Just this one (recommended) · Claude and ChatGPT · Something else | A host for each one that's on this computer. With two, reviewer choice `prefer-different-host` |
+| **1 of 3. Which AI do you pay for?** With two, one can check the other's work. | Just this one (recommended) · Claude and ChatGPT · Something else | This app. For another, see **Change** after they save |
 | **2 of 3. How hard should I think?** High is slower and uses up your plan faster. | Medium, the usual (recommended) · High | Reasoning level, for helpers and reviewers |
-| **3 of 3. Fresh eyes check everything I make. When do you want an extra check?** | When a mistake would matter (recommended) · Almost always · Only when I ask | Policy `selective`, `broad` or `by-request` |
+| **3 of 3. A second AI checks everything I make. When do you want an extra check?** | When a mistake would matter (recommended) · Almost always · Only when I ask | Policy `selective`, `broad` or `by-request` |
 
 Then show the three answers as a short list, **App**, **Thinking** and **Extra check**,
-and ask **Save it?** If an AI they pay for isn't on this computer, say it can't check
-work until its app is. If they chose "Only when I ask", say that also stops the last look
-at finished work.
+and ask **Save it?** If they chose "Only when I ask", say that also stops the last look at
+finished work.
 
 After their OK, install, save and check it worked. Finish with:
 
-> **You're set.** Start a new chat and ask for something real, like "<a small job that fits
-> the folder they have open>." To change anything later, just tell me.
+> **You're set.** Start a new chat and try something real, like "<a small job that fits the
+> folder they have open>." To change anything, or add ChatGPT or Gemini as a reviewer, tell me.
+
+Leave out the one this app already is.
 
 Whenever they pick High, now or later, and this chat isn't on it, add: "For your own chats,
 pick High in the menu by the message box. I can't change that one."
@@ -62,6 +62,9 @@ pick High in the menu by the message box. I can't change that one."
 
 Change that one setting for every app set up here, then show it as **Before** and **Now**.
 "Only when I ask" also stops the last look at finished work; say so. New chats pick it up.
+
+For ChatGPT, Gemini or Claude as a reviewer or worker, follow `../../docs/OTHER-AIS.md`,
+but only when someone asks.
 
 ## Update
 

@@ -100,6 +100,11 @@ worker, or change review gates. A current-session operator choice wins. If a hos
 select a required profile, report that limitation; inherit a host
 default only when the applicable preference permits it.
 
+Start an agent on this host's own models with its native isolated agents first, and its
+CLI only when those aren't available. In Claude, that means Claude's own subagents in the
+desktop app: fresh, with the model and effort chosen, resumed by message. Start another
+host's agent with its command, as `HOST.local.md` records.
+
 When distinct corrections repeatedly add the same state, coordination, or
 caller workaround, examine their shared assumption before adding another layer.
 Distinguish a design problem from an unsupported obligation, a faulty proof,
@@ -121,9 +126,8 @@ already-selected reviewer and its profile remain unchanged except for
 An explicit inner-review mapping from the actual author's profile takes precedence
 over `inherit`; it selects one fresh reviewer, not an additional review round.
 `Inner review: inherit` means the actual spec author or implementer's host and
-model/effort profile in a fresh context. Prefer that host's native isolated agent;
-use its same-host fresh CLI context when needed. Coworker PR challenger recipes,
-outer-review lists, and coordinator defaults do not select an inner reviewer.
+model/effort profile in a fresh context. Coworker PR challenger recipes, outer-review
+lists, and coordinator defaults do not select an inner reviewer.
 Cross-host inner review requires an explicit inner profile or operator choice.
 
 Outer review does not require a different host, provider, model family, or exact

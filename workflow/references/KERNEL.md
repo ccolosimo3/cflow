@@ -25,9 +25,9 @@ way its reader will. In a code project, `WORKFLOW.md` decides which of these run
   or required source and diff inspection.
 - After compaction, reread the active skill, its required files and the current queue
   from disk before you reply.
-- "Use high from now on", "stop the extra checks", "update the workflow" and "remove the
-  workflow" are about this workflow, unless they mean the project's own. Use
-  `setup-workflow`.
+- "Use high from now on", "stop the extra checks", "add Gemini as a reviewer",
+  "update the workflow" and "remove the workflow" are about this workflow, unless they mean
+  the project's own. Use `setup-workflow`.
 - In a linked worktree missing the root `AGENTS.local.md`, resolve the primary
   checkout with `git worktree list --porcelain` and read its adapter when present.
   Treat it as additive local facts; do not copy or stage it or import

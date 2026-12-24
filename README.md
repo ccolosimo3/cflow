@@ -2,17 +2,17 @@
 
 cflow takes work from an idea to something a person can review: a pull request, a document, a deck or a plan. Your agent plans when the work needs it, has other agents check the result, and comes to you for the decisions that are yours.
 
-It works with Claude Code, Codex, Cursor and OpenCode.
+It works with Claude Code, Codex and OpenCode. Claude Code is the main one.
 
 ## Set it up
 
-On your computer, open the Claude app's **Code** tab, or the Codex app, and send this:
+On your computer, open the Claude app's **Code** tab, the Codex app or OpenCode, and send this:
 
 > Set this up: https://github.com/ccolosimo3/cflow
 
-It asks one question, or a few if you'd rather choose, and does the rest. **Already on v2?** Send the same message. It updates your copy and keeps your settings.
+It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. **Already on v2?** Send the same message. It updates your copy and keeps your settings.
 
-Later, just say what you want: "use high from now on", "stop the extra checks", "update the workflow", "go back to v2" or "remove the workflow".
+Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow", "go back to v2" or "remove the workflow".
 
 *Agents: read [`workflow/skills/setup-workflow/SKILL.md`](workflow/skills/setup-workflow/SKILL.md) in this repository and follow it. On a Mac, if `xcode-select -p` fails, don't run `git`; download the files instead. Don't put a copy in the person's own folder.*
 

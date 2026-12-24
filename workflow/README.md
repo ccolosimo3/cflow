@@ -41,7 +41,8 @@ plan -> explore or spike, when needed -> spec -> spec review
 - `skills/` — natural-language workflow entrypoints, internal review controls,
   compact advisory guidance, and focused explanation utilities;
 - `templates/` — user host and repository adapters plus PR-body shape;
-- `docs/SETUP.md` — the steps agents follow to install, update, and remove it.
+- `docs/SETUP.md` — the steps agents follow to install, update, and remove it;
+- `docs/OTHER-AIS.md` — how agents add ChatGPT, Gemini or Claude as a reviewer or worker.
 - `THIRD_PARTY_NOTICES.md` — attribution for adapted third-party guidance.
 
 Skills resolve shared files relative to this package. Keep one canonical local
