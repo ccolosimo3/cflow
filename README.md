@@ -42,9 +42,9 @@ flowchart TD
 6. **Draft PR.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **Human review.** Your agent asks you who should review it.
 
-What a check finds goes back to be fixed and checked again. Docs, wording and changes nobody would notice skip QA and the final review, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+What a check finds goes back to be fixed and checked again. In a code project, docs, wording and changes nobody would notice skip QA and the final review, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
 
-It works for documents and decks too. They end at a finished draft, with every number, claim and link checked against its source.
+It works for documents and decks too. They get the same reviews and QA, and end at a finished draft, with every number, claim and link checked against its source.
 
 ## What you can ask for
 
@@ -70,7 +70,7 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 - **Code changes get a final review by default.** Before, it ran only when you asked. There are two sizes:
   - **Full:** seven agents each hunt for one kind of problem: data and concurrency, contracts, security, inputs and arithmetic, failures and scale, missed intent, and shape. An eighth then confirms or rejects what they found.
   - **Focused:** usually one agent checks the finished change against what you asked for.
-- **Is it built the right way?** Every final review now judges the shape of the change too: is there a simpler way, does it reuse what's already there, and does it follow how the repository works? Plans already got that question. Now the finished code does as well.
+- **Is it built the right way?** Every final review now judges the shape of the change too: is there a simpler way, does it reuse what's already there, and does it follow how the repository works? Before, plans got that question, and code review only challenged additions that weren't needed.
 - **Better reviews of other people's PRs.** `review-pr` picks its size from the risk, up to the full review, and asks the same questions about shape on every one.
 - **Built-in QA.** A fresh agent uses the finished change before the final review.
 
