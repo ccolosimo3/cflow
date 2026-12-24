@@ -1,6 +1,6 @@
 # cflow
 
-cflow takes work from an idea to something a person can review: a pull request, a document, a deck or a plan. Your agent plans when the work needs it, has other agents check the result, and comes to you for the decisions that are yours.
+cflow takes a change from an idea to a pull request that's ready for a person to review. Your agent plans when the work needs it, has fresh agents review and test the result, and comes to you for the decisions that are yours.
 
 It works with Claude Code, Codex and OpenCode. Claude Code is the main one.
 
@@ -18,9 +18,7 @@ Later, just say what you want: "use high from now on", "stop the extra checks", 
 
 https://github.com/user-attachments/assets/17d30f20-1bba-4534-b3e8-072a9b27b7de
 
-## What happens to your work
-
-Code, documents, decks and campaign plans all take this path. Outside a code project, every number, claim and link is checked against its source, and you get a draft to share instead of a pull request.
+## What happens to your change
 
 ```mermaid
 flowchart TD
@@ -28,23 +26,25 @@ flowchart TD
     B -->|"Yes"| I["Build"]
     B -->|"No"| P["Plan"]
     P --> I
-    I --> R["Review"]
+    I --> R["Code review"]
     R --> Q["QA"]
     Q --> F["Final review"]
-    F --> D["Draft"]
-    D --> H["A person<br/>reviews it"]
-    R -.->|"Docs in a<br/>code project"| D
+    F --> D["Draft PR"]
+    D --> H["Human review"]
+    R -.->|"Docs only"| D
 ```
 
-1. **Plan, if it needs it.** Small, clear work skips this. Otherwise your agent compares approaches, tests a risky assumption, or writes a spec, and a fresh agent, one that hasn't seen the work, reviews the spec.
-2. **Build it.** Code comes with tests.
-3. **Review.** A fresh agent that didn't do the work reviews it. When there's real risk, a second one does too.
+1. **Plan, if it needs it.** Small, clear work skips this. Otherwise your agent compares approaches, tests a risky assumption, or writes a spec. A fresh agent, one that hasn't seen the work, reviews the spec, including whether there's a simpler way to do it.
+2. **Build it,** with tests.
+3. **Code review.** A fresh agent that didn't write the code reviews it. When there's real risk, a second one does too.
 4. **QA.** A fresh agent that didn't build it uses the finished version the way people will. A small fix gets a short look, and a risky change gets a thorough one.
-5. **Final review.** One last look at the whole change. It's **full**, with eight agents, when a mistake could cost people money, data or access, or the change is too big for one reader. Otherwise it's **focused,** usually with one. Your agent picks the size and tells you first, because a full one is slower and uses more of your subscription.
-6. **Draft.** In a code project, your agent opens a draft pull request once you say yes, answers any review bots and gets the checks green. Elsewhere, it hands you the draft.
-7. **A person reviews it.** Your agent asks you who.
+5. **Final review.** One last look at the whole change: does it do what was asked, and is it built the right way? It's **full** when a mistake could cost people money, data or access, or the change is too big for one reader. Otherwise it's **focused.** Your agent picks the size and tells you first, because a full one is slower and uses more of your subscription.
+6. **Draft PR.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
+7. **Human review.** Your agent asks you who should review it.
 
-What a check finds goes back to be fixed and checked again. Docs and wording in a code project, and changes nobody would notice, skip QA and the final review. A document or deck for customers never does. A plain docs fix can skip the review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+What a check finds goes back to be fixed and checked again. Docs, wording and changes nobody would notice skip QA and the final review, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+
+It works for documents and decks too. They end at a finished draft, with every number, claim and link checked against its source.
 
 ## What you can ask for
 
@@ -66,10 +66,22 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 
 ## What's new in v3
 
-- **One-message setup.** Send your agent the link. It asks one question, and an update asks none.
-- **Clearer decisions.** Your agent brings one at a time, laid out the same way: before, after, what was tested, what wasn't, the risk and what it recommends.
-- **Right-sized final reviews.** Full when a mistake would be costly, focused for the rest.
-- **Built-in QA.** A fresh agent that didn't build it tries it before the final review.
+**Reviews**
+- **Code changes get a final review by default.** Before, it ran only when you asked. There are two sizes:
+  - **Full:** seven agents each hunt for one kind of problem: data and concurrency, contracts, security, inputs and arithmetic, failures and scale, missed intent, and shape. An eighth then confirms or rejects what they found.
+  - **Focused:** usually one agent checks the finished change against what you asked for.
+- **Is it built the right way?** Every final review now judges the shape of the change too: is there a simpler way, does it reuse what's already there, and does it follow how the repository works? Plans already got that question. Now the finished code does as well.
+- **Better reviews of other people's PRs.** `review-pr` picks its size from the risk, up to the full review, and asks the same questions about shape on every one.
+- **Built-in QA.** A fresh agent uses the finished change before the final review.
+
+**Planning and building**
+- **Current best practice first.** `explore` checks the latest docs and how established projects do it, and cites them, before it recommends anything.
+- **Fewer flaky tests.** A test that depends on timing, dates or order has to prove itself before it reaches CI.
+
+**Working with you**
+- **One decision at a time,** always laid out the same way: before, after, what was tested, what wasn't, the risk and a recommendation.
+- **"What needs me?"** gets the one thing that matters most. **"Status"** gets the short whole picture.
+- **One-message setup,** and Gemini or ChatGPT as an extra reviewer if you ask for it.
 
 ## Your plans and project facts
 

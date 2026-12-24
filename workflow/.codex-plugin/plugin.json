@@ -1,15 +1,15 @@
 {
   "name": "agent-workflow-v2",
   "version": "3.0.0",
-  "description": "Take work from an idea to something a person can review: planning, independent review, hands-on QA and a final review sized to the risk.",
+  "description": "Take a change from an idea to a pull request a person can review: planning, independent review, hands-on QA and a final review sized to the risk.",
   "author": {
     "name": "Chris Colosimo"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "cflow",
-    "shortDescription": "Plan, build, review, QA and finish work.",
-    "longDescription": "cflow plans work when it needs it, has fresh agents review and try the result, and finishes with a final review sized to the risk, before a person reviews it.",
+    "shortDescription": "Plan, build, review, QA and finish code changes.",
+    "longDescription": "cflow plans work when it needs it, has fresh agents review and try the result, and finishes with a final review sized to the risk, before a person reviews the pull request.",
     "developerName": "Chris Colosimo",
     "category": "Productivity",
     "capabilities": [],
