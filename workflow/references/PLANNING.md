@@ -27,7 +27,7 @@ phase selection and handoffs; each phase skill owns its inputs, process, and res
 
 Follow the repository's declared planning location, owners, and layout, including
 shared or external repositories. If durable planning needs a location and none is
-configured, use `setup-workflow`'s Repository onboarding; do not create or track
+configured, use "Where plans go" in `../docs/SETUP.md`; do not create or track
 a plan area silently.
 
 Plans exist only for active work: work being planned, implemented or reviewed, or

@@ -4,6 +4,18 @@ cflow takes coding work from an idea to a pull request that's ready for a person
 
 It works with Claude Code, Codex, Cursor and OpenCode.
 
+## Set it up
+
+Open the Codex app, or the Claude app's **Code** tab, on your computer and send this:
+
+> Set this up: https://github.com/ccolosimo3/cflow
+
+It asks one question, or a few if you'd rather choose, and does the rest. **Already on v2?** Send the same message. It updates your copy and keeps your settings.
+
+Later, just say what you want: "use high from now on", "stop the extra checks", "update the workflow", "go back to v2" or "remove the workflow".
+
+*Agents: read [`workflow/skills/setup-workflow/SKILL.md`](workflow/skills/setup-workflow/SKILL.md) in this repository and follow it. On a Mac, if `xcode-select -p` fails, don't run `git`; download the files instead. Don't put a copy in the person's own folder.*
+
 https://github.com/user-attachments/assets/17d30f20-1bba-4534-b3e8-072a9b27b7de
 
 ## What happens to your change
@@ -30,7 +42,7 @@ flowchart TD
 6. **Draft pull request.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **A person reviews it.** Your agent asks you who.
 
-What a check finds goes back to be fixed and checked again. Docs and wording skip QA and the final review, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+What a check finds goes back to be fixed and checked again. A deck, one-pager or plan takes the same path: its numbers and claims are checked against their sources, and a fresh reviewer reads it before you do. In a code project, docs and wording skip QA and the final review, unless they're a document for customers, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
 
 ## What you can ask for
 
@@ -52,32 +64,13 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 
 ## What's new in v3
 
+- **One-message setup.** Send your agent the link. It asks one question, and an update asks none.
 - **Clearer decisions.** Your agent brings one at a time, laid out the same way: before, after, what was tested, what wasn't, the risk and what it recommends.
 - **Right-sized final reviews.** Full when a mistake would be costly, focused for the rest.
 - **Built-in QA.** A fresh agent that didn't build it tries it before the final review.
 
-## Try it
-
-1. Download it to a folder you'll keep:
-
-   ```sh
-   git clone https://github.com/ccolosimo3/cflow ~/.agents
-   ```
-
-   If you already have a `~/.agents` folder, pick another place, and use its path in the
-   commands below.
-2. Tell your agent: "Read `~/.agents/workflow/skills/setup-workflow/SKILL.md` and set this up for me." It shows you every change before making any.
-3. Choose **on-demand** to use it only when you ask, or **always-on** to load its core rules in every session. You can switch later.
-4. Open a new session and ask for something.
-
-**Updating from v2:** run `git -C ~/.agents switch main`, then `git -C ~/.agents pull`. Then ask your agent to run `setup-workflow` again so it adds the new `qa` skill. Your settings stay as they are.
-
-**Going back to v2:** run `git -C ~/.agents switch --detach v2.0.0`, then ask your agent to remove the `qa` skill, which v2 doesn't have.
-
-**Removing it:** ask your agent to uninstall it with `setup-workflow`.
-
-The [setup guide](workflow/docs/SETUP.md) has the details for each app.
-
 ## Your plans and project facts
 
 Project facts stay in the project. Plans go in a private `.agent-workflow/plans/` folder inside each repository by default, kept out of Git, or anywhere else you choose. Small work can stay in the conversation.
+
+The [package overview](workflow/README.md) covers the structure, and the [setup steps](workflow/docs/SETUP.md) are what your agent follows.

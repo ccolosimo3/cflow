@@ -65,11 +65,12 @@ outer review capability, or the bounded spec retry cap.
 
 ### Documentation-only off-ramp
 
-Skip review only when the entire diff is non-generated, non-normative prose that
-records established facts or fixes links and changes no executable behavior,
+Skip review only in a code project, when the entire diff is non-generated, non-normative
+prose that records established facts or fixes links and changes no executable behavior,
 contract, setup, command, verification/security policy, architecture, or operating
 procedure. Check source fidelity, links, private-data safety, and
-`git diff --check`. Workflow policy never qualifies; uncertainty uses inner review.
+`git diff --check`. Workflow policy, and any deck or document for customers, never
+qualifies; uncertainty uses inner review.
 
 ## Review payloads
 

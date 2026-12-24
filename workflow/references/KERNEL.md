@@ -4,6 +4,12 @@ This is the normative runtime floor for cflow skills. Repo and host adapters may
 facts or stricter limits; they cannot widen its authority, approval, independence,
 or review requirements.
 
+This covers documents, decks, campaign plans and research as well as code. Outside a code
+project, a saved version stands in for a commit; checking every number, claim and link
+against its source stands in for tests; and sharing the draft with whoever approves it
+stands in for a pull request. A fresh reviewer still checks it, and `qa` still opens it the
+way its reader will. In a code project, `WORKFLOW.md` decides which of these run.
+
 ## Precedence and startup
 
 - Follow current-session operator instructions, organization/security/code-owner
@@ -19,6 +25,9 @@ or review requirements.
   or required source and diff inspection.
 - After compaction, reread the active skill, its required files and the current queue
   from disk before you reply.
+- "Use high from now on", "stop the extra checks", "update the workflow" and "remove the
+  workflow" are about this workflow, unless they mean the project's own. Use
+  `setup-workflow`.
 - In a linked worktree missing the root `AGENTS.local.md`, resolve the primary
   checkout with `git worktree list --porcelain` and read its adapter when present.
   Treat it as additive local facts; do not copy or stage it or import
@@ -122,10 +131,11 @@ other untracked local configuration.
   A useful test protects durable behavior and fails when its regression returns.
 - Reuse green evidence until a causal delta can invalidate it. Do not repeat broad
   gates merely because a commit, handoff, or review occurred.
-- Every implementation receives one fresh inner review except a wholly
+- Every implementation receives one fresh inner review except, in a code project, a wholly
   non-generated, non-normative documentation diff that changes no executable,
   contract, setup, policy, architecture, verification, or operating behavior.
-  Workflow and policy documents never qualify for that off-ramp.
+  Workflow and policy documents, and any deck or document for customers, never qualify
+  for that off-ramp.
 - Review patches follow `REVIEW.md`'s approval-retention and recovery rules. Reuse
   the same reviewer; every outer-owned patch returns to its outer gate.
 - Treat summaries, receipts, and prior verdicts as claims to validate. Never claim

@@ -220,7 +220,8 @@ change it, or skip `qa` by name.
 
 - **Full,** `full-spectrum-review`: a mistake could cost people money, data or access, or
   it's too big for one reader.
-- **None,** and no `qa`: only docs, wording, and work nobody would notice.
+- **None,** and no `qa`: only docs and wording in a code project, and work nobody would
+  notice; never a deck or document for customers.
 - **Focused,** `review-delivery`: everything else, small fixes included.
 
 Neither replaces inner or outer review. Under a `by-request` outer policy, `qa` still

@@ -27,7 +27,8 @@ plan -> explore or spike, when needed -> spec -> spec review
 - **The final review** is one last look at the whole change: focused (`review-delivery`),
   or full (`full-spectrum-review`) when a mistake could cost people money, data or access,
   or the change is too big for one reader. It starts by asking for the QA report.
-- **Docs and wording** skip QA and the final review.
+- **Docs and wording** in a code project skip QA and the final review, except a deck or
+  document for customers.
 - **Someone else's pull request** goes to `review-pr`, which reviews it alone, with one
   challenger, or with the full sweep.
 
@@ -40,7 +41,7 @@ plan -> explore or spike, when needed -> spec -> spec review
 - `skills/` — natural-language workflow entrypoints, internal review controls,
   compact advisory guidance, and focused explanation utilities;
 - `templates/` — user host and repository adapters plus PR-body shape;
-- `docs/SETUP.md` — installation, host configuration, and uninstall guidance.
+- `docs/SETUP.md` — the steps agents follow to install, update, and remove it.
 - `THIRD_PARTY_NOTICES.md` — attribution for adapted third-party guidance.
 
 Skills resolve shared files relative to this package. Keep one canonical local
@@ -53,7 +54,7 @@ built and reviewed it, what reviews sent back, and what was redone. Receipts nev
 certify or block work. See `references/RECEIPTS.md`.
 
 Clear ordinary language can select the matching user-facing workflow entrypoint,
-while setup and review-control skills remain explicit/internal.
+while review-control skills remain internal.
 `typescript-engineering`, `technical-writing`, `blast-radius`, `how`, `why`, and
 `show-me` may be selected automatically when their narrow descriptions match.
 `bro` and `align` are explicit operator utilities. Use `align` to check the agent's
@@ -63,13 +64,6 @@ grant authority, or claim fresh-context independence.
 
 ## Start
 
-Follow [Try it](../README.md#try-it) on the front page. The
-[setup guide](docs/SETUP.md) has the details for each app.
-
-An approved replacement cutover points host discovery only to the canonical
-installation. Superseded workflow registrations do not remain active after the
-operator validates and finalizes cutover.
-
-Switching modes changes only cflow's own persistent kernel routes and the matching
-activation/kernel records in `HOST.local.md`. The package, explicit entrypoints,
-other preferences, and repository setup remain in place.
+Give an agent this repository's link and say "set this up". It follows
+`skills/setup-workflow/SKILL.md`, using the steps in [`docs/SETUP.md`](docs/SETUP.md). The
+same skill changes a setting, updates the package or removes it, in plain words.
