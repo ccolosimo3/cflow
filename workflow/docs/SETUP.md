@@ -90,7 +90,7 @@ is there, and the settings match the answers. Only a new chat loads it.
 ## Update
 
 1. Find the copy by following a skill link. If it has no `.git` of its own, never run git in
-   it: do **Without git** below, then steps 4 to 7.
+   it: do **Without git** below, then steps 4 to 6.
 2. Before fetching, look for tracked files changed by hand, or commits of theirs, shown by
    `git log HEAD --not --remotes --tags`. If there are any, stop and tell them. Other files
    are fine.
@@ -99,29 +99,22 @@ is there, and the settings match the answers. Only a new chat loads it.
    fast-forward that.
 4. Add links for new skills, and remove links into the copy that no longer resolve.
 5. In Claude Code's `skillOverrides`, remove any entry for `setup-workflow`, so plain words
-   can reach it, and change the four internal skills from `user-invocable-only` or `off`
-   to `name-only`.
-6. Keep every setting as it is, on-demand included. Older policy names still work.
-7. Coming from v2 with Cursor set up (our rule in `~/.cursor/rules`, or in their settings),
-   change nothing there and say: "This version no longer covers Cursor, so I left yours as it
-   was."
+   can reach it, and change any of the four internal skills set to `user-invocable-only` or
+   `off` to `name-only`.
+6. Keep every setting, on-demand included. Rename any outer-review policy called
+   `risk-selected` to `selective`, and `operator-invoked` or `disabled` to `by-request`.
 
 **Without git:** download `main` again to a temporary folder and copy their `HOST.local.md`
 into it. Move the old `workflow` folder aside, move the new one in, and delete the old one
 last. If the old one holds other files of theirs, stop and tell them.
 
-**Back to v2:** steps 1 and 2, then `git switch --detach v2.0.0`, or without git, the same
-swap with `archive/refs/tags/v2.0.0.tar.gz`. Then remove links that no longer resolve.
-Settings stay.
-
 ## Remove
 
-Take out only what setup added: links that lead into the copy, the kernel line, link or
-entry, v2's rule in `~/.cursor/rules`, and any `skillOverrides` for our skills. Then the
-copy itself: its `workflow` folder with the settings, and the repository's own `.git`,
-`.gitignore` and `README.md`. If it has local commits or changes, ask first. Never delete
-`~/.agents` or `~/.agents/skills`; other skills live there. Any AI tool you added stays; say
-so.
+Take out only what setup added: links that lead into the copy, the kernel line, link, rule
+or entry, and any `skillOverrides` for our skills. Then the copy itself: its `workflow`
+folder with the settings, and the repository's own `.git`, `.gitignore` and `README.md`. If
+it has local commits or changes, ask first. Never delete `~/.agents` or `~/.agents/skills`;
+other skills live there. Any AI tool you added stays; say so.
 
 ## Always-on or on-demand
 

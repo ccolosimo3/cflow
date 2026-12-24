@@ -162,10 +162,7 @@ A direct request for outer review selects it in every mode. A request to review
 completed work runs the pending inner gate, or the configured outer when inner
 is complete; it does not duplicate an open gate. A quick status, wording, or
 configuration check does not by itself select a certifying review. Do not ask
-for a waiver when policy skips it. Existing `risk-selected` means `selective`;
-`operator-invoked` and `disabled` mean `by-request`. Keep these existing values
-working without a forced config migration; never change a user's preference
-merely to adopt new names.
+for a waiver when policy skips it.
 
 For a selected outer gate, first resolve the eligible profiles for the actual
 authoring/implementation host and applicable complexity tier. An author-specific

@@ -10,9 +10,9 @@ On your computer, open the Claude app's **Code** tab, the Codex app or OpenCode,
 
 > Set this up: https://github.com/ccolosimo3/cflow
 
-It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. **Already on v2?** Send the same message. It updates your copy and keeps your settings.
+It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time: it updates your copy and keeps your settings.
 
-Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow", "go back to v2" or "remove the workflow".
+Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow" or "remove the workflow".
 
 *Agents: read [`workflow/skills/setup-workflow/SKILL.md`](workflow/skills/setup-workflow/SKILL.md) in this repository and follow it. On a Mac, if `xcode-select -p` fails, don't run `git`; download the files instead. Don't put a copy in the person's own folder.*
 

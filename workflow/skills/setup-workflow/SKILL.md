@@ -1,6 +1,6 @@
 ---
 name: setup-workflow
-description: Set up, change, update or remove this workflow. Use when someone shares its link and says "set this up", asks to change how it works ("use high from now on", "stop the extra checks", "add Gemini as a reviewer"), or says "update the workflow", "go back to v2" or "remove the workflow"; also when a project needs a place for plans. Not for project work.
+description: Set up, change, update or remove this workflow. Use when someone shares its link and says "set this up", asks to change how it works ("use high from now on", "stop the extra checks", "add Gemini as a reviewer"), or says "update the workflow" or "remove the workflow"; also when a project needs a place for plans. Not for project work.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -70,8 +70,6 @@ but only when someone asks.
 
 Get the newest version and keep their settings. Say in up to three plain bullets what
 changed for them, or that nothing did. Ask nothing unless something blocks it.
-
-"Go back to v2" is the same in reverse; "Back to v2" in `SETUP.md` has the step.
 
 ## Remove
 

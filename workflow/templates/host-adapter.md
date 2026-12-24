@@ -55,6 +55,5 @@ author's own app, model and effort in a fresh context.
 - Same-host fresh-context fallback: `<allowed | disallowed>`
 - Outer-spec override: `<inherit | policy and profiles>`
 
-`WORKFLOW.md` defines the modes, which setting wins, and the older policy names. An
-author-specific list replaces the global one, and a fallback never adds a reviewer you
-left off it.
+`WORKFLOW.md` defines the modes and which setting wins. An author-specific list replaces the
+global one, and a fallback never adds a reviewer you left off it.
