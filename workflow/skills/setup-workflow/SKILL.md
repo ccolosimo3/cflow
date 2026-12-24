@@ -17,7 +17,7 @@ If something blocks you, say in the same plain words what they can click or who 
 Find this skill's real folder first if you came through a link. Then read
 `../../docs/SETUP.md` before you touch their computer; it has the steps for each app. If
 you can't run commands on their computer, say: "I can't set this up from here. On your
-computer, open the Codex app, or the Claude app's Code tab, and send me the same message
+computer, open the Claude app's Code tab, or the Codex app, and send me the same message
 there."
 
 ## First time

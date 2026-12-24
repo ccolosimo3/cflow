@@ -1,12 +1,12 @@
 # cflow
 
-cflow takes coding work from an idea to a pull request that's ready for a person to review. Your agent plans when the work needs it, has other agents check the result, and comes to you for the decisions that are yours.
+cflow takes work from an idea to something a person can review: a pull request, a document, a deck or a plan. Your agent plans when the work needs it, has other agents check the result, and comes to you for the decisions that are yours.
 
 It works with Claude Code, Codex, Cursor and OpenCode.
 
 ## Set it up
 
-Open the Codex app, or the Claude app's **Code** tab, on your computer and send this:
+On your computer, open the Claude app's **Code** tab, or the Codex app, and send this:
 
 > Set this up: https://github.com/ccolosimo3/cflow
 
@@ -20,6 +20,8 @@ https://github.com/user-attachments/assets/17d30f20-1bba-4534-b3e8-072a9b27b7de
 
 ## What happens to your change
 
+This is the path for code. Outside a code project, a document, deck or plan takes the same one: its numbers and claims are checked against their sources, a fresh reviewer reads it before you do, and you share the draft instead of opening a pull request.
+
 ```mermaid
 flowchart TD
     A["Your idea or bug"] --> B{"Small and clear?"}
@@ -31,7 +33,7 @@ flowchart TD
     Q --> F["Final review"]
     F --> D["Draft pull request"]
     D --> H["A person you pick<br/>reviews it"]
-    R -.->|"Docs and wording only"| D
+    R -.->|"Docs and wording<br/>in a code project"| D
 ```
 
 1. **Plan, if it needs it.** Small, clear work skips this. Otherwise your agent compares approaches, tests a risky assumption, or writes a spec, and a fresh agent, one that hasn't seen the work, reviews the spec.
@@ -42,7 +44,7 @@ flowchart TD
 6. **Draft pull request.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **A person reviews it.** Your agent asks you who.
 
-What a check finds goes back to be fixed and checked again. A deck, one-pager or plan takes the same path: its numbers and claims are checked against their sources, and a fresh reviewer reads it before you do. In a code project, docs and wording skip QA and the final review, unless they're a document for customers, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
+What a check finds goes back to be fixed and checked again. In a code project, docs and wording skip QA and the final review, unless they're a document for customers, and a plain docs fix can skip the code review too. You can change the size of the final review, or skip a step, by saying so. If you've already built something, ask your agent to take it from there.
 
 ## What you can ask for
 
