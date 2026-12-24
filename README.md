@@ -38,7 +38,7 @@ Ask in your own words, or name a skill.
 
 | Skill | What it does |
 |---|---|
-| `project-lead` | Runs a project: keeps the plan current, hands out work and brings you one decision at a time |
+| `project-lead` | Runs a project: keeps the plan current, hands out work and brings you one decision at a time. Say "what needs me?" for the one thing that matters most, or "status" for the short whole picture |
 | `explore` | Compares real options before you choose one |
 | `spike` | Tests one risky idea with throwaway code |
 | `spec` | Writes down what to build and how you'll know it works |

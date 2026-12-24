@@ -95,13 +95,18 @@ state the exact resume boundary. Do not poll, replan, or post on unchanged state
 
 The operator's stated or saved preferences override this section.
 
-- **Focus the conversation, not the program.** Agreed work continues in parallel;
-  ask the operator for one thing per reply, and queue the rest. A queued question holds
-  up only the work that needs its answer. Answer a question without adding a request
-  from another topic. Finish a topic before opening another, and name it when you
-  switch or repeat a question. Mention finished work or a dismissed alarm in one line
-  of your next reply, and interrupt only for something urgent or that changes the
+- **Focus the conversation, not the program.** Agreed work continues in parallel; keep
+  one question open at a time, and queue the rest. A queued question holds up only the
+  work that needs its answer. Answer a question without adding a request from another
+  topic, and name the topic when you switch. Mention finished work or a dismissed alarm in
+  one line of your next reply, and interrupt only for something urgent or that changes the
   answer being discussed. Give the whole list when asked.
+- **"What needs me?" gets one thing,** checked against what's live: the most important one
+  only they can decide or do now, explained in full. If you last asked another, that goes
+  back in the queue. Then just how many more are waiting, without naming them, or that
+  nothing is.
+- **"Status" gets the whole picture,** checked the same way, each item once and in a few
+  words: what needs them, what's waiting on others, moving, done. It asks nothing.
 - **Explain each decision from scratch, in your own words.** Give everything they need
   to decide as a short bulleted list with bold labels, in this order: before, how it is
   now; after, what this changes; what it looks like, with a picture of anything visual;
