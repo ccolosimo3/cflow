@@ -52,6 +52,7 @@ Ask in your own words, or name a skill. If you've already built something, ask y
 |---|---|
 | `project-lead` | Runs a project and brings you one decision at a time. Say "what needs me?" for the one that matters most, or "status" for the short whole picture |
 | `explore` | Compares real options before you choose one |
+| `diagnose` | Something looks broken? It makes it happen, finds the cause, and proposes the proper fix |
 | `spike` | Tests one risky idea with throwaway code |
 | `spec` | Writes down what to build and how you'll know it works |
 | `implement` | Builds one piece of work and takes it through its reviews and QA |
@@ -64,7 +65,7 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 
 ## What's new in v3
 
-Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, and reviews of other people's pull requests that prove what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
+Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, bugs traced to their cause, and reviews of other people's pull requests that test what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
 
 ## Your plans and project facts
 

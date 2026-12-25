@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagnose"
+  short_description: "Find out why something is broken, and the proper fix"
+  default_prompt: "Use $diagnose to find out why this is broken and what the proper fix is."
+policy:
+  allow_implicit_invocation: true

@@ -7,6 +7,7 @@ semantics. Phase skills own only their phase-specific work.
 
 ```text
 plan                                                                            Issue
+  -> diagnose, when something is broken and the cause isn't known
   -> explore, when the approach is genuinely open
   -> spike, when one load-bearing bet can be falsified cheaply
   -> spec
@@ -32,7 +33,8 @@ authority, or claim fresh-context independence. Only a selected phase's
 declared handoff may start its review child.
 
 The graph is not a mandatory pipeline. Explore starts on its own when the
-approach to agreed work is open. Without a clear end-to-end grant, the operator selects
+approach to agreed work is open, and diagnose when the operator reports something
+broken or asks for the cause. Without a clear end-to-end grant, the operator selects
 each other phase: spike, spec, or implementation.
 A clear request to implement or own one named work item end-to-end selects the
 minimum necessary route through required preparation, formal spec and its

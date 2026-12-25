@@ -53,13 +53,9 @@ These methods apply only within an already-selected implementation. They do not
 select a phase, expand scope, or require an additional label, artifact, or
 receipt.
 
-- **Diagnosis-heavy bug:** When the affected boundary is practical, observe the
-  reported symptom there before editing, narrow plausible causes, confirm the
-  selected mechanism with repository or runtime evidence, then apply the smallest
-  fix and repeat the same observation. Do not start with speculative fallback or
-  guard code. If exact reproduction remains unavailable after the narrowest
-  reasonable attempt, state why and use the strongest safe proxy plus the exact
-  remaining real-boundary proof instead of stalling or inventing weak automation.
+- **Something's broken:** Find the cause with `../diagnose/SKILL.md` before editing, unless
+  that's done. Then apply the smallest fix that removes it, and repeat the steps that showed
+  it. No speculative fallback or guard code.
 - **Repeated corrective layers:** Apply `WORKFLOW.md`'s shared-assumption diagnosis
   before another workaround, expanded harness, or broad rerun. Use the smallest
   discriminating observation at the affected owner; record the conclusion and

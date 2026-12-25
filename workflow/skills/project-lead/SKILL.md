@@ -66,6 +66,9 @@ assuming shared program ownership or dispatching.
   certify your own work.
 - **Balance what runs at once.** Use the machine and the plan fully. Go by sustained load,
   free memory and what's left of the plan, not by a fixed count, and space out the starts.
+- **On an agreed bug hunt,** give each area its own agent, with `qa` or a read of the code. Keep
+  one shared list, and look there and at the known problems first. Every find goes through
+  `diagnose` once, before anyone calls it a bug or writes a fix.
 - Reconcile worker results against scope, candidate identity, required evidence,
   and the next decision. Check load-bearing claims; do not repeat the worker's
   full investigation or green checks without a concrete inconsistency or causal
