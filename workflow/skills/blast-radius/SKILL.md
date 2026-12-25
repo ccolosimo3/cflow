@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: Find and prove non-obvious downstream breakage for a suspicious, cross-boundary, or deceptively small change. Use when asked what could break or when shared contracts, persistence, wire formats, lifecycle ordering, caches, async teardown, or native boundaries make symbol search insufficient; not for every ordinary diff.
+description: Find and prove non-obvious downstream breakage for a suspicious, cross-boundary, or deceptively small change. Use when asked what could break, or when shared contracts, persistence, wire formats, lifecycle ordering, caches, async teardown, or native boundaries make symbol search insufficient.
 metadata:
   opencode/autoinvoke: true
   workflow/kind: expert-guidance

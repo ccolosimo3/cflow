@@ -1,6 +1,6 @@
 ---
 name: why
-description: Investigate why unusual code, behavior, compatibility, or policy exists using repository evidence and history. Use for design rationale, regressions, historical constraints, and unexplained thresholds; not for runtime walkthroughs or speculative design preference.
+description: Investigate why unusual code, behavior, compatibility, or policy exists using repository evidence and history. Use for design rationale, historical constraints, and unexplained thresholds; not for something broken (`diagnose`), runtime walkthroughs or speculative design preference.
 metadata:
   opencode/autoinvoke: true
   workflow/kind: expert-guidance

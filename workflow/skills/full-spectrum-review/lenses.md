@@ -138,10 +138,12 @@ Find what is missing or wrong in meaning, which a line-by-line read misses.
 - Stale comments, docs, and setup instructions that the change makes false, and
   leftover scaffolding from earlier iterations.
 
-## 7. Shape: built the right way, and why
+## 7. Shape and approach: built the right way, and why
 
 Judge whether the change has the right shape, not only whether it works.
 
+- Approach: is this the established, documented way to do it? Look it up, as `REVIEW.md`'s
+  Approach audit says, and put any answer first.
 - Owner: does each behavior live in the existing owner that should hold it, or
   did the change add a parallel path, wrapper or second source of truth?
 - Minimum-sufficient: is there machinery, state, configuration or abstraction

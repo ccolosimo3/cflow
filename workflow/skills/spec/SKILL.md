@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`, and
 `../../references/PLANNING.md` completely. Stop if any cannot be resolved. Then
@@ -35,11 +36,13 @@ headings:
   and behavioral acceptance including meaningful failures;
 - verification under `TESTING.md`: reuse, first falsifier at the real operation,
   exact selected checks, and remaining operator/platform proof and owner;
+- what `qa` should try: what a person would do with it, and how it could let them down;
 - approval-gated actions, documentation impact, review/implementation state,
   and a tracker-ready summary only when applicable.
 
 When an established repository pattern or previously settled decision determines
-the approach, cite that basis instead of manufacturing alternatives. Explain
+the approach, cite that basis, and the documented way it follows or differs from, instead
+of manufacturing alternatives. Explain
 credible alternatives and tradeoffs for consequential choices that remain open.
 
 Read `../../references/TESTING.md` while drawing up verification. For UI scope,
@@ -56,9 +59,9 @@ one.
 Write the living spec at the repository's declared plan location. Drafting alone
 does not authorize implementation, tracker mutation, or promotion.
 
-Before review, resolve `review-spec`. If it is unavailable, report that the review
+Before review, resolve `inner-spec-review`. If it is unavailable, report that the review
 phase is unavailable and stop without promotion or kickoff. Otherwise invoke it;
-`review-spec` owns authority resolution, payload construction, and review
+`inner-spec-review` owns authority resolution, payload construction, and review
 loops.
 After required approval, continue into `implement` in this task when execution
 is already authorized; otherwise return the spec and its remaining decision.

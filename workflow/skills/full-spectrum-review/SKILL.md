@@ -1,6 +1,6 @@
 ---
 name: full-spectrum-review
-description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. Use when the operator asks for a full-spectrum or multi-lens review of a branch, range, PR, or work item; not as a replacement for inner, outer, or delivery gates.
+description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review. Use when `final-review` or `WORKFLOW.md` calls for it, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, or work item; not as a replacement for inner or outer gates. For someone else's PR, use `review-pr`.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -13,21 +13,17 @@ each investigate one bug family from `lenses.md` in depth, then one fresh
 verifier confirms or refutes what they found, using disposable probes where
 source alone cannot settle a candidate.
 
-It is an optional, advisory sweep. It adds no required stage and does not
-replace or satisfy inner, outer, or delivery review. The invoking agent
-coordinates and does not judge findings itself unless it acts as the verifier
-under Verification.
+It is advisory, and does not replace or satisfy inner or outer review. The invoking
+agent coordinates and does not judge findings itself.
 
-Use it when the operator selects it for a committed branch, range, PR, or work
-item, typically after the required gates or as extra challenger evidence for
-`review-pr` or `review-delivery`. Do not use it for specs or uncommitted work,
-as a gate, or because another phase thinks more review might help.
+Do not use it for specs or uncommitted work, or because another phase thinks more review
+might help. Once it's asked for, the size is settled: never send the work back to
+`final-review`.
 
 ## Authorities and scope
 
-Resolve this skill's real package directory first when it was discovered
-through a link; relative paths below use that target, not the discovery-link
-directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
 `../../references/REVIEW.md`, and `../../references/TESTING.md`, plus
@@ -35,12 +31,11 @@ repository instructions and the adapter. Resolve profiles through
 `../../HOST.local.md` when present; load `../../references/FRONTEND.md` only
 for UI scope. Stop if an applicable authority is unavailable.
 
-The operator's selection authorizes a bounded fan-out for each named target:
-one agent per selected lens and one verifier, each launched once, plus one
-recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
-needs no further approval; metered usage needs its spend bound first. Another
-phase cannot select this skill on the operator's behalf, and a re-run needs a
-new operator selection. Anything beyond that stays gated by `KERNEL.md`.
+Selection by the operator, `WORKFLOW.md`, `final-review` or `review-pr` authorizes a bounded fan-out
+for each named target: one agent per selected lens and one verifier, each launched
+once, plus one recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
+needs no further approval; metered usage needs its spend bound first. A re-run
+needs a new operator selection. Anything beyond that stays gated by `KERNEL.md`.
 
 ## Inputs
 
@@ -51,20 +46,22 @@ new operator selection. Anything beyond that stays gated by `KERNEL.md`.
   read-only commands and follow `review-pr`'s checkout rule: the coordinator
   alone makes the head readable in the clean checkout or a review worktree it
   owns. Every agent reviews the same `git diff <merge-base>...<tip>`.
+- **QA, when this is the final review of our own work:** the `qa` report on this
+  version, by an agent that didn't build it. If there isn't one, run `qa` first, unless
+  `WORKFLOW.md` skips it. Read it with the sweep's report, and keep it from the lens
+  agents.
 - **Goal:** a file holding the raw goal and acceptance, such as the PR
   description and linked issue acceptance, or the work item's ask and
-  acceptance. Leave out prior review findings and verdicts.
+  acceptance. Leave out prior review findings and verdicts, and the author's QA and test
+  results.
 
 Keep source, repository, and tracker state read-only throughout. Default to all
 seven lenses; the operator may select a subset or add one. A repository may add
 lenses through its adapter or review guidance; include them only when the
 operator or adapter selects them.
 
-Run one target at a time on a machine. A target already runs seven agents in
-parallel and then a verifier that runs tests; overlapping targets overload a
-workstation. Queue further targets. The driver refuses to launch while another
-target holds its lock; the operator may give a run its own `FSR_LOCK` path to
-run targets concurrently on a machine that can carry them.
+Several targets can run at once, each in its own checkout. Start the next one when the
+machine has room.
 
 ## Profiles and routes
 
@@ -87,123 +84,45 @@ supports:
 If no route can launch the selected profile, report that limitation instead of
 substituting another profile.
 
-The CLI route freezes and checks the target, writes each prompt, launches the
-lens agents in parallel in Codex's `read-only` sandbox, then one verifier in
-`workspace-write` so its probes can run, and records each thread id, final
-report, and exit status. Pass the profile's model and effort with `-m` and
-`-e`; the script never falls back to the CLI's default model. A target takes
-several minutes or more, so run it as a background command where the host
-supports one. `scripts/run.sh -h` lists the options, including `-o` for the
-output folder and `-l` for lens selection.
+On the CLI route, pass the profile's model and effort with `-m` and `-e`, and run it in the
+background where the host can. `scripts/run.sh -h` lists the options.
 
-When the operator selects more than one configured profile, alternate them
-across lenses; differing models often notice different things. The verifier
-keeps the single resolved profile. On the CLI route, pass the lens profiles
-with `-L "host:model:effort ..."` (host `codex` or `claude`), assigned
-round-robin in lens order; Claude lenses run through `HOST.local.md`'s Claude
-CLI shape with read-only tools only. Without `-L`, every lens uses `-m` and
-`-e` on Codex. Relaunch a lens with its original profile from `run.log`, passed
-through `-L`.
+When the operator selects more than one configured profile, alternate them across lenses
+with `-L`, or pick the verifier's with `-V`. Relaunch a lens with its original profile from
+`run.log`.
 
 For the native route, `scripts/run.sh lenses -p` writes one
 `lens-<n>.prompt.md` per lens and launches nothing. Give each prompt to one
 fresh agent with no inherited conversation history; the prompt is the whole
-payload. Save each final report as `lens-<n>.md` in the output folder. Then
-`scripts/run.sh verify -p` writes `verifier.prompt.md` from those reports;
-launch the verifier the same way and save its report as `REPORT.md`. The
+payload. It has each agent save its own report as `lens-<n>.md` in the output folder, the
+one file it may write. Don't retype, shorten or merge them; if one couldn't save, save its
+answer word for word. Then `scripts/run.sh verify -p` writes `verifier.prompt.md` from
+those files; launch the verifier the same way, and it saves `REPORT.md`. The
 prompts carry the read-only rules; the verifier needs a context that can run
 disposable checks. If a native agent's isolation cannot be confirmed, use a CLI
 process instead.
 
-## Lens agents
-
-Each lens agent starts fresh, with no planning, implementation, prior-review,
-or other-lens history. Its prompt carries the frozen target, the goal path,
-resolved authority paths, `risk-grid.md` without its Action section, and the
-`lenses.md` preamble with only its own section. It reads the whole diff, opens the changed files its lens
-can reach, and traces past the diff into callers, consumers, data, and
-configuration. It stays inside its lens, noting at most a one-line pointer for
-anything critical outside it. It may run narrow read-only checks under
-`KERNEL.md`, follows the repository's sensitive-data rules, and does not read
-existing PR comments or bot reviews.
-
-Each returns, without a verdict:
-
-- **Candidates:** `path:line | trigger (concrete input or state) | consequence |
-  evidence (ran, traced, or inferred) | likelihood and impact`, rated with the
-  level names in this skill's `risk-grid.md`. The verifier scores them.
-- **Checked and clear:** the lens prompts it applied and found clean, one line
-  each.
-- **Unproven:** material mechanisms it could not confirm, with the cheapest
-  check that would settle each.
-- **Questions:** `path:line | question | why it matters`, unrated, for a prompt
-  the lens raises as a question for the operator or author, such as whether the
-  change is worth building as built.
-
 ## Verification
 
-Collect every lens report on the unchanged tip. Then launch one fresh verifier
-with no author or lens conversation history. It receives the frozen target,
-goal, authority paths, and every candidate, unproven item, and question with
-the lens that raised it.
-
-The verifier merges duplicates, then tries to refute each candidate at the real
-boundary: reach the trigger from a supported entry point, check guards
-elsewhere, and run the narrowest decisive check when source alone cannot settle
-it. Disposable probes are what make its findings trustworthy; it prefers one to
-tracing alone when the probe is cheap. Probes stay untracked and are removed,
-leaving the checkout clean at the tip.
-
-`REVIEW.md`'s candidate admission rules are the first filter, so pre-existing
-unrelated defects, speculation, authorized behavior, and preference drop out.
-The verifier then scores each surviving finding on `risk-grid.md`: its
-likelihood in normal production use and its impact give a score from 1 to 10,
-which sets the recommended action.
-
-- **7–10:** blocking.
-- **4–6:** fix if cheap, otherwise document.
-- **1–3:** note, or document as an accepted trade-off.
-
-Three kinds of finding block whatever their score: Critical impact that is at
-least Unlikely, unmet acceptance, and an unauthorized contract or scope change.
-A question for the operator or author, such as whether the change is worth
-building as built, gets no score; the verifier carries each lens question
-through after the scored findings with the action `discuss`, unless it turns
-out to be a defect or an unauthorized scope change. A residual item that
-`REVIEW.md` holds on (acceptance or tracked policy requires the proof, or merge
-would accept an unmitigated fail-open material risk) also gets no score; the
-verifier lists it under Proof with the action `hold`.
-
-When the conversation already has that independence, such as a coworker PR
-with no authorship history here, it may act as the verifier instead of
-launching one; `scripts/run.sh verify -p` still assembles the lens reports.
+Collect every lens report on the unchanged tip, then launch one fresh verifier with the
+prompt `scripts/run.sh verify` writes. That prompt owns how candidates are refuted, scored
+on `risk-grid.md`, and given an action.
 
 ## Output
 
 The output folder defaults to
 `${TMPDIR:-/tmp}/full-spectrum-review/<id>-<first 12 of tip>`. Pass `-o` to keep
-it with the work item's evidence, and the same `-o` to every stage. It holds
+it with the work item's evidence, and the same `-o` to every stage. Give each new
+review a fresh folder; reuse one only for its own later stages or a retry. It holds
 `GOAL.md`, `lens-<n>.prompt.md`, `lens-<n>.md`, `verifier.prompt.md`, and
 `REPORT.md`, plus the CLI route's `*.jsonl`, `*.stderr`, `*.thread`, and
 `run.log`. These are scratch under `PLANNING.md`; keep the findings, target,
 and profile in the existing evidence owner.
 
-`REPORT.md` contains:
-
-1. **Target:** base, tip, lenses run, and any agent that was unavailable.
-2. **Findings:** blocking findings first, then highest grid score, as
-   `[score likelihood×impact] path:line | lens | issue | trigger | impact | fix |
-   action`, or `none found`. The score is the grid's 1–10 value and the levels
-   are its names, for example `[7 Possible×Major]`. The action is `blocking`,
-   `fix if cheap`, or `note`; read it from the action column, since an override
-   can block a low score.
-   Questions follow as `[question] path:line | lens | question | trigger |
-   impact | options | discuss`.
-3. **Refuted:** each dropped candidate with a one-line reason, so false
-   positives stay visible.
-4. **Proof:** checks run with their results, then residual proof with the exact
-   check and owner, with the action `hold` on any item `REVIEW.md` holds on.
-5. **Lens coverage:** one line per lens noting what it cleared.
+`REPORT.md` holds the target, the findings, what was refuted and why, the proof, and a line
+for each lens. Findings run blocking first, then by score, as `[score likelihood×impact]
+path:line | lens | issue | trigger | impact | fix | action`. Read the action from its column,
+since an override can block a low score.
 
 The CLI route always checks the checkout after the verifier, even when no
 report came back, and appends that state to `REPORT.md`. It exits non-zero
@@ -218,17 +137,11 @@ The report is challenger evidence, never a verdict. Its actions are
 recommendations; the owner of the consuming review validates and calibrates
 every item.
 
-- **`review-pr`:** the lead reads the report after its own blind discovery, as
-  it reads challenger reports, then validates each item at the real boundary
-  and assigns the merge action. A verifier probe can serve as the falsifying
-  check when it is decisive. The sweep adds to that skill's challenger topology
-  and does not replace it.
-- **`review-delivery`:** give the report to the delivery lead after the blind
-  reports on the unchanged candidate are collected. The lead owns the verdict.
-- **Own-work gates:** the sweep never satisfies inner, outer, or delivery
-  review. Do not show it to any reviewer's initial blind pass. Return confirmed
-  findings to the change's author; fixes follow the ordinary own-work route
-  back to the same reviewers.
+- **`review-pr`:** it says when to start the sweep and what to do with the report. A
+  verifier probe can serve as the falsifying check when it is decisive.
+- **Own-work gates:** do not show the sweep to any reviewer's initial blind pass.
+  Return confirmed findings to the change's author; fixes follow the ordinary
+  own-work route back to the same reviewers.
 
 Apply any operator finding-calibration preference before presenting findings.
 The operator may select a re-run of the lenses a fix touches.
@@ -241,9 +154,6 @@ a new prompt for the matching lens in `lenses.md`.
 
 - Eight fresh agent runs per target by default (seven lenses and the verifier),
   at the selected effort, plus the verifier's focused tests.
-- At xhigh effort a target takes about ten minutes, longer under load.
-- Seven parallel agents and a test-running verifier load a workstation heavily,
-  which is why targets run one at a time.
 
 ## Credit
 

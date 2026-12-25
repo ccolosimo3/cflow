@@ -1,4 +1,4 @@
-# Agent Workflow V2 Planning Authority
+# cflow Planning Authority
 
 This file owns shared planning quality and artifact policy. `WORKFLOW.md` owns
 phase selection and handoffs; each phase skill owns its inputs, process, and result.
@@ -7,8 +7,8 @@ phase selection and handoffs; each phase skill owns its inputs, process, and res
 
 - Casual questions, status checks, and compact option discussions stay in
   conversation and create no formal artifact.
-- A formal explore, spike, or spec begins only after operator selection. Once
-  invoked, preserve its compact result so downstream work does not recreate the
+- A formal spike or spec begins only after operator selection. Once an explore, spike or
+  spec is done, preserve its compact result so downstream work does not recreate the
   evidence.
 - A living work-item document is a decision/evidence index, not a transcript,
   status diary, or review log.
@@ -27,7 +27,7 @@ phase selection and handoffs; each phase skill owns its inputs, process, and res
 
 Follow the repository's declared planning location, owners, and layout, including
 shared or external repositories. If durable planning needs a location and none is
-configured, use `setup-workflow`'s Repository onboarding; do not create or track
+configured, use "Where plans go" in `../docs/SETUP.md`; do not create or track
 a plan area silently.
 
 Plans exist only for active work: work being planned, implemented or reviewed, or
@@ -42,7 +42,8 @@ confirms it merged, closed, cancelled or deferred, and no required review, proof
 or obligation remains. Age, silence, or missing bookkeeping is insufficient. A
 finished child does not wait for its umbrella.
 
-Finished plans are deleted, not archived. First move what must outlive the plan
+Finished plans are deleted, or filed in the project's archive if it keeps one. First
+move what must outlive the plan
 (decisions that still govern behavior, reusable findings, continuing obligations,
 unique required proof) to its existing owner: maintained documentation, the issue
 or PR, or the operator's decision record. Then delete the plan and its task-owned
@@ -81,8 +82,8 @@ Resolve factual uncertainty through evidence. Keep remaining recommendations
 distinct from operator decisions in the existing work item and handoff: neither
 writing a choice into a spec nor another agent's agreement authorizes it. Workers
 return these choices through the named planner, who asks the operator rather than
-deciding on their behalf; without a planner, ask directly. Batch focused questions
-as they become material and continue independent authorized work while awaiting
+deciding on their behalf; without a planner, ask directly. Raise focused questions
+as they become material, and continue independent authorized work while awaiting
 answers.
 
 Map the broader destination when it helps sequencing, but fully authorize only
@@ -120,7 +121,7 @@ discharge it.
 Specify observable behavior, owned contracts, non-goals, acceptance, and proof.
 Name an implementation mechanism only when repository evidence or a real
 constraint makes it load-bearing. The implementer may substitute a simpler
-repo-conventional mechanism that preserves those contracts; it must return to
+mechanism that preserves those contracts; it must return to
 planning before changing observable outcomes, authority, safety boundaries, or
 the Task's risk boundary.
 

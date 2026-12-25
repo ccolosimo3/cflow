@@ -1,93 +1,74 @@
-# Agent Workflow V2
+# cflow
 
-Agent Workflow V2 is a portable coding workflow for Codex, Claude Code, Cursor,
-and OpenCode. It keeps the core planning, implementation, and independent-review
-loop strict while letting small work stay small.
+cflow takes a change from an idea to a pull request that's ready for a person to review. Your agent plans when the work needs it, has fresh agents review and test the result, and comes to you for the decisions that are yours.
 
-Use it as an always-on daily workflow or invoke individual phases only when you
-need them.
+It works with Claude Code, Codex and OpenCode. Claude Code is the main one.
 
-https://github.com/user-attachments/assets/17d30f20-1bba-4534-b3e8-072a9b27b7de
+## Set it up
 
-## How it works
+On your computer, open the Claude app's **Code** tab, the Codex app or OpenCode, and send this:
+
+> Set this up: https://github.com/ccolosimo3/cflow
+
+It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time: it updates your copy and keeps your settings. Coming from v2, use the message in the [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0).
+
+Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow" or "remove the workflow".
+
+*Agents: read [`workflow/skills/setup-workflow/SKILL.md`](workflow/skills/setup-workflow/SKILL.md) in this repository and follow it. On a Mac, if `xcode-select -p` fails, don't run `git`; download the files instead. Don't put a copy in the person's own folder.*
+
+## What happens to your change
 
 ```mermaid
 flowchart TD
-    P[Next work] --> R{Which path?}
-
-    R -->|Clear and local| I[Implement]
-    R -->|Several credible approaches| E[Explore]
-    R -->|One risky assumption| S[Spike]
-    R -->|A durable plan| SP[Spec]
-
-    E --> SP
-    S --> SP
-    SP <--> SR["Independent<br/>spec review"]
-    SR --> I
-    I <--> IR["Independent<br/>implementation review"]
+    A["Your idea"] --> B{"Small and<br/>clear?"}
+    B -->|"Yes"| I["Build"]
+    B -->|"No"| P["Plan"]
+    P --> I
+    I --> R["Code review"]
+    R --> Q["QA"]
+    Q --> F["Final review"]
+    F --> D["Draft PR"]
+    D --> H["Human review"]
+    R -.->|"Docs only"| D
 ```
 
-Exploration and spikes are optional. Formal specifications and implementation
-include fresh inner review; choose `broad`, `selective` (default), or `by-request`
-for outer review. Clear, local changes can take the Fast route
-without unnecessary planning ceremony.
+1. **Plan, if it needs it.** Small, clear work skips this. Otherwise your agent compares approaches, tests a risky assumption, or writes a spec, which a fresh agent reviews. "Fresh" means it hasn't seen the work before.
+2. **Build it,** with tests.
+3. **Code review** by a fresh agent. When there's real risk, a second one reviews it too.
+4. **QA.** A fresh agent uses the finished version the way people will: a short look for a small fix, a thorough one for a risky change. If your agent can't run your project, it says so and asks whether to go on.
+5. **Final review.** One last look at the whole change: does it do what was asked, and is it built the right way? For a code change it's usually **full:** seven agents each look for one kind of problem, and an eighth checks what they found. It's **focused** when one look settles it, such as one price or one label. Your agent tells you the size first. Want it lighter? Say "use the lighter final review"; bigger changes to money, access or saved data still get the full one.
+6. **Draft PR.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
+7. **Human review.** Your agent asks you who should review it. Once it's merged, your agent clears away what the work left on your computer.
 
-One subscription and model can run both review passes in separate fresh contexts.
-Using different hosts or model families is an optional configuration choice.
+What a check finds gets fixed and checked again. For something tiny, one fresh agent does steps 3 to 5 together. Plain docs, and changes nobody would notice even if they went wrong, skip QA and the final review. Documents for customers don't, and steps people follow for access, money or data are checked like code. You can change the size of a review, or skip a step, by saying so.
 
-## Using the workflow
+Documents and decks work too. They get the same checks and end at a finished draft, with every number, claim and link checked against its source.
 
-Ask for work naturally or invoke a phase directly:
+## What you can ask for
 
-- **Project lead** keeps plans current and leads delivery, continuing bounded
-  work in the same task or coordinating workers for a broader project.
-- **Explore** compares credible approaches when the direction is genuinely open.
-- **Spike** proves or rejects one risky assumption before committing to a design.
-- **Spec** defines one reviewable implementation boundary.
-- **Implement** builds, verifies, and drives the selected work through review.
-- **Review PR** thoroughly reviews someone else's change and calibrates what is
-  actually blocking.
-- **Review Delivery** optionally reviews a complete integrated outcome with
-  risk-selected independent challenge, preserving ordinary inner/outer gates.
+Ask in your own words, or name a skill. If you've already built something, ask your agent to take it from there.
 
-Planning and implementation normally share a task; independent reviewers start
-fresh. A planning-only request still stops at planning. Verification is designed
-with acceptance, prioritizing the first real operation that could disprove the
-approach and making remaining platform or operator proof explicit.
+| Skill | What it does |
+|---|---|
+| `project-lead` | Runs a project and brings you one decision at a time. Say "what needs me?" for the one that matters most, or "status" for the short whole picture |
+| `explore` | Compares real options before you choose one |
+| `diagnose` | Something looks broken? It makes it happen, finds the cause, and proposes the proper fix |
+| `spike` | Tests one risky idea with throwaway code |
+| `spec` | Writes down what to build and how you'll know it works |
+| `implement` | Builds one piece of work and takes it through its reviews and QA |
+| `qa` | Uses the product the way people do and reports what's wrong. Works on one change or a whole area |
+| `final-review` | The final review of your own finished work. Picks the size, does the focused one itself, and hands a full one to `full-spectrum-review` |
+| `full-spectrum-review` | The full review, whenever you want it |
+| `review-pr` | Reviews someone else's pull request: give it the link. It reads the change, uses it, tries to disprove every finding, and suggests only what's worth raising. It posts nothing without your OK |
 
-The workflow is designed to preserve momentum. Agents continue through ordinary
-implementation and review loops, stopping only for decisions or actions that
-genuinely require user authority.
+There are smaller helpers too, such as `how` and `why` for understanding code and `show-me` for pictures.
 
-## Plans and project context
+## What's new in v3
 
-Project facts stay in the project rather than the portable workflow.
+Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, bugs traced to their cause, and reviews of other people's pull requests that test what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
 
-For durable plans, the default is a private `.agent-workflow/plans/` directory
-inside each repository, excluded through `.git/info/exclude`. You may instead
-choose a tracked or custom location, or keep compact work entirely in
-conversation. A nested planning repository is optional, not required.
+## Your plans and project facts
 
-A small repository adapter can record project-specific facts, verification
-routes, plan storage, and stricter local boundaries without copying the central
-workflow rules.
+Project facts stay in the project. Plans go in a private `.agent-workflow/plans/` folder inside each repository, kept out of Git, or wherever you choose. Small work can stay in the conversation.
 
-## Try it
-
-1. Clone this repository to a stable user-level location.
-2. Give an existing agent the path to
-   [`workflow/skills/setup-workflow/SKILL.md`](workflow/skills/setup-workflow/SKILL.md)
-   and ask it to run the read-only setup audit.
-3. Choose **on-demand** to try V2 without a persistent kernel, or **always-on**
-   to use it as your daily workflow.
-4. Select your hosts, model profiles, plan storage, and outer-review behavior.
-5. Review the proposed configuration changes before setup applies them.
-6. Open fresh sessions and begin working naturally.
-
-The setup agent verifies host support and keeps one canonical installation rather
-than maintaining copied skills for each application.
-
-For package structure and behavior, see the
-[package overview](workflow/README.md). For installation, host configuration,
-switching modes, and removal, see the
-[setup and uninstall guide](workflow/docs/SETUP.md).
+The [package overview](workflow/README.md) covers the structure, and the [setup steps](workflow/docs/SETUP.md) are what your agent follows.

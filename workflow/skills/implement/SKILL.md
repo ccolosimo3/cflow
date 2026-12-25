@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement one operator-selected work item in its minimum-sufficient repository-conventional shape, verify it proportionally, and drive inner and selected outer review to completion. Use for own-work execution; not for planning or coworker PR review.
+description: Implement one operator-selected work item in its simplest complete shape, verify it proportionally, and take it through its code reviews, QA and final review. Use for own-work execution; not for planning or coworker PR review.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
 and `../../references/TESTING.md` completely.
@@ -24,6 +25,10 @@ adapter. Reuse unchanged authority reads only as permitted by the kernel.
 
 Confirm implementation is selected directly or by an existing end-to-end grant.
 Continue here by default under `WORKFLOW.md`; a phase change requires no new task.
+
+**If something's broken and the cause isn't known, read and follow `../diagnose/SKILL.md`
+first.** Then apply the smallest fix that removes the cause, and repeat the steps that
+showed it. No speculative fallback or guard code.
 
 - **Fast:** require every Fast condition in `WORKFLOW.md`, a clear raw ask,
   behavioral acceptance, and one focused falsifier. Do not manufacture a spec.
@@ -52,13 +57,6 @@ These methods apply only within an already-selected implementation. They do not
 select a phase, expand scope, or require an additional label, artifact, or
 receipt.
 
-- **Diagnosis-heavy bug:** When the affected boundary is practical, observe the
-  reported symptom there before editing, narrow plausible causes, confirm the
-  selected mechanism with repository or runtime evidence, then apply the smallest
-  fix and repeat the same observation. Do not start with speculative fallback or
-  guard code. If exact reproduction remains unavailable after the narrowest
-  reasonable attempt, state why and use the strongest safe proxy plus the exact
-  remaining real-boundary proof instead of stalling or inventing weak automation.
 - **Repeated corrective layers:** Apply `WORKFLOW.md`'s shared-assumption diagnosis
   before another workaround, expanded harness, or broad rerun. Use the smallest
   discriminating observation at the affected owner; record the conclusion and
@@ -89,7 +87,7 @@ receipt.
   cleanup, and convergence only where changed state or side effects make them
   applicable; prove the material transitions at the real operation boundary.
 
-A simpler repository-conventional mechanism may replace a planned mechanism when
+A simpler mechanism may replace a planned mechanism when
 observable behavior and approved contracts remain intact. Return to planning only
 when a correction changes behavior, scope, authority, safety, or the Task's risk
 boundary. Record adjacent work as a reconciliation fact rather than absorbing it.
@@ -117,14 +115,16 @@ delegated worker returns those reconciliation facts. Commit every
 in-scope change as real commit(s) without amend, squash, rewrite, push, or external
 mutation, and disclose any preserved unowned working-tree change. Apply
 `REVIEW.md`'s documentation-only off-ramp after reading it; otherwise invoke
-`review-change`, which owns handoff and the inner/configured outer correction loops.
+`inner-review`, which owns handoff and the inner/configured outer correction loops.
 
 ## Complete
 
-After review approval or a documentation-only off-ramp determination, confirm the
-live tip and that no in-scope change remains uncommitted. Do not mutate the
-certified tip. Apply `PLANNING.md`'s scratch-output retention rule at closeout.
-If a proof fails, distinguish whether it disproves product behavior or only its
+After review approval, have a fresh agent run `qa`, then use `final-review`, as
+`WORKFLOW.md` sizes them. A delegated worker returns first, and its lead runs them,
+unless the worker owns the item end to end. Then, or after a documentation-only off-ramp
+determination, confirm the live tip and that no in-scope change remains uncommitted. Do
+not mutate the certified tip. Apply `PLANNING.md`'s scratch-output retention rule at
+closeout. If a proof fails, distinguish whether it disproves product behavior or only its
 own premise/harness before reporting implementation state.
 Report under `KERNEL.md`, retaining `WORKFLOW.md`'s source, candidate, authority,
 evidence, and remaining-proof facts in the existing work item/evidence owner or,
@@ -135,11 +135,9 @@ no artifact solely for reporting format.
 
 When `KERNEL.md`'s receipt trigger applies, including to a terminal partial,
 blocked, or abandoned implementation, read `../../references/RECEIPTS.md` and
-project the evidence already gathered above into its self-report, including
-attributed completed reviews; do not rerun or recollect evidence. Keep
-the normal chat completion even when the durable write is skipped.
+append its one line from what you already know.
 
-Do not include findings or an internal ledger. When the operator asks for a PR,
-compose its body from `../../templates/pr-body.md`; pushing, opening/editing the
-PR, tracker mutation, or any other external action still requires `KERNEL.md`
-approval.
+Do not include findings or an internal ledger. When the item is finished here, offer a
+draft pull request, or say there's no remote to open one on. After a yes, compose its body
+from `../../templates/pr-body.md`; pushing, opening/editing the PR, tracker mutation, or any
+other external action still requires `KERNEL.md` approval.

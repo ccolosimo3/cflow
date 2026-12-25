@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA"
+  short_description: "Use the running product and report what is wrong"
+  default_prompt: "Use $qa to try this change in the running product."
+policy:
+  allow_implicit_invocation: true
