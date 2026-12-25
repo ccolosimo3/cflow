@@ -1,4 +1,4 @@
-# V2 Pull Request Body
+# Pull Request Body
 
 Write for a teammate who understands the product and repository but has not read
 private plans. Lead with observable behavior and motivation. Keep technical names,
@@ -47,7 +47,10 @@ they carry information a reviewer needs; omit empty headings.
 - <optional non-obvious migration, rollback, or reviewer-relevant tradeoff>
 ```
 
-Use an outcome-first sentence-case title. Report only observed results that apply
+**Title:** say what the change does, in plain words a teammate gets at a glance; leave
+symptoms and numbers for the summary.
+
+Report only observed results that apply
 to the candidate. Evidence from an earlier revision may be reused when no change
 to relevant code, configuration, dependencies, or environment can invalidate it;
 identify the tested revision and briefly explain why the evidence still applies.

@@ -1,4 +1,4 @@
-# Agent Workflow V2 Routing
+# cflow Routing
 
 This file owns phase selection, planner coordination, and shared handoff
 semantics. Phase skills own only their phase-specific work.
@@ -6,17 +6,24 @@ semantics. Phase skills own only their phase-specific work.
 ## Available graph
 
 ```text
-plan
+plan                                                                            Issue
   -> explore, when the approach is genuinely open
   -> spike, when one load-bearing bet can be falsified cheaply
   -> spec
   -> inner spec review <-> revision
-  -> outer spec review <-> revision, when selected by policy or request
+  -> outer spec review <-> revision, when selected by policy or request         Shaped
   -> implementation
   -> inner implementation review <-> patch
-  -> outer implementation review <-> patch, when selected by policy or request
-  -> complete
+  -> outer implementation review <-> patch, when selected by policy or request  Built
+  -> qa <-> patch, unless the size below is None
+  -> final review <-> patch, focused or full                                    Proven
+  -> draft pull request, bots answered and checks green                         Ready
+  -> ask the operator who reviews it, then ask that person                      In review
+  -> a person approves it                                                       Approved
 ```
+
+The names on the right are the stage an item has reached once that step is done. Use
+them to say where things stand.
 
 Skill discovery is not phase selection. A clear operator request in ordinary
 language may select the matching user-facing phase; relevance alone may not
@@ -24,23 +31,24 @@ start, expand, or chain a phase, create its artifacts, dispatch work, grant
 authority, or claim fresh-context independence. Only a selected phase's
 declared handoff may start its review child.
 
-The graph is not a mandatory pipeline. Without a clear end-to-end grant, the
-operator selects each substantive phase: explore, spike, spec, or implementation.
+The graph is not a mandatory pipeline. Explore starts on its own when the
+approach to agreed work is open. Without a clear end-to-end grant, the operator selects
+each other phase: spike, spec, or implementation.
 A clear request to implement or own one named work item end-to-end selects the
 minimum necessary route through required preparation, formal spec and its
-declared reviews when the route requires them, implementation, and implementation
-review. It does not select another work item, manufacture explore or spike
-without a positive trigger, authorize a gated action or external publication,
-expand scope, or transfer a product-direction choice to the agent. Broad
-completion language selects this route only when current context identifies one
-work item and completion responsibility; otherwise resolve the context before
-chaining phases.
+declared reviews when the route requires them, implementation, implementation
+review, and the graph's `qa` and final review. It does not select another work
+item, manufacture explore or spike without a positive trigger, authorize a gated
+action or external publication, expand scope, or transfer a product-direction
+choice to the agent. Broad completion language selects this route only when
+current context identifies one work item and completion responsibility;
+otherwise resolve the context before chaining phases.
 
 Selecting formal spec or implementation includes its required inner review as
-that phase's completion gate; do not pause merely to ask whether to start it.
-Once a review gate starts, its same-reviewer correction loop continues
-autonomously until approved, blocked by a material decision, or its bounded retry
-limit is exhausted.
+that phase's completion gate; selecting implementation also includes the `qa` and
+final review below. Do not pause merely to ask whether to start them. Once a
+review gate starts, its same-reviewer correction loop continues autonomously until
+approved, blocked by a material decision, or its bounded retry limit is exhausted.
 
 For one bounded work item, default to planning and implementation in the same
 task through the applicable phase skills. A planning-only request stops at its
@@ -55,13 +63,12 @@ certifying reviewers always start fresh; authors never certify their own work.
 
 - **Fast:** outcome and shape are clear, the change is local and reversible, no
   consequential outer-gate surface is touched, and one focused proof can falsify
-  it. Skip formal explore/spec; implement and use the inner review floor.
+  it. Skip formal explore/spec; implement, use the inner review floor, then `qa` and
+  the final review below.
 - **Standard:** the work needs a durable implementation plan but no unresolved
   architecture bet. Use spec and implementation with their required reviews.
 - **Assured:** consequential risk is present. Use explore or spike only for real
   uncertainty, then spec and implementation with their required reviews.
-
-“More review might help” is not a route trigger.
 
 Use Fast when its conditions hold unless the operator selected a formal spec.
 Apply the outer policy independently to each selected spec and implementation
@@ -71,7 +78,7 @@ completed gates merely because routing guidance changed.
 
 ## Host and outer-gate policy
 
-Read `HOST.local.md` from the canonical V2 package root when present. It owns
+Read `HOST.local.md` from the canonical package root when present. It owns
 available hosts, named model profiles, workload preferences, and outer routing;
 repository adapters do not.
 Without one, use `selective` outer review and the current host/profile in separate
@@ -92,8 +99,14 @@ worker, or change review gates. A current-session operator choice wins. If a hos
 select a required profile, report that limitation; inherit a host
 default only when the applicable preference permits it.
 
+Start an agent on this host's own models with its native isolated agents first, and its
+CLI only when those aren't available. In Claude, that means Claude's own subagents in the
+desktop app: fresh, with the model and effort chosen, resumed by message. Start another
+host's agent with its command, as `HOST.local.md` records.
+
 When distinct corrections repeatedly add the same state, coordination, or
-caller workaround, examine their shared assumption before adding another layer.
+caller workaround, examine their shared assumption, and look up the standard way, before
+adding another layer.
 Distinguish a design problem from an unsupported obligation, a faulty proof,
 an environment/tooling limitation, or separate legitimate edge cases. Reconsider
 only the implicated boundary; preserve the candidate and causally valid evidence.
@@ -113,9 +126,8 @@ already-selected reviewer and its profile remain unchanged except for
 An explicit inner-review mapping from the actual author's profile takes precedence
 over `inherit`; it selects one fresh reviewer, not an additional review round.
 `Inner review: inherit` means the actual spec author or implementer's host and
-model/effort profile in a fresh context. Prefer that host's native isolated agent;
-use its same-host fresh CLI context when needed. Coworker PR challenger recipes,
-outer-review lists, and coordinator defaults do not select an inner reviewer.
+model/effort profile in a fresh context. Coworker PR challenger recipes, outer-review
+lists, and coordinator defaults do not select an inner reviewer.
 Cross-host inner review requires an explicit inner profile or operator choice.
 
 Outer review does not require a different host, provider, model family, or exact
@@ -150,10 +162,7 @@ A direct request for outer review selects it in every mode. A request to review
 completed work runs the pending inner gate, or the configured outer when inner
 is complete; it does not duplicate an open gate. A quick status, wording, or
 configuration check does not by itself select a certifying review. Do not ask
-for a waiver when policy skips it. Existing `risk-selected` means `selective`;
-`operator-invoked` and `disabled` mean `by-request`. Keep these existing values
-working without a forced config migration; never change a user's preference
-merely to adopt new names.
+for a waiver when policy skips it.
 
 For a selected outer gate, first resolve the eligible profiles for the actual
 authoring/implementation host and applicable complexity tier. An author-specific
@@ -195,9 +204,8 @@ report a missing capability only after those permitted recovery paths fail.
 
 A named surface selects a `selective` outer gate only when the work creates or
 materially revises its external, persisted, or security invariant, authority,
-failure/recovery behavior, provider/toolchain behavior, or rollout. Proximity,
-code volume, or “more review might help” is insufficient. These selectors do not
-limit an explicit request or the broader coverage of `broad`.
+failure/recovery behavior, provider/toolchain behavior, or rollout. These
+selectors do not limit an explicit request or the broader coverage of `broad`.
 
 When required source reviews are complete and only later runtime or operator
 evidence remains to be reviewed, use `REVIEW.md`'s evidence-only completion mode
@@ -205,8 +213,31 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
-A `full-spectrum-review` sweep is optional and advisory, selected only by the
-operator. It never replaces inner, outer, or delivery review.
+Finish own work with `qa`, then one final review of the whole. In `qa`, a fresh agent
+that didn't build it uses the finished version; the builder trying it doesn't count.
+**Full is the usual size for a code change.** Go focused only when one look settles it, such
+as one price or one label, or when the operator says so. Say which size when the item
+starts, and check it again when it's built. The operator can change it, or skip `qa` by name.
+`HOST.local.md` can make focused the usual size. Then a change one look can't settle is still
+full when a mistake could cost money, access or saved data, or can't be undone, and when
+you're not sure.
+
+- **Full,** `full-spectrum-review`: every other code change, and other work where a mistake
+  would do lasting harm. One line can be full, such as how amounts are rounded.
+- **Focused,** `review-delivery`: changes one look settles, and work that isn't code, such as
+  a deck or a document for customers. For something as small as one price, one fresh agent
+  does the code review, `qa` and this together.
+- **None,** and no `qa`: only docs, or wording nobody acts on, in a code project; and work
+  nobody would notice, even if it went wrong. Never a deck or document for customers. Size a
+  document that people follow for access, money or data like code.
+
+Apart from that one-agent case, the final review doesn't replace inner or outer review.
+Under a `by-request` outer policy, `qa` still runs, but the final review waits for the
+operator to ask.
+
+A review bot's comment is a hint, not a verdict: check it in the code, reply, and close it.
+Fix the problems this change caused, and send fixes back to the same reviewers and `qa`
+agent, who recheck only what the fix affects.
 
 ## Planner ownership and delegation
 
@@ -226,8 +257,6 @@ purpose. The planner checks
 load-bearing claims and alone turns the evidence into plans, phase choices, and
 operator-facing recommendations.
 
-Re-review follows `REVIEW.md`'s same-reviewer and bounded recovery rules.
-
 ## Shared handoff envelope
 
 ```text
@@ -239,6 +268,7 @@ Acceptance: behaviors that must hold
 Evidence: exact commands/results and the revision, counts, hashes, or artifacts proved
 Risk / remaining checks: blocked, stale, operator-only, or intentionally unselected
 Phase / stop: selected workflow phase and exact return condition
+Snags, only if receipts are on: ask the worker what got in its way, even briefly, with the error but no secrets or personal paths, or none
 ```
 
 Use these as semantic contents, not mandatory headings or a new artifact.
@@ -258,9 +288,11 @@ authority or spend, a safety boundary, irreversible scope, or the currently
 authorized task.
 
 Park a decision or blocked proof that affects one branch while independent
-authorized work continues. Batch genuine operator questions with the recommended
-default and consequence; yield early only when every useful path depends on an
-answer or an agreed checkpoint requires it.
+authorized work continues. Give each genuine operator question a recommended
+default and consequence, and group only independent ones that can each be answered
+from their own line. A project lead asks and yields as its skill says; any other
+task yields early only when every useful path depends on an answer or an agreed
+checkpoint requires it.
 
 When the operator says `keep going`, `finish`, `do not stop`, or `run until
 <result>`, the active owner states one checkable exit predicate and continues

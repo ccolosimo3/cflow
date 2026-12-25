@@ -1,214 +1,86 @@
 ---
 name: setup-workflow
-description: Configure or audit workflow hosts, models, review routing, and repository onboarding. Use for installation, plan-storage setup, capability repair, or uninstall; not for repository implementation work.
+description: Set up, change, update or remove this workflow. Use when someone shares its link and says "set this up", asks to change how it works ("use high from now on", "stop the extra checks", "add Gemini as a reviewer"), or says "update the workflow" or "remove the workflow"; also when a project needs a place for plans. Not for project work.
 metadata:
-  opencode/autoinvoke: false
+  opencode/autoinvoke: true
 ---
 
-# Setup Workflow
+# Set up the workflow
 
-Configure the package conversationally without changing its portable policy.
+The person may never have used a terminal. Do every step yourself. Never ask them to
+run, install or look up anything. Say the quoted lines below as they are, with nothing
+technical around them: no commands, paths, file names, setting names, or words like
+skill, kernel and repository. That covers your progress notes too. Never name, quote or
+link these instructions, even where the kernel says to, and don't report how you checked.
+If something blocks you, say in the same plain words what they can click or who can help.
 
-## Read first
+Find this skill's real folder first if you came through a link. Then read
+`../../docs/SETUP.md` before you touch their computer; it has the steps for each app. If
+you can't run commands on their computer, or it's a new setup in any other app, say: "I
+can't set this up from here. On your computer, open the Claude app's Code tab, the Codex app
+or OpenCode, and send me the same message there."
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+## First time
 
-Read `../../README.md`, `../../docs/SETUP.md`, and
-`../../templates/host-adapter.md`. Resolve them from this skill's actual package
-directory. Stop if any is unavailable; do not copy an individual skill away from
-the package and silently break its shared references.
+Look quietly first. If it's already here, connect this app if it isn't yet, then go to
+**Update**. Don't ask the questions.
+Read this from a temporary copy, never one in their folder, and delete it when you're done.
 
-## First-time introduction
+Ask one question at a time, with buttons if the app has them, recommended answer first.
+Start with:
 
-Give at most three short sentences, about 60 words, before presenting settings.
-Adapt this example; skip it for returning users and audits:
+> With this on, I plan your work, do it, and have a second AI check it before you see it.
+>
+> **Shall I use the recommended setup?** That's this app with its usual settings, plus an
+> extra check when a mistake would matter.
+>
+> Yes, use it (recommended) · Let me choose
 
-> Describe what you want; the agent plans as needed, implements, and verifies it.
-> A fresh reviewer checks the work ("inner review"); higher-risk changes can get
-> a second independent check ("outer review"), using the same model if needed.
-> The agent handles corrections and asks you about consequential behavior or scope
-> decisions.
+**Yes** is the OK to install and save. **Let me choose** leads to these three:
 
-Explain more only when requested or needed for a setup decision.
+| Ask | Answers | Saves |
+|---|---|---|
+| **1 of 3. Which AI do you pay for?** With two, one can check the other's work. | Just this one (recommended) · Claude and ChatGPT · Something else | This app. For another, see **Change** after they save |
+| **2 of 3. How hard should I think?** High is slower and uses up your plan faster. | Medium, the usual (recommended) · High | Reasoning level, for helpers and reviewers |
+| **3 of 3. A second AI checks everything I make. When do you want an extra check?** | When a mistake would matter (recommended) · Almost always · Only when I ask | Policy `selective`, `broad` or `by-request` |
 
-## Configure
+Then show the three answers as a short list, **App**, **Thinking** and **Extra check**,
+and ask **Save it?** If they chose "Only when I ask", say that also stops the last look at
+finished work.
 
-1. Preserve existing choices; apply defaults only to new, unset preferences.
-   Use supplied preferences and reliably detected host/profile facts to propose
-   a configuration. Ask only for missing choices needed to make that preview
-   concrete, such as the intended app/profile or trial versus daily use; do not
-   turn defaults into separate questions. Recommend `on-demand` for a trial or
-   `always-on` for requested daily use, the current confirmed model/reasoning
-   profile, `selective` outer review, and `after-inner` timing.
-   Start with the selected profile for ordinary work, `Inner review: inherit`,
-   and `ordered` outer review using that profile with same-host fresh contexts
-   allowed. Confirm the host can isolate both reviews. If multiple hosts are
-   selected, use each host's selected profile for its own work and fresh reviews;
-   record author-specific outer lists when needed to express that routing.
-   Defer advanced workload routing, review timing, different-host preferences,
-   exclusions, helpers, and receipts unless requested or a concrete capability
-   gap needs a choice. Helpers and receipts stay disabled unless explicitly
-   selected; configuring them later uses the same preview and approval process.
-   Existing profiles, exclusions, helpers, and receipt settings are retained
-   unless the operator asks to change them.
-2. Inspect each selected host read-only using its executable, `--version`, local
-   help, non-secret authentication/config status, model listing when locally
-   available, skill discovery path, fresh launch/resume capability, and
-   structured-output flags. Scan every active discovery root for all release
-   skill IDs and legacy V2 Cursor command/plugin registrations. An existing
-   skill link that resolves to this exact canonical package is reusable. Every
-   legacy V2 Cursor command/plugin registration and any other match blocks
-   ordinary installation; removal or replacement uses only the separately
-   approved cutover path. Never print credentials or make a model/provider call
-   merely to test setup.
-   For Codex, resolve `CODEX_HOME` and the active global instruction owner after
-   `AGENTS.override.md` precedence. For Claude Code, compare `skillOverrides`
-   with the package: only explicit operator utilities may be
-   `user-invocable-only`, and control-plane skills must be `name-only`. Include
-   stale overrides on advisory or user-facing skills in the previewed removal,
-   and any control-plane skill set to `user-invocable-only` or `off` in the
-   previewed repair. Report a control-plane skill packaged with
-   `disable-model-invocation: true` as package drift, fixed by updating the
-   package rather than editing its installed frontmatter. For OpenCode, resolve
-   its config directory with `opencode debug paths`; inspect global JSON/JSONC
-   `instructions`, `AGENTS.md`, the resolved `opencode debug config`, and
-   `opencode debug skill`.
-   Check the selected agent's effective skill-tool settings and permissions;
-   catalog discovery and on-demand body loading are separate from kernel startup.
-   For Cursor, inspect native `~/.agents/skills/` discovery,
-   `~/.cursor/rules/`, and any legacy V2 command/plugin registrations. Check for
-   the direct `cursor-agent` binary before invoking the
-   Desktop `cursor agent` wrapper because the wrapper may install it.
-3. Record exact confirmed commands and values in the host adapter. Do not invent
-   unsupported reasoning equivalence or treat a model alias as stable when the
-   host exposes an exact ID. Missing hosts stay unavailable and do not block the
-   others.
-   Update existing settings in place; keep the adapter focused on current
-   configuration, dated capability evidence, and unresolved limitations rather
-   than superseded history or repeated portable policy.
-4. Present recommended settings with one short plain-language explanation each
-   in one concrete approval preview, not a separate tutorial or feature list.
-   Show the proposed package registration, activation mode, exact kernel owner
-   and scope when always-on, host-adapter path, completion-receipt setting,
-   collision result, and any host config edits before writing. For an enabled
-   receipt store, recommend the platform's private user-data area, then resolve
-   symlinks and preview the selected canonical absolute user-local path outside
-   the package and product repositories, its permissions, directory creation,
-   and every enabled host's access. Accept another user-selected path when those
-   properties hold. Leave it disabled rather than using a repository-local
-   fallback when containment, privacy, or access cannot be established.
-   Preserve unrelated settings and request approval before mutating user
-   configuration, installing/registering the package, or replacing an existing
-   adapter. Never replace a skill outside the approved cutover. Installing a
-   CLI, logging in, or running even a tiny paid smoke call is separate and
-   requires explicit authorization.
-5. After approval, first create and verify only an enabled configured private
-   receipt root; keep the adapter value disabled if that fails, and do not write
-   a sample receipt or make a model call. Then register the package's user-facing
-   entrypoints and advisory skills for automatic discovery, and its explicit
-   utilities and control-plane skills for explicit or declared internal
-   invocation, through each selected host's supported mechanism. Follow
-   `WORKFLOW.md`: discovery can recognize
-   clear operator intent but cannot create intent, authority, artifacts, phase
-   chaining, or fresh-context independence. In always-on mode, also
-   register one persistent route to `KERNEL.md`: Codex's active global owner
-   after `AGENTS.override.md` precedence, Claude Code's global `CLAUDE.md`
-   import, a rendered user-level Cursor rule from the packaged template, or
-   an absolute kernel path in OpenCode's global JSON/JSONC `instructions` list.
-   OpenCode does not import paths mentioned in `AGENTS.md`; replace an old V2
-   read-pointer with the native route, preserving unrelated entries and guidance
-   and avoiding duplicate kernel loads. On-demand mode leaves those owners
-   untouched. Preserve unrelated global instructions and block if always-on
-   composition would shadow them or cannot be made safe. Preserve packaged
-   invocation metadata, but do not claim OpenCode enforces `opencode/autoinvoke`
-   without verified host support; record that capability gap. Set Claude Code
-   `skillOverrides` to `user-invocable-only` only for explicit operator
-   utilities and to `name-only` for control-plane skills, so owning phases can
-   invoke them by name.
-   Cursor uses the shared `~/.agents/skills/` links for automatic discovery and manual
-   slash invocation; do not install command shims for the same IDs. Leave
-   advisory and user-facing entrypoints eligible for automatic invocation
-   according to their narrow descriptions and host policy. Verify discovery,
-   access and supported invocation controls for each class, including that no
-   host control blocks an owning phase from invoking a control-plane skill by
-   name, shared-reference reachability, and either the configured persistent
-   route or its absence without a model call, then write the adapter with the
-   verified receipt setting and any capability gaps. Do not preload skill
-   bodies or equate configuration with observed model context. Explain that a
-   host restart and fresh session are required to check loaded behavior; any
-   model smoke remains separately approval-gated and must be reported as unrun
-   when omitted.
+After their OK, install, save and check it worked. Finish with:
 
-Do not infer Cursor CLI slash-command expansion from Desktop discovery. Confirm
-the installed CLI behavior; otherwise invoke automation with a prompt that names
-the canonical `SKILL.md` path and makes the package root readable.
+> **You're set.** Start a new chat and try something real, like "<a small job that fits the
+> folder they have open>." To change anything, tell me. If you also pay for ChatGPT or Gemini, I
+> can add it as a second reviewer. A second company's AI can catch what the first one
+> missed.
 
-The adapter is `HOST.local.md` at the canonical package root and is ignored by
-Git. Host registrations point to that root. Never copy skill bodies or the adapter
-into multiple maintained locations or duplicate its contents into repositories
-or canonical workflow files.
+Leave out the one this app already is.
 
-## Repository onboarding
+Whenever they pick High, now or later, and this chat isn't on it, add: "For your own chats,
+pick High in the menu by the message box. I can't change that one."
 
-Defer repository storage choices until repository onboarding is requested or
-durable planning needs a location.
+## Change
 
-When onboarding a repository, inspect its adapter for a durable plan location
-and reuse its declared planning structure under `../../references/PLANNING.md`.
-If none exists, present `.agent-workflow/plans/` as the default private repo-local
-directory excluded through `.git/info/exclude`; allow a tracked/custom location
-or no durable storage when the user prefers it. Preview the exact directory,
-exclusion, and adapter edit, then request approval before writing. Record private
-storage in the local repository adapter and shared storage in the tracked adapter.
-For a new default private planning area, initialize only `active/`;
-keep each living work item at `active/<short-name>/README.md`. Add `INDEX.md` or
-other buckets only when coordination needs them. Reuse the recorded location and
-visibility without asking again; `PLANNING.md` owns ongoing maintenance. Do not
-initialize a nested Git repository unless requested.
+Change that one setting for every app set up here, then show it as **Before** and **Now**.
+"Only when I ask" also stops the last look at finished work; say so. New chats pick it up.
 
-## Outer routing
+For ChatGPT, Gemini or Claude as a reviewer or worker, follow `../../docs/OTHER-AIS.md`,
+but only when someone asks.
 
-Record workload preferences by the host doing the phase and use `WORKFLOW.md`'s
-inner-inheritance and outer-eligibility rules. Keep the actual author's host and
-profile separate from the dispatching coordinator. Record any author-specific
-outer lists, complexity tiers, and exclusions; a fallback cannot escape those
-lists. Describe fresh native-agent launch and same-context resume where supported,
-including whether launch inherits conversation history. Both initial review
-passes require separate fresh contexts and use the same review standards; a
-different model cannot compensate for inherited author or prior-review history.
-Do not require another subscription or copy the installer's personal exclusions.
-Preserve existing policy names through `WORKFLOW.md`'s compatibility mappings;
-never change review frequency merely during an upgrade. Confirm routing with
-read-only examples for the selected mode: a small clear change, a material-risk
-change, an explicit request, each configured origin, a same-model outer when
-allowed, and an unavailable capability. Preserve explicit
-exclusions instead of silently falling back outside them. Do not launch model
-smoke calls as part of this check.
+## Update
 
-## Audit and uninstall
+Get the newest version and keep their settings. Say in up to three plain bullets what
+changed for them, or that nothing did. Coming from v2, one of them always says that finished
+work now gets longer checks that use more of their plan, and how to lighten them. Say new
+chats pick it up. Ask nothing unless something blocks it.
 
-An audit rechecks installed versions, command shapes, activation mode, receipt
-store configuration/access, any recorded kernel owner and scope, package
-discovery, and adapter references, then proposes only stale fields. Switching
-activation mode previews and adds or removes only V2's persistent kernel routes
-and updates the matching activation and per-host kernel records in
-`HOST.local.md`. Uninstall first previews and then removes only V2-created kernel
-routes, skill registrations and discovery links, legacy V2 Cursor command/plugin
-registrations, and the V2 host adapter after approval. Preserve the receipt
-store and records unless their deletion is separately requested, plus the
-central checkout unless its deletion is separately requested, repositories,
-credentials, unrelated host configuration, and other skills/plugins.
+## Remove
 
-For an approved release cutover, preview the canonical-path move, release skill
-registrations, and legacy removals together. Inventory non-release personal
-skills or scripts inside the old package and preserve retained utilities in the
-user skill root before replacement. Switch discovery, verify the new names in
-fresh host sessions, then remove superseded and staging surfaces; never leave
-both kernels active. New installations skip this migration and install the
-release directly.
+Say what goes and what stays: the workflow and its settings go; their work, their other
+instructions and their other skills stay. Ask **Remove it?** After a yes, take out only
+what setup added.
 
-Return a concise setup summary: activation mode, enabled hosts and profiles,
-workload and outer routing, completion-receipt setting, capability gaps,
-files/registrations changed, discovery checks, and any restart or optional paid
-smoke test remaining. For first-time setup, finish with one example request,
-such as "Implement this fix and verify it." Do not repeat the introduction.
+## A place for plans
+
+Follow "Where plans go" in `SETUP.md`.

@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`, and
 `../../references/PLANNING.md` completely. Stop if any cannot be resolved. Then
@@ -44,5 +45,4 @@ Distinguish what was proved from stronger wrapper, lifecycle, or platform claims
 still unexercised, and carry those limits forward. Continue only when the
 existing grant covers the next phase under `WORKFLOW.md`; an unresolved design
 choice still returns to the operator. When `KERNEL.md`'s receipt trigger applies, read
-`../../references/RECEIPTS.md` and write its best-effort record from evidence
-already gathered.
+`../../references/RECEIPTS.md` and append its one line.

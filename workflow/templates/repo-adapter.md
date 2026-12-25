@@ -37,6 +37,6 @@ know; it does not copy workflow policy.
 - Checkout/worktree constraints specific to this repository
 - Repository-specific access or tooling needed for verification
 
-User host/model/reviewer preferences belong in the V2 host adapter, not here.
+User host/model/reviewer preferences belong in the cflow host adapter, not here.
 State unavailable repository capabilities plainly. This adapter may require
-stricter behavior but cannot widen the V2 kernel's authority or review rules.
+stricter behavior but cannot widen the kernel's authority or review rules.

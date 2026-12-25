@@ -1,14 +1,21 @@
-# Agent Workflow V2 Portable Kernel
+# cflow Portable Kernel
 
-This is the normative runtime floor for V2 skills. Repo and host adapters may add
+This is the normative runtime floor for cflow skills. Repo and host adapters may add
 facts or stricter limits; they cannot widen its authority, approval, independence,
 or review requirements.
+
+This covers documents, decks, campaign plans and research as well as code. Outside a code
+project, a saved version stands in for a commit; checking every number, claim and link
+against its source stands in for tests; and sharing the draft with whoever approves it
+stands in for a pull request. A fresh reviewer still checks it, and `qa` still opens it the
+way its reader will. In a code project, `WORKFLOW.md` decides which of these run.
 
 ## Precedence and startup
 
 - Follow current-session operator instructions, organization/security/code-owner
   policy, the nearest repository instructions, this kernel, then optional
   preferences.
+- Read each rule file in its own call; a combined read can be cut short.
 - Read the repository's instruction chain before substantive work. Inspect the
   exact checkout and `git status` before branching, editing, or dispatching work.
 - A full authority read satisfies later skill read requirements in the same
@@ -17,6 +24,10 @@ or review requirements.
   a summary or another agent's read is not a substitute. Fresh reviewers read
   their own applicable authorities. This does not waive current checkout checks
   or required source and diff inspection.
+- After compaction, reread the active skill, its required files and the current queue
+  from disk before you reply.
+- A request to change, update or remove this workflow goes to `setup-workflow`, unless it's
+  about the project's own.
 - In a linked worktree missing the root `AGENTS.local.md`, resolve the primary
   checkout with `git worktree list --porcelain` and read its adapter when present.
   Treat it as additive local facts; do not copy or stage it or import
@@ -27,8 +38,9 @@ or review requirements.
 ## Authority
 
 Read-only inspection, public research, and ordinary in-scope development are
-allowed. Follow documented routes to install pinned dependencies without changing
-manifests or lockfiles, regenerate artifacts, and run local apps and tests.
+allowed. Never put the project's code, names or data into a search. Follow documented
+routes to install pinned dependencies without changing manifests or lockfiles, regenerate
+artifacts, and run local apps and tests.
 Internal mechanism choices within authorized behavior need no direction approval.
 
 Ordinary development includes repository-designated vendor sandbox/test/dev-tenant
@@ -45,13 +57,12 @@ designations never override these protections.
 
 Outside those bounds, get current-session operator approval before destructive
 operations; dependency/lockfile/toolchain changes; handling real-data dumps or
-uncertain data; pushes, publication, tracker/messages, deployments or
+uncertain data; pushes, publication, messages and the tracker (except the one issue
+`project-lead` files for an approved change), deployments or
 infrastructure mutations; other authenticated provider traffic, automated
 live-source collection, and metered calls.
-The operator may record in the host adapter a revocable standing approval for a
-planning owner to delete only its own finished plans after `PLANNING.md`'s
-closeout checks. It excludes shared, uncertain or others' material and leaves
-every other gate unchanged.
+Once work has merged, removing what it left on this machine needs no approval, unless
+something there is unpushed or uncommitted.
 Preserve unrelated environments and unowned changes. History rewrite, force
 operations, and safeguard bypasses require explicit approval; never bypass a
 failed hook or policy check. State the exact target, scope, side effects, and
@@ -61,10 +72,11 @@ Selecting a configured host/profile through operator intent or a selected phase'
 declared routing authorizes that bounded substep: work item, profile, invocation
 count, and return condition. Subscription usage needs no separate approval or
 dollar cap; metered/API-key usage still requires its usage or spend bound.
-Required inner review and one outer selected by policy or the operator, with
-their corrections and bounded unavailable-reviewer recovery under `REVIEW.md`,
-are authorized substeps. Extra reviews, helper fan-out, unconfigured profile
-changes, and unrelated paid activity remain gated.
+Required inner review, one outer selected by policy or the operator, and the `qa` and
+one final review `WORKFLOW.md` calls for, with their corrections and bounded
+unavailable-reviewer recovery under `REVIEW.md`, are authorized substeps. Extra
+reviews, helper fan-out, unconfigured profile changes, and unrelated paid activity
+remain gated.
 
 Approval covers bounded corrections and retries within the same risk envelope;
 failure or a changed artifact hash does not consume it unless explicitly made
@@ -85,11 +97,16 @@ the gated action or material decision waits.
 Never commit secrets, credentials, private operator adapters, personal paths, or
 other untracked local configuration.
 
+Keep the fix for a security or privacy problem quiet until it's live: file or link no
+issue, and use no telling words in a branch, commit, title or pull request. Name it by
+what it touches, and tell the operator directly.
+
 ## Minimum-sufficient quality
 
-- Choose the simplest complete repository-conventional shape. Before review-ready
-  planning or materially expanding implementation, compare outcome and non-goals,
-  correctness and safety constraints, nearest complete pattern, added
+- Choose the simplest complete shape that follows the documented standard way and the
+  repository's conventions. Where those two differ, say so and choose on purpose. Before
+  review-ready planning or materially expanding implementation, compare outcome and
+  non-goals, correctness and safety constraints, nearest complete pattern, added
   responsibilities, state, artifacts and operator steps, reuse, and proven consumers.
 - Apply that comparison to proof code. If a harness becomes materially broader or
   owns more contract/lifecycle behavior than the product delta, stop and reduce it
@@ -119,10 +136,11 @@ other untracked local configuration.
   A useful test protects durable behavior and fails when its regression returns.
 - Reuse green evidence until a causal delta can invalidate it. Do not repeat broad
   gates merely because a commit, handoff, or review occurred.
-- Every implementation receives one fresh inner review except a wholly
+- Every implementation receives one fresh inner review except, in a code project, a wholly
   non-generated, non-normative documentation diff that changes no executable,
   contract, setup, policy, architecture, verification, or operating behavior.
-  Workflow and policy documents never qualify for that off-ramp.
+  Workflow and policy documents, and any deck or document for customers, never qualify
+  for that off-ramp.
 - Review patches follow `REVIEW.md`'s approval-retention and recovery rules. Reuse
   the same reviewer; every outer-owned patch returns to its outer gate.
 - Treat summaries, receipts, and prior verdicts as claims to validate. Never claim
@@ -131,17 +149,12 @@ other untracked local configuration.
 
 ## Completion
 
-Report the outcome, changed behavior, verification actually run, intentionally
-unselected or blocked checks, documentation impact, review state, remaining
-operator proof, and any real decision. Keep detailed evidence in its owner rather
-than reprinting it by default.
+Report the outcome, changed behavior, verification actually run, who did the `qa` and
+what they found, intentionally unselected or blocked checks, documentation impact,
+review state, remaining operator proof, and any real decision. Keep detailed evidence
+in its owner rather than reprinting it by default.
 
-When `HOST.local.md` configures a completion receipt store, a terminal
-implementation or explicitly selected Explore, Spike, or prototype that produced
-code, a durable artifact, or decision-relevant learning writes the best-effort
-record in `RECEIPTS.md`; no other task creates a self-report. An explicitly
-scoped follow-up may append a material sourced annotation to an existing receipt
-without creating another self-report. Configuration authorizes only those bounded
-local writes. Keep the durable self-report unchanged. Receipt absence, drift, or
-write failure never blocks or replays work; report a skipped write once and
-continue.
+When `HOST.local.md` configures a completion receipt store, an implementation,
+Explore, Spike or prototype that ends, finished or not, appends one line to it as
+`RECEIPTS.md` describes. Nothing else writes there, and a missing or failed write
+never blocks or replays work.

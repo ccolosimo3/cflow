@@ -1,4 +1,4 @@
-# Agent Workflow V2 Review Authority
+# cflow Review Authority
 
 This file owns certifying review method, handoff semantics, verdicts, and
 same-reviewer convergence. `TESTING.md` owns test quality; `WORKFLOW.md` owns
@@ -65,11 +65,12 @@ outer review capability, or the bounded spec retry cap.
 
 ### Documentation-only off-ramp
 
-Skip review only when the entire diff is non-generated, non-normative prose that
-records established facts or fixes links and changes no executable behavior,
+Skip review only in a code project, when the entire diff is non-generated, non-normative
+prose that records established facts or fixes links and changes no executable behavior,
 contract, setup, command, verification/security policy, architecture, or operating
 procedure. Check source fidelity, links, private-data safety, and
-`git diff --check`. Workflow policy never qualifies; uncertainty uses inner review.
+`git diff --check`. Workflow policy, and any deck or document for customers, never
+qualifies; uncertainty uses inner review.
 
 ## Review payloads
 
@@ -125,10 +126,7 @@ Before a verdict:
 4. Treat every summary, acceptance list, risk statement, verification receipt,
    and prior claim as something to confirm or refute.
 5. Resolve current external or version-sensitive claims against the repository's
-   pinned version and official primary sources; do not judge them from memory. If
-   the host lacks public-research capability, disclose it and record the dated
-   claim as non-blocking residual proof unless repository evidence or acceptance
-   independently requires a hold.
+   pinned version and official primary sources; do not judge them from memory.
 
 An implementation reviewer also opens every changed assertion, including the base
 version of deletions, and traces every changed public or cross-boundary contract
@@ -166,6 +164,25 @@ path, or cross-package responsibility, identify its current requirement, observe
 failure, established pattern, or second real consumer. Missing authority is
 scope expansion. Apply `KERNEL.md`'s nearest-pattern and exceptional-retry check;
 do not use line count as the verdict.
+
+### Approach
+
+**What is the established, documented way to do this, and is this it?** Answer it in spec
+review, the final review and `review-pr`.
+
+- **Look it up; don't answer from memory.** Read the library's docs and its source at the
+  version in use, then how established projects do the same job. Cite what settled it, with
+  its date. If you can't reach a source, name the open question; whoever launched you
+  answers it before relying on the verdict.
+- **The repository doing it isn't proof.** If its way differs from the standard, say so, and
+  whether to follow it this time or fix the pattern separately.
+- **Judge it as if nothing were built yet,** then say what switching would cost. An unusual
+  way can be right for a stated reason.
+- **In proportion.** A small fix gets a quick look.
+
+Answer in one line with the source when this isn't the standard way, or when the choice was
+consequential; otherwise leave it out. It's a finding only when you can name what staying
+costs.
 
 ### Contract propagation
 
@@ -228,8 +245,8 @@ narrowest structural/ordering proof; leave provider-only execution explicit.
 
 ### Spec method
 
-Verify factual and file:line grounding, self-contained goal/non-goals, chosen and
-rejected approach tradeoffs, dependency/order claims, one independently valid
+Run the Approach audit. Verify factual and file:line grounding, self-contained
+goal/non-goals, chosen and rejected approach tradeoffs, dependency/order claims, one independently valid
 Task, minimum-sufficient shape, and implementation latitude. Acceptance must be
 behaviorally testable and cover failures/edges; verification must exercise the
 real operation boundary and distinguish automated from operator/live proof.
@@ -238,8 +255,8 @@ strategy, plus tracker metadata when filing is an intended downstream action.
 Tracker- or public-facing text must omit private/local-only material and use
 project language rather than private workflow shorthand. A reviewer identifies
 direction choices but does not make them. A cited repository pattern or settled
-decision can supply approach rationale; verify it still applies to this Task and
-does not conceal an unresolved consequential choice.
+decision can supply approach rationale; verify it still applies to this Task, is
+still the documented way, and does not conceal an unresolved consequential choice.
 
 ### Implementation method
 
@@ -304,6 +321,9 @@ material mechanism as residual proof with the exact check and owner.
   durable surface.
 - **low:** supported maintainability, naming, documentation, or composition issue
   without behavioral/contract impact.
+
+A confirmed defect that can cost someone money, access or data is never just optional,
+however rare. Get it fixed, or say in your report why it can wait.
 
 Uncertainty alone does not raise severity. Tag a material operator-owned scope,
 contract, product, policy, or ambiguous durable-authority choice

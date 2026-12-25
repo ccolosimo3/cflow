@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
 `../../references/REVIEW.md`, and `../../references/TESTING.md`; load

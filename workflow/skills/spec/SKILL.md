@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`, and
 `../../references/PLANNING.md` completely. Stop if any cannot be resolved. Then
@@ -39,7 +40,8 @@ headings:
   and a tracker-ready summary only when applicable.
 
 When an established repository pattern or previously settled decision determines
-the approach, cite that basis instead of manufacturing alternatives. Explain
+the approach, cite that basis, and the documented way it follows or differs from, instead
+of manufacturing alternatives. Explain
 credible alternatives and tradeoffs for consequential choices that remain open.
 
 Read `../../references/TESTING.md` while drawing up verification. For UI scope,

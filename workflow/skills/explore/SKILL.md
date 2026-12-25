@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Compare credible architectural approaches with bounded repository and primary-source evidence after the operator selects a formal options pass. Use when the approach is genuinely open; not for casual questions, implementation, or proving one already chosen bet.
+description: Compare credible approaches with bounded repository and primary-source evidence. Start it yourself when the right approach to agreed work isn't clear; not for casual questions, implementation, or proving one already chosen bet.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -9,7 +9,8 @@ metadata:
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`, and
 `../../references/PLANNING.md` completely. Stop if any cannot be resolved. Then
@@ -17,14 +18,14 @@ read the repository instructions and adapter relevant to the decision.
 
 ## Explore
 
-Confirm that the operator selected a formal explore and that the positive trigger
-in `WORKFLOW.md` is present. Otherwise answer the question serially without
-creating an artifact or activating later phases.
+Start when `WORKFLOW.md`'s trigger is present, without asking, and size it to the
+question: a small one takes minutes and ends in a paragraph.
 
 State the decision being informed and the evidence that would change it. Inspect
-the current owner, nearest complete patterns, relevant history, and primary
-external sources when facts may have changed. Separate verified capability,
-repository evidence, and design hypotheses.
+the current owner, nearest complete patterns, and relevant history. Then check today's
+date, look up the latest official guidance and how established projects handle it, and
+cite both with dates; recommend an approach only once that evidence supports it.
+Separate verified capability, repository evidence, and design hypotheses.
 
 Compare approaches against the intended behavior under `PLANNING.md`'s grounding
 and scope rule. Surface consequential behavioral tradeoffs alongside the options;
@@ -62,7 +63,6 @@ the proposition actually proved from stronger wrapper, lifecycle, or platform
 behavior still unexercised; carry those limits into the next Task.
 
 Exploration alone grants no production implementation or external mutation.
-Return the result and stop unless `WORKFLOW.md`'s existing end-to-end grant
-already covers the next necessary phase. When `KERNEL.md`'s receipt trigger
-applies, read `../../references/RECEIPTS.md` and write its best-effort record from
-evidence already gathered.
+Return the result and stop, unless the operator already asked for the next phase or
+`WORKFLOW.md`'s end-to-end grant covers it. When `KERNEL.md`'s receipt trigger
+applies, read `../../references/RECEIPTS.md` and append its one line.

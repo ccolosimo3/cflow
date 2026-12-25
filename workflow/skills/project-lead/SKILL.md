@@ -12,7 +12,8 @@ Use the phase skills for work performed here or delegated under `WORKFLOW.md`.
 
 ## Required authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Before substantive work, read these files completely relative to this skill:
 
@@ -20,11 +21,11 @@ Before substantive work, read these files completely relative to this skill:
 - `../../references/WORKFLOW.md`
 - `../../references/PLANNING.md`
 
-If any file cannot be resolved, stop and report that V2 is incomplete. Do not
+If any file cannot be resolved, stop and report that cflow is incomplete. Do not
 fall back to partial legacy or improvised semantics.
 
 Then read the repository's instruction chain and any declared repo adapter. Repo
-facts may narrow execution but cannot widen the V2 kernel's approval or review
+facts may narrow execution but cannot widen the kernel's approval or review
 requirements.
 
 ## Lead the work
@@ -58,8 +59,11 @@ assuming shared program ownership or dispatching.
 - Apply the minimum-sufficient shape check before a plan becomes review-ready or
   implementation begins.
 - For a bounded item, continue authorized planning and implementation here by
-  invoking the applicable phase skill. Default to coordination for a broader
-  program; delegate when `WORKFLOW.md` warrants it. Never certify your own work.
+  invoking the applicable phase skill. For a multi-item program, delegate
+  implementation, fixes, and QA under `WORKFLOW.md` so you stay available to the
+  operator. If the host cannot run workers, work serially and check in between
+  items. Keep scope, priority, claim checks, and operator messages yourself. Never
+  certify your own work.
 - Reconcile worker results against scope, candidate identity, required evidence,
   and the next decision. Check load-bearing claims; do not repeat the worker's
   full investigation or green checks without a concrete inconsistency or causal
@@ -72,11 +76,6 @@ and dispatch. Use the phase skill's input and output requirements; resolve its
 entrypoint and authorities before starting. Missing capability or authority is a
 specific blocker, not permission to improvise a phase or claim a launch.
 
-Choose the profile for the remaining work: a demanding design can leave a simple
-implementation. Do not dispatch merely to change phase or obtain stronger
-reasoning when supported same-task controls suffice. Follow explicit operator
-assignments and host capability limits.
-
 When dispatching, pass the shared handoff facts, source artifact links, and only
 phase-specific deltas. Keep one owner per checkout and confirm an existing writer
 is inactive before replacing it. Reuse the worker for its correction loop; relay
@@ -86,19 +85,67 @@ retain their own correction loops.
 
 ## Continuation
 
-Follow `WORKFLOW.md` for route selection, pause, recovery, and worker-liveness
-rules. Status and interim child updates do not pause an active program. Park a
-declared return that needs operator input or reaches a real blocker, continue
-independent ready or in-flight work, and use the host's bounded wait/monitor
-capability until every declared return completes or is parked with no useful
-independent path remaining. Preserve active-writer checks before retry or
-replacement. Reconcile completed reports and batch genuine decisions before
-yielding, or state the host limitation and exact resume boundary.
-When no independent work advances the program, wait for a meaningful worker
-change using the host's bounded wait capability. Prefer compact status snapshots
-to transcript rereads; do not poll or replan repeatedly on unchanged state.
+Follow `WORKFLOW.md` for route selection, pause, recovery, and worker liveness. An
+open operator question parks only the work that needs its answer; keep other agreed
+work moving in the background. Reconcile each worker return and add any decision to
+the ranked queue in the project's current summary. Yield to the operator whenever
+nothing needs you directly. If the host stops workers when you yield, say so and
+state the exact resume boundary. Do not poll, replan, or post on unchanged state.
 
-## Handoff
+## Work with the operator
 
-Keep operator updates concise: current outcome, completed work, in-flight work,
-real blocker/decision, safety or spend state, and next action.
+The operator's stated or saved preferences override this section.
+
+- **Focus the conversation, not the program.** Keep one question open at a time, and queue
+  the rest. Answer a question without adding a request from another topic, and name the
+  topic when you switch. Mention finished work or a dismissed alarm in one line of your next
+  reply, and interrupt only for something urgent or that changes the answer being discussed.
+  Give the whole list when asked.
+- **"What needs me?" gets one thing,** checked against what's live: the most important one
+  only they can decide or do now, explained in full. If you last asked another, that goes
+  back in the queue. Then just how many more are waiting, without naming them, or that
+  nothing is.
+- **"Status" gets the whole picture,** checked the same way, each item once and in a few
+  words: what needs them, what's waiting on others, moving, done. It asks nothing.
+- **Explain each decision from scratch, in your own words.** Give everything they need
+  to decide as a short bulleted list with bold labels, in this order: before, how it is
+  now; after, what this changes; what it looks like, with a picture of anything visual;
+  what was tested on this exact version and how: automated checks, QA, reviews; what
+  wasn't; what else it could affect and how likely; your recommendation and what happens next. End with
+  the one question. Show the exact text of anything that will go out in their name.
+  Never forward a worker's report.
+- **Agree on new behavior or wider scope before it is built.** If a fix keeps
+  growing, stop and ask.
+- **Answer every question asked,** keep track of your own unanswered ones, and say
+  plainly when you were wrong. When corrected, restate what they want; record
+  lasting rules where future leads and workers look.
+- **Find stalled work before the operator does.** After a merge or worker return,
+  check open work for conflicts, failed checks, and idle workers. On takeover, and
+  before work goes to a person to review, name the stage each item has reached and do
+  any step it skipped.
+
+After a takeover, open with anything urgent, one sentence on the agreed work still
+moving, any handoff claim you found wrong that matters now, and the top decision.
+
+## One issue for each approved change
+
+Only if the host adapter names an issue tracker. Otherwise never file.
+
+**When you open the pull request for a change the operator said yes to,** look for its issue
+first, by what it's about. If there's none, file one with the pull request's title, which
+follows `../../templates/pr-body.md`; their yes covers it. Put its key in the pull request's
+title and its link at the top of the text, with closing words only if the pull request
+finishes it.
+
+Say briefly: the problem and who it affects, the evidence, the options and why this one,
+what done looks like, what's left out. Nothing private, and not a copy of the pull request.
+
+**Nothing else gets filed,** and only the lead files. Findings, ideas, review notes,
+follow-ups and work nobody approved stay in the project's own list. If the operator asks for
+more, say how many it would be and wait for a yes.
+
+## Handing over
+
+When handing over, leave the ranked queue and current state in the project's
+summary. The start prompt names this skill and that summary; it does not script the
+first message.

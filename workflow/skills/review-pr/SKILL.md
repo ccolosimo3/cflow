@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review someone else's pull request through evidence-first discovery, proportionate independent challenge, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
+description: Review someone else's pull request through evidence-first discovery, independent challenge sized to its risk, up to a full sweep, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -9,13 +9,14 @@ metadata:
 
 Run the review in this conversation. The invoking agent is the lead reviewer;
 independent helpers challenge evidence but do not own the verdict or final message.
-Keep the invoking host, model, and reasoning/effort for the lead and all helpers
-unless the operator explicitly selects otherwise. Helpers inherit the profile,
-not the lead's conversation history.
+Keep the invoking host, model, and reasoning/effort for the lead and challenger
+unless the operator explicitly selects otherwise; the sweep picks its own. Helpers
+inherit the profile, not the lead's conversation history.
 
 ## Authorities
 
-Resolve this skill’s real package directory first when it was discovered through a link; relative paths below use that target, not the discovery-link directory.
+If you found this skill through a link, resolve its real folder first; the paths below
+start there.
 
 Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
 `../../references/REVIEW.md`, and `../../references/TESTING.md`; load
@@ -38,28 +39,29 @@ unresolved coverage; do not silently combine incompatible ranges.
 
 Map the behavior before/after, acceptance, material risk surfaces, changed tests,
 and affected producer/consumer, contract, state/lifecycle, migration,
-deployment/CI, and rollout seams. Choose the smallest review topology that fits:
+deployment/CI, and rollout seams. Then pick a size, and say which before starting any
+helper. A size the operator names, or saved for pull request reviews in
+`../../HOST.local.md`, wins; they can decline a full one.
 
-- **Compact:** one cohesive low-risk behavior with no material contract,
-  auth/security, persistence/migration, lifecycle/concurrency, cross-system,
-  deployment-topology, or shared tooling boundary. Review directly.
-- **Standard:** any non-compact cohesive PR. Use one blind challenger.
-- **Large:** at least two independent material risk surfaces that need different
-  traces. Use one blind challenger and only the bounded specialists justified by
-  that map, never more than three helpers total.
+- **Full:** much else relies on the change, even if each mistake would be small; or a
+  mistake would do lasting harm; or it's too big for one reader. Run
+  `full-spectrum-review` in place of the challenger.
+- **Compact:** small, with small reach. Review directly.
+- **Standard:** everything else. Use one blind challenger.
 
-File count alone selects nothing. If compact eligibility is uncertain, use
-standard.
+When unsure between two sizes, use the larger.
 
 ## Discover and challenge
 
 The lead applies `REVIEW.md`'s required investigation, shared audits, candidate
 admission, and severity rules to the entire frozen diff. Open every changed file
-around each change, trace affected consumers, and run only risk-selected proof.
+around each change, trace affected consumers, and run only risk-selected proof. At
+every size, also apply lens 7 of `../full-spectrum-review/lenses.md`: is this the
+standard way to do it, and the simplest complete one here?
 
-For standard/large work, give the fresh challenger only the checkout, frozen
-range, raw ask/acceptance, authority paths, and any one assigned command. Do not
-expose lead candidates, clean conclusions, or prior comments. Ask it to return:
+For standard work, give the fresh challenger only the checkout, frozen range, raw
+ask/acceptance, authority paths, and any one assigned command. Do not expose lead
+candidates, clean conclusions, or prior comments. Ask it to return:
 
 ```text
 Risk map and paths traced
@@ -69,28 +71,26 @@ Material verified-clean conclusions
 Residual checks
 ```
 
-Specialists receive one bounded independent question, not the whole PR or a
-shared seam. The lead alone owns checkout changes, GitHub reads, services,
-dependencies, broad gates, candidate validation, and final synthesis. Unassigned
-helpers stay read-only and do not issue verdicts or severity.
+The lead alone owns checkout changes, GitHub reads, services, dependencies, broad
+gates, candidate validation, and final synthesis. Unassigned helpers stay read-only
+and do not issue verdicts or severity.
 
-If the host cannot create or resume the required challenger, continue the lead
-review, disclose the degraded topology, and do not claim challenger convergence.
+If the host cannot run the sweep, use the challenger. If it cannot run that either,
+continue the lead review, disclose the degraded topology, and do not claim challenger
+convergence.
 Do not abandon useful code/history evidence or repeatedly retry the same missing
 capability.
 
-After blind discovery, give the same challenger the combined candidates and
-important clean conclusions. Ask it to refute blockers and material clean claims
-at the actual operation boundary, challenge one potentially missed seam, and name
-the narrowest decisive proof for disagreements. Reconcile
-against the code, history, and real boundary; agreement is not evidence. Continue
-only while an exchange changes a material candidate, counterexample, or proof.
-One unchanged exchange establishes convergence.
+For full work, finish your own blind discovery before you start the sweep. Then validate
+and calibrate every item yourself.
 
-When the operator has selected a `full-spectrum-review` sweep for this PR,
-read its report as extra challenger evidence only after the lead's own blind
-discovery, and validate and calibrate every item. It does not count toward the
-helper cap.
+For standard work, after blind discovery, give the same challenger the combined
+candidates and important clean conclusions. Ask it to refute blockers and material
+clean claims at the actual operation boundary, challenge one potentially missed seam,
+and name the narrowest decisive proof for disagreements. Reconcile against the code,
+history, and real boundary; agreement is not evidence. Continue only while an exchange
+changes a material candidate, counterexample, or proof. One unchanged exchange
+establishes convergence.
 
 Before raising a material defect that would change the recommendation, run the
 smallest practical local check that could falsify it, even when source tracing
