@@ -56,8 +56,8 @@ Ask in your own words, or name a skill. If you've already built something, ask y
 | `spec` | Writes down what to build and how you'll know it works |
 | `implement` | Builds one piece of work and takes it through its reviews and QA |
 | `qa` | Uses the product the way people do and reports what's wrong. Works on one change or a whole area |
-| `review-delivery` | The focused final review |
-| `full-spectrum-review` | The full final review |
+| `final-review` | The final review of your own finished work. Picks the size, does the focused one itself, and hands a full one to `full-spectrum-review` |
+| `full-spectrum-review` | The full review, whenever you want it |
 | `review-pr` | Reviews someone else's pull request: give it the link. A code change gets the full review, unless one look settles it. It posts nothing without your OK |
 
 There are smaller helpers too, such as `how` and `why` for understanding code and `show-me` for pictures.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Outer Review"
+  short_description: "Run the independent outer implementation gate"
+  default_prompt: "Use $outer-review to review this converged implementation independently."
+policy:
+  allow_implicit_invocation: false

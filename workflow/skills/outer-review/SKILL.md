@@ -1,11 +1,11 @@
 ---
-name: independent-review
+name: outer-review
 description: Run the fresh independent outer gate for an implementation when configured policy or the operator selects it, then re-review its patches in the same conversation. Not for coworker PRs or inner review.
 metadata:
   opencode/autoinvoke: false
 ---
 
-# Independent Review
+# Outer Review
 
 ## Required authorities
 

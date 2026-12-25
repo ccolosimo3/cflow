@@ -1,19 +1,27 @@
 ---
-name: review-delivery
-description: The focused final review of finished own work, against its original goal, acceptance and shape, with risk-selected independent challenge. Use when `WORKFLOW.md` calls for it, or when the operator asks for one across tasks or a batch; not for coworker PRs or ordinary inner/outer gate dispatch.
+name: final-review
+description: The final review of finished own work, against its goal, acceptance and shape. Picks the size, does the focused one itself and hands a full one to `full-spectrum-review`. Use when `WORKFLOW.md` calls for it, or when the operator asks for a final review of their change, or across tasks or a batch; not for coworker PRs or ordinary inner/outer gates.
 metadata:
   opencode/autoinvoke: true
 ---
 
-# Review Delivery
+# Final Review
 
-This is the focused final review in `WORKFLOW.md`, or one the operator selects. The
-invoking agent coordinates; one independent lead owns the delivery verdict.
+If you found this skill through a link, resolve its real folder first; the paths below start
+there.
+
+Pick the size by the rule in `../../references/WORKFLOW.md`, unless the operator named
+one, and say which.
+
+- **Full:** hand it to `full-spectrum-review` with the goal, the range and any `qa` report, and
+  stop here. It runs `qa` itself if there's no report, so don't run it first.
+- **None:** say why, and stop.
+- **Focused:** do it here. The rest of this page is that review. The invoking agent
+  coordinates; one independent lead owns the delivery verdict.
 
 ## Authorities and scope
 
-Resolve the real package directory when discovered through a link. Read
-`../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
+Read `../../references/KERNEL.md`, `../../references/WORKFLOW.md`,
 `../../references/REVIEW.md`, and `../../references/TESTING.md`, plus repository
 instructions and its adapter. Resolve profiles through `../../HOST.local.md`
 when present; load `../../references/FRONTEND.md` only for UI scope.

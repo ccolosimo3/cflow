@@ -1,11 +1,11 @@
 ---
-name: independent-spec-review
+name: outer-spec-review
 description: Run the fresh independent outer gate for a specification when configured policy or the operator selects it, then re-review its patches in the same conversation. Not for inner review or implementation.
 metadata:
   opencode/autoinvoke: false
 ---
 
-# Independent Spec Review
+# Outer Spec Review
 
 ## Required authorities
 
@@ -47,5 +47,5 @@ for a scoped revision.
 
 When the planner returns revisions, re-review them in this same conversation
 using `REVIEW.md`'s Re-review mode. Do not demand a fresh outer task or route the
-patch through `review-spec`. Use `REVIEW.md` for unavailable-reviewer recovery;
+patch through `inner-spec-review`. Use `REVIEW.md` for unavailable-reviewer recovery;
 an additional blind pass otherwise requires an explicit operator request.

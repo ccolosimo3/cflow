@@ -1,0 +1,6 @@
+interface:
+  display_name: "Final Review"
+  short_description: "The final review of your own finished work"
+  default_prompt: "Use $final-review to do the final review of this finished work."
+policy:
+  allow_implicit_invocation: true

@@ -97,10 +97,18 @@ is there, and the settings match the answers. A new chat loads it by itself.
 3. `git fetch --prune`, then `git merge --ff-only` on the branch they're on. If they're on
    none, that branch is gone, or `main` already has everything in it, switch to `main` and
    fast-forward that.
-4. Add links for new skills, and remove links into the copy that no longer resolve.
+4. Add links for new skills, and remove links into the copy that no longer resolve or whose
+   folder has no `SKILL.md`. If they already have a skill of their own with one of our names,
+   theirs stays: add no link, move no override to it, and tell them. Read ours by its path
+   wherever a step names it, and write that in `HOST.local.md` with the path, so later chats do
+   too.
 5. In Claude Code's `skillOverrides`, remove any entry for `setup-workflow`, so plain words
-   can reach it, and change any of the four internal skills set to `user-invocable-only` or
-   `off` to `name-only`.
+   can reach it. Move an entry for an old name to the new one, with their choice: `review-delivery`
+   is now `final-review`, `review-change` is `inner-review`, `review-spec` is
+   `inner-spec-review`, `independent-review` is `outer-review`, and `independent-spec-review`
+   is `outer-spec-review`. Then change any of the four internal skills set to
+   `user-invocable-only` or `off` to `name-only`. If `final-review` ends up on either, finished
+   work can't start it, so put that in step 8's list and ask.
 6. Keep every setting, on-demand included. Rename any outer-review policy called
    `risk-selected` to `selective`, and `operator-invoked` or `disabled` to `by-request`.
 7. If v2 set up Cursor, leave it and say it's no longer supported.
@@ -110,11 +118,13 @@ is there, and the settings match the answers. A new chat loads it by itself.
    full review only on request, questions saved up, the repository's own way as the only
    standard, or work that ends at code review. You can't tell an old rule from a deliberate
    one, so ask. Recommend keeping what looks chosen: a stricter approval, a model, a lighter
-   review. If the project shares a file through Git, report the clash and never edit it.
+   review. Where a private file uses an old skill name from step 5, offer the new one. If the
+   project shares a file through Git, report the clash and never edit it.
 9. **An open chat** keeps the old rules until it reads `references/KERNEL.md` and the
-   `SKILL.md` it's using again, in full, from disk. Then it says that these replace the ones it
-   read before, and carries on; a running project lead does the same. If a new skill such as
-   `qa` isn't in its list yet, it reads that skill's file by its path.
+   `SKILL.md` it's using again, in full, from disk, under its new name if it has one. Then it
+   says that these replace the ones it read before, and carries on; a running project lead does
+   the same. If a new skill such as `qa` isn't in its list yet, it reads that skill's file by
+   its path.
 
 **Without git:** download `main` again to a temporary folder and copy their `HOST.local.md`
 into it. Move the old `workflow` folder aside, move the new one in, and delete the old one
@@ -155,7 +165,7 @@ money, access or saved data still get the full one." If they want the two apart,
 
 ## Internal skills
 
-`review-change`, `review-spec`, `independent-review` and `independent-spec-review` are
+`inner-review`, `inner-spec-review`, `outer-review` and `outer-spec-review` are
 called by other steps, by name. Never turn them off or set `disable-model-invocation`: the
 review that needs them would fail.
 

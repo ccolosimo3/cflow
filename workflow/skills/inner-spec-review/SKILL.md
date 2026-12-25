@@ -1,11 +1,11 @@
 ---
-name: review-spec
+name: inner-spec-review
 description: Hand a completed specification to one fresh inner reviewer and drive its same-reviewer revision loop to approval or a material operator decision. Use after spec or for an explicit spec preflight; not for code review.
 metadata:
   opencode/autoinvoke: false
 ---
 
-# Review Spec
+# Inner Spec Review
 
 ## Required authorities
 
@@ -42,7 +42,7 @@ recovery only when resumption is unavailable; retain the three-cycle cap.
 
 Apply `WORKFLOW.md`'s outer selection policy and timing through `REVIEW.md`'s
 state machine. Launch
-`independent-spec-review` in one eligible fresh context when selected, carrying
+`outer-spec-review` in one eligible fresh context when selected, carrying
 the actual author host/profile; otherwise record the short skip reason. Outer
 corrections return to that same reviewer. Return the approved spec to its author
 for already-authorized continuation; approval does not itself grant execution.

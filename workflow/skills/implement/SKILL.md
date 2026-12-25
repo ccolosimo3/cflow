@@ -118,11 +118,11 @@ delegated worker returns those reconciliation facts. Commit every
 in-scope change as real commit(s) without amend, squash, rewrite, push, or external
 mutation, and disclose any preserved unowned working-tree change. Apply
 `REVIEW.md`'s documentation-only off-ramp after reading it; otherwise invoke
-`review-change`, which owns handoff and the inner/configured outer correction loops.
+`inner-review`, which owns handoff and the inner/configured outer correction loops.
 
 ## Complete
 
-After review approval, have a fresh agent run `qa`, then run the final review, as
+After review approval, have a fresh agent run `qa`, then use `final-review`, as
 `WORKFLOW.md` sizes them. A delegated worker returns first, and its lead runs them,
 unless the worker owns the item end to end. Then, or after a documentation-only off-ramp
 determination, confirm the live tip and that no in-scope change remains uncommitted. Do

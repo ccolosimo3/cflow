@@ -1,6 +1,6 @@
 ---
 name: full-spectrum-review
-description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review. Use when `WORKFLOW.md` calls for it, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, or work item; not as a replacement for inner or outer gates. For someone else's PR, use `review-pr`.
+description: Sweep a committed change with seven fresh read-only agents, each hunting one family of bugs, then confirm or refute their candidates with one fresh verifier. The full final review. Use when `final-review` or `WORKFLOW.md` calls for it, or when the operator asks for a full-spectrum or multi-lens review of a branch, range, or work item; not as a replacement for inner or outer gates. For someone else's PR, use `review-pr`.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -17,7 +17,8 @@ It is advisory, and does not replace or satisfy inner or outer review. The invok
 agent coordinates and does not judge findings itself.
 
 Do not use it for specs or uncommitted work, or because another phase thinks more review
-might help.
+might help. Once it's asked for, the size is settled: never send the work back to
+`final-review`.
 
 ## Authorities and scope
 
@@ -30,7 +31,7 @@ repository instructions and the adapter. Resolve profiles through
 `../../HOST.local.md` when present; load `../../references/FRONTEND.md` only
 for UI scope. Stop if an applicable authority is unavailable.
 
-Selection by the operator, `WORKFLOW.md` or `review-pr` authorizes a bounded fan-out
+Selection by the operator, `WORKFLOW.md`, `final-review` or `review-pr` authorizes a bounded fan-out
 for each named target: one agent per selected lens and one verifier, each launched
 once, plus one recovery launch per unavailable agent under `REVIEW.md`. Subscription usage
 needs no further approval; metered usage needs its spend bound first. A re-run

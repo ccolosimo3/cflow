@@ -1,11 +1,11 @@
 ---
-name: review-change
+name: inner-review
 description: Hand a completed committed implementation to one fresh inner reviewer and drive same-reviewer patches to convergence. Use for own-work implementation review; not for specs or coworker PRs.
 metadata:
   opencode/autoinvoke: false
 ---
 
-# Review Change
+# Inner Review
 
 ## Required authorities
 
@@ -25,7 +25,7 @@ directly to the reviewer assigned to that evidence gate with the candidate
 identity, new artifacts, and any changed proof. Do not repeat closed inner or
 outer source gates. Resume that reviewer; if it cannot resume, use the disclosed
 recovery rule with retained or reconstructed context and relevant findings. A
-newly selected outer evidence gate uses one fresh `independent-review` context
+newly selected outer evidence gate uses one fresh `outer-review` context
 under the configured routing. Apply the scoped verdict and finish this path.
 
 ## Initial review
@@ -53,6 +53,6 @@ restart broad discovery or send a second initial payload to a resumable reviewer
 
 Apply `WORKFLOW.md`'s outer selection policy and timing through `REVIEW.md`'s
 state machine.
-Launch `independent-review` in one eligible fresh context when selected, naming
+Launch `outer-review` in one eligible fresh context when selected, naming
 full-source or evidence-only scope and the actual author host/profile. Otherwise
 record the short skip reason. Outer corrections return to that same reviewer.

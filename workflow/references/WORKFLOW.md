@@ -213,7 +213,7 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
-Finish own work with `qa`, then one final review of the whole. In `qa`, a fresh agent uses
+Finish own work with `qa`, then one `final-review` of the whole. In `qa`, a fresh agent uses
 the finished version; the builder trying it doesn't count.
 **Full is the usual size for a code change.** Go focused only when one look settles it, or
 when the operator says so. One look settles it only when the change is tiny and nothing
@@ -226,7 +226,7 @@ pull requests by this rule and setting, unless the setting names them apart.
 
 - **Full,** `full-spectrum-review`: every other code change, and other work where a mistake
   would do lasting harm.
-- **Focused,** `review-delivery`: changes one look settles, and work that isn't code, such as
+- **Focused,** by `final-review` itself: changes one look settles, and work that isn't code, such as
   a deck or a document for customers. For something as small as one price, one fresh agent
   does the code review, `qa` and this together.
 - **None,** and no `qa`: only docs, or wording nobody acts on, in a code project; and work
