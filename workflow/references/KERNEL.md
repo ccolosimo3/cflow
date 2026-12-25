@@ -125,6 +125,12 @@ tell the operator right away if outsiders could use it now.
   unless it protects target identity, approval, authority, product integrity, or a
   causal dependency. Revalidate only the smallest affected behavior; bookkeeping
   repair cannot replace implementation or evidence.
+- In code, check before building whether a change adds work to a path everybody uses:
+  network calls, queries, waiting or page weight. If it doesn't, leave speed out of the
+  report. If it does, weigh that against how often the problem happens, and tell the
+  operator when a rare fix would slow everybody down. Measure before and after only for a
+  heavy query or an added network call, wait or page weight. Never drop a fix for money,
+  security, privacy or availability because of speed.
 - Planner-authored invariants are not independent authority. Before adding durable
   state or recovery for an exceptional retry or manual fallback, compare handling
   it through the existing path.
