@@ -59,8 +59,8 @@ seven lenses; the operator may select a subset or add one. A repository may add
 lenses through its adapter or review guidance; include them only when the
 operator or adapter selects them.
 
-Run one target at a time on a machine. The driver refuses a second unless the operator
-gives it its own `FSR_LOCK` path.
+Several targets can run at once, each in its own checkout. Start the next one when the
+machine has room.
 
 ## Profiles and routes
 
@@ -110,7 +110,8 @@ on `risk-grid.md`, and given an action.
 
 The output folder defaults to
 `${TMPDIR:-/tmp}/full-spectrum-review/<id>-<first 12 of tip>`. Pass `-o` to keep
-it with the work item's evidence, and the same `-o` to every stage. It holds
+it with the work item's evidence, and the same `-o` to every stage. Give each new
+review a fresh folder; reuse one only for its own later stages or a retry. It holds
 `GOAL.md`, `lens-<n>.prompt.md`, `lens-<n>.md`, `verifier.prompt.md`, and
 `REPORT.md`, plus the CLI route's `*.jsonl`, `*.stderr`, `*.thread`, and
 `run.log`. These are scratch under `PLANNING.md`; keep the findings, target,

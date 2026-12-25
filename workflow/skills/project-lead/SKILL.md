@@ -64,6 +64,8 @@ assuming shared program ownership or dispatching.
   operator. If the host cannot run workers, work serially and check in between
   items. Keep scope, priority, claim checks, and operator messages yourself. Never
   certify your own work.
+- **Balance what runs at once.** Use the machine and the plan fully. Go by sustained load,
+  free memory and what's left of the plan, not by a fixed count, and space out the starts.
 - Reconcile worker results against scope, candidate identity, required evidence,
   and the next decision. Check load-bearing claims; do not repeat the worker's
   full investigation or green checks without a concrete inconsistency or causal
