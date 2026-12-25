@@ -58,8 +58,8 @@ symptoms and numbers for the summary.
 
 **QA** is what `qa` reported, and Verification keeps the automated checks. Leave QA out for
 docs, and for changes there's no way to try. If it should have run and didn't, keep the
-section and say why. If a person did it, say so. A security or privacy problem that's already
-live goes to the operator, not in here.
+section and say why. If a person did it, say so. In a public repository, a security or
+privacy problem that's already live goes to the operator, not in here.
 
 Report only observed results that apply
 to the candidate. Evidence from an earlier revision may be reused when no change
