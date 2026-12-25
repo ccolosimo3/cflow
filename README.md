@@ -10,7 +10,7 @@ On your computer, open the Claude app's **Code** tab, the Codex app or OpenCode,
 
 > Set this up: https://github.com/ccolosimo3/cflow
 
-It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time, from v2 too: it updates your copy and keeps your settings.
+It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time: it updates your copy and keeps your settings. Coming from v2, use the message in the [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0).
 
 Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow" or "remove the workflow".
 

@@ -85,12 +85,12 @@ who want more.
 ```
 
 **Check it:** each chosen app has a link for every skill, they all resolve, the kernel line
-is there, and the settings match the answers. Only a new chat loads it.
+is there, and the settings match the answers. A new chat loads it by itself.
 
 ## Update
 
 1. Find the copy by following a skill link. If it has no `.git` of its own, never run git in
-   it: do **Without git** below, then steps 4 to 7.
+   it: do **Without git** below, then steps 4 to 9.
 2. Before fetching, look for tracked files changed by hand, or commits of theirs, shown by
    `git log HEAD --not --remotes --tags`. If there are any, stop and tell them. Other files
    are fine.
@@ -104,6 +104,17 @@ is there, and the settings match the answers. Only a new chat loads it.
 6. Keep every setting, on-demand included. Rename any outer-review policy called
    `risk-selected` to `selective`, and `operator-invoked` or `disabled` to `by-request`.
 7. If v2 set up Cursor, leave it and say it's no longer supported.
+8. **Coming from v2,** read their own rules: `HOST.local.md`, each app's global `CLAUDE.md` or
+   `AGENTS.md`, the open project's rule files, and the rules in their private plans folder, if
+   they have one. List only what contradicts the new version or was replaced by it, such as a
+   full review only on request, questions saved up, the repository's own way as the only
+   standard, or work that ends at code review. You can't tell an old rule from a deliberate
+   one, so ask. Recommend keeping what looks chosen: a stricter approval, a model, a lighter
+   review. If the project shares a file through Git, report the clash and never edit it.
+9. **An open chat** keeps the old rules until it reads `references/KERNEL.md` and the
+   `SKILL.md` it's using again, in full, from disk. Then it says that these replace the ones it
+   read before, and carries on; a running project lead does the same. If a new skill such as
+   `qa` isn't in its list yet, it reads that skill's file by its path.
 
 **Without git:** download `main` again to a temporary folder and copy their `HOST.local.md`
 into it. Move the old `workflow` folder aside, move the new one in, and delete the old one

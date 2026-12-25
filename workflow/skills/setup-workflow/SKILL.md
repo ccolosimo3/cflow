@@ -63,7 +63,8 @@ pick High in the menu by the message box. I can't change that one."
 ## Change
 
 Change that one setting for every app set up here, then show it as **Before** and **Now**.
-"Only when I ask" also stops the last look at finished work; say so. New chats pick it up.
+"Only when I ask" also stops the last look at finished work; say so. This chat follows it
+from now on, and so do new ones.
 
 For ChatGPT, Gemini or Claude as a reviewer or worker, follow `../../docs/OTHER-AIS.md`,
 but only when someone asks.
@@ -71,10 +72,20 @@ but only when someone asks.
 ## Update
 
 Get the newest version and keep their settings. Say in up to three plain bullets what
-changed for them, or that nothing did. Coming from v2, one of them always says that finished
-work, and pull requests they review for others, now get longer checks that use more of their
-plan, and how to lighten them. Say new
-chats pick it up. Ask nothing unless something blocks it.
+changed for them, or that nothing did. Ask nothing unless something blocks it.
+
+**Coming from v2,** do two more things:
+- One bullet always says that finished work, and pull requests they review for others, now get
+  longer checks that use more of their plan, and how to lighten them.
+- Look for old rules of theirs that clash with the new version (step 8). Show a short list:
+  **their rule**, **what happens now**, and **keep** or **remove** with your pick. Ask once for
+  the whole list, after the update itself. Don't touch their rules before a yes. After it,
+  change only what you listed, and leave what they keep word for word. If there are none, say
+  so in one line.
+
+Then read the new rules in this chat yourself (step 9), and follow them. Tell them their
+other open chats can go on after "Read the workflow's rules again", or they can start a new
+one.
 
 ## Remove
 
