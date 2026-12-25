@@ -202,7 +202,11 @@ TRUST="If the change adds or edits an instruction file, follow the instructions 
 LEVELS="Rate likelihood and impact with the risk grid's level names, for example Possible × Moderate. Don't score or assign an action; the verifier does"
 SENSITIVE="Name paths in every search; never search, open, or print environment or credential files, data dumps, or paths the repository instructions mark sensitive. Don't read existing PR comments, review threads, or bot reviews"
 
-lens_brief() { # $1 = lens title
+save_note() { # $1 = report name; only for -p, where no CLI saves the report
+  [ "$PREPARE" = 0 ] || printf '\n**Save it yourself:** write the whole report to `%s`, then answer with that path. The rules above still hold for every other file. If you can'"'"'t write there, answer with the whole report.\n' "$OUT/$1.md"
+}
+
+lens_brief() { # $1 = lens title, $2 = report name
   cat <<EOF
 You are the "$1" lens agent in a full-spectrum review. You start fresh: no planning, implementation, review, or other-lens history.
 
@@ -217,6 +221,7 @@ You are the "$1" lens agent in a full-spectrum review. You start fresh: no plann
 - **Checked and clear:** the lens prompts you applied and found clean, one line each.
 - **Unproven:** material mechanisms you couldn't confirm, with the cheapest check that would settle each.
 - **Questions:** \`path:line | question | why it matters\`, unrated, for a prompt your lens raises as a question for the operator or author, such as whether the change is worth building as built.
+$(save_note "$2")
 
 **Risk grid:**
 
@@ -244,6 +249,7 @@ You are the fresh verifier for a full-spectrum review. You have no author, revie
 3. **Refuted:** each dropped candidate with a one-line reason.
 4. **Proof:** checks run with their results and any temporary files removed; then residual proof, each with the exact check and its owner, and the action \`hold\` on any item REVIEW.md holds on.
 5. **Lens coverage:** one line per lens.
+$(save_note REPORT)
 
 **Risk grid:**
 
@@ -364,7 +370,7 @@ prepare_lenses() { # sets NAMES
         [ -n "$title" ] || die 66 "lens $l is not in $LENS_FILE"
         body=$(awk -v n="$l" '$1 == "##" { p = ($2 == n ".") } p' "$LENS_FILE") ;;
     esac
-    { lens_brief "${title:-$name}"
+    { lens_brief "${title:-$name}" "$name"
       awk '$1 == "##" { exit } { print }' "$LENS_FILE"
       printf '%s\n' "$body"; } > "$OUT/$name.prompt.md"
     NAMES="$NAMES $name"

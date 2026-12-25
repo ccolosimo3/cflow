@@ -52,7 +52,8 @@ needs a new operator selection. Anything beyond that stays gated by `KERNEL.md`.
   agents.
 - **Goal:** a file holding the raw goal and acceptance, such as the PR
   description and linked issue acceptance, or the work item's ask and
-  acceptance. Leave out prior review findings and verdicts.
+  acceptance. Leave out prior review findings and verdicts, and the author's QA and test
+  results.
 
 Keep source, repository, and tracker state read-only throughout. Default to all
 seven lenses; the operator may select a subset or add one. A repository may add
@@ -93,9 +94,10 @@ with `-L`, or pick the verifier's with `-V`. Relaunch a lens with its original p
 For the native route, `scripts/run.sh lenses -p` writes one
 `lens-<n>.prompt.md` per lens and launches nothing. Give each prompt to one
 fresh agent with no inherited conversation history; the prompt is the whole
-payload. Save each final report, word for word, as `lens-<n>.md` in the output folder. Then
-`scripts/run.sh verify -p` writes `verifier.prompt.md` from those reports;
-launch the verifier the same way and save its report as `REPORT.md`. The
+payload. It has each agent save its own report as `lens-<n>.md` in the output folder, the
+one file it may write. Don't retype, shorten or merge them; if one couldn't save, save its
+answer word for word. Then `scripts/run.sh verify -p` writes `verifier.prompt.md` from
+those files; launch the verifier the same way, and it saves `REPORT.md`. The
 prompts carry the read-only rules; the verifier needs a context that can run
 disposable checks. If a native agent's isolation cannot be confirmed, use a CLI
 process instead.

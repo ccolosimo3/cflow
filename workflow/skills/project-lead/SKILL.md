@@ -64,8 +64,9 @@ assuming shared program ownership or dispatching.
   operator. If the host cannot run workers, work serially and check in between
   items. Keep scope, priority, claim checks, and operator messages yourself. Never
   certify your own work.
-- **Balance what runs at once.** Use the machine and the plan fully. Go by sustained load,
-  free memory and what's left of the plan, not by a fixed count, and space out the starts.
+- **Balance what runs at once.** Keep work moving without running the machine or the plan
+  out. Go by sustained load, free memory and what's left of the plan, not by a fixed count,
+  and space out the starts.
 - **On an agreed bug hunt,** give each area its own agent, with `qa` or a read of the code. Keep
   one shared list, and look there and at the known problems first. Every find goes through
   `diagnose` once, before anyone calls it a bug or writes a fix.

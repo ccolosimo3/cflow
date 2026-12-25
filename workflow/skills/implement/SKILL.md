@@ -26,6 +26,10 @@ adapter. Reuse unchanged authority reads only as permitted by the kernel.
 Confirm implementation is selected directly or by an existing end-to-end grant.
 Continue here by default under `WORKFLOW.md`; a phase change requires no new task.
 
+**If something's broken and the cause isn't known, read and follow `../diagnose/SKILL.md`
+first.** Then apply the smallest fix that removes the cause, and repeat the steps that
+showed it. No speculative fallback or guard code.
+
 - **Fast:** require every Fast condition in `WORKFLOW.md`, a clear raw ask,
   behavioral acceptance, and one focused falsifier. Do not manufacture a spec.
 - **Standard/Assured:** require the named spec to be inner-converged and any
@@ -53,9 +57,6 @@ These methods apply only within an already-selected implementation. They do not
 select a phase, expand scope, or require an additional label, artifact, or
 receipt.
 
-- **Something's broken:** Find the cause with `../diagnose/SKILL.md` before editing, unless
-  that's done. Then apply the smallest fix that removes it, and repeat the steps that showed
-  it. No speculative fallback or guard code.
 - **Repeated corrective layers:** Apply `WORKFLOW.md`'s shared-assumption diagnosis
   before another workaround, expanded harness, or broad rerun. Use the smallest
   discriminating observation at the affected owner; record the conclusion and
@@ -136,7 +137,7 @@ When `KERNEL.md`'s receipt trigger applies, including to a terminal partial,
 blocked, or abandoned implementation, read `../../references/RECEIPTS.md` and
 append its one line from what you already know.
 
-Do not include findings or an internal ledger. When the operator asks for a PR,
-compose its body from `../../templates/pr-body.md`; pushing, opening/editing the
-PR, tracker mutation, or any other external action still requires `KERNEL.md`
-approval.
+Do not include findings or an internal ledger. When the item is finished here, offer a
+draft pull request, or say there's no remote to open one on. After a yes, compose its body
+from `../../templates/pr-body.md`; pushing, opening/editing the PR, tracker mutation, or any
+other external action still requires `KERNEL.md` approval.
