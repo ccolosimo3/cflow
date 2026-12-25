@@ -58,13 +58,13 @@ Ask in your own words, or name a skill. If you've already built something, ask y
 | `qa` | Uses the product the way people do and reports what's wrong. Works on one change or a whole area |
 | `review-delivery` | The focused final review |
 | `full-spectrum-review` | The full final review |
-| `review-pr` | Reviews someone else's pull request, as deeply as its risk calls for. Give it the link. It posts nothing without your OK |
+| `review-pr` | Reviews someone else's pull request: give it the link. A code change gets the full review, unless one look settles it. It posts nothing without your OK |
 
 There are smaller helpers too, such as `how` and `why` for understanding code and `show-me` for pictures.
 
 ## What's new in v3
 
-Code changes get QA and a final review, and reviewers look up the standard way to do it. That uses more of your subscription. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
+Better research, QA by a fresh agent, and a full final review for most code changes. That uses more of your subscription. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
 
 ## Your plans and project facts
 

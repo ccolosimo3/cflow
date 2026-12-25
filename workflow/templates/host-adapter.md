@@ -44,7 +44,8 @@ author's own app, model and effort in a fresh context.
 - Inner review: `<inherit | fixed host/profile | allowed profiles>`
 - Author-profile inner overrides, when needed: `<author host/profile -> reviewer host/profile>`
 - Evidence helper: `<disabled | host/profile>`
-- Usual final review of own work, optional: `<full | focused>` (omission: `full`)
+- Usual final review, optional: `<full | focused>` (omission: `full`). It covers own work and
+  other people's pull requests; add `Usual review of others' pull requests` to set them apart
 
 ## Outer gates
 

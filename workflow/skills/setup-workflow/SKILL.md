@@ -72,7 +72,8 @@ but only when someone asks.
 
 Get the newest version and keep their settings. Say in up to three plain bullets what
 changed for them, or that nothing did. Coming from v2, one of them always says that finished
-work now gets longer checks that use more of their plan, and how to lighten them. Say new
+work, and pull requests they review for others, now get longer checks that use more of their
+plan, and how to lighten them. Say new
 chats pick it up. Ask nothing unless something blocks it.
 
 ## Remove

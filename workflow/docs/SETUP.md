@@ -136,9 +136,11 @@ asks for that. Switching adds or removes the kernel line, and nothing else.
 ## The usual final review
 
 Full, unless someone asks for a lighter one. Before you save
-`Usual final review of own work: focused`, say: "The lighter review usually uses one AI
-reviewer instead of eight. It uses much less of your plan, and it can miss problems the full
-one finds. Bigger changes to money, access or saved data still get the full one."
+`Usual final review: focused`, say: "The lighter review usually uses one AI reviewer
+instead of eight. It uses much less of your plan, and it can miss problems the full one
+finds. It covers your own work and the pull requests you review for others. Bigger changes to
+money, access or saved data still get the full one." If they want the two apart, save
+`Usual review of others' pull requests` as well.
 
 ## Internal skills
 

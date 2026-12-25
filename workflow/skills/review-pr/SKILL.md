@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review someone else's pull request through evidence-first discovery, independent challenge sized to its risk, up to a full sweep, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
+description: Review someone else's pull request through evidence-first discovery, a full sweep unless one look settles it, and human-facing action calibration. Use for coworker PR review; not for the operator's own implementation gate.
 metadata:
   opencode/autoinvoke: true
 ---
@@ -39,17 +39,16 @@ unresolved coverage; do not silently combine incompatible ranges.
 
 Map the behavior before/after, acceptance, material risk surfaces, changed tests,
 and affected producer/consumer, contract, state/lifecycle, migration,
-deployment/CI, and rollout seams. Then pick a size, and say which before starting any
-helper. A size the operator names, or saved for pull request reviews in
-`../../HOST.local.md`, wins; they can decline a full one.
+deployment/CI, and rollout seams. Then size it by `WORKFLOW.md`'s rule for the final
+review, and say which size before starting any helper. A size the operator names wins.
 
-- **Full:** much else relies on the change, even if each mistake would be small; or a
-  mistake would do lasting harm; or it's too big for one reader. Run
-  `full-spectrum-review` in place of the challenger.
-- **Compact:** small, with small reach. Review directly.
-- **Standard:** everything else. Use one blind challenger.
-
-When unsure between two sizes, use the larger.
+- **Full,** whenever that rule says so: it's the usual size for a code change. With a lighter
+  size saved, it still covers mistakes that could cost money, access or saved data, or can't
+  be undone. Not sure means full. Run `full-spectrum-review` in place of the challenger.
+- **Compact:** what that rule calls focused or none because one look settles it, such as one
+  price, one label or plain docs. Review directly.
+- **Standard:** anything else, such as a lighter size they chose, or work that isn't code.
+  Use one blind challenger.
 
 ## Discover and challenge
 

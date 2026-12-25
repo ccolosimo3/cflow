@@ -220,7 +220,8 @@ as one price or one label, or when the operator says so. Say which size when the
 starts, and check it again when it's built. The operator can change it, or skip `qa` by name.
 `HOST.local.md` can make focused the usual size. Then a change one look can't settle is still
 full when a mistake could cost money, access or saved data, or can't be undone, and when
-you're not sure.
+you're not sure. `review-pr` sizes other people's pull requests by this rule and setting too,
+unless the setting names them apart.
 
 - **Full,** `full-spectrum-review`: every other code change, and other work where a mistake
   would do lasting harm. One line can be full, such as how amounts are rounded.
@@ -233,7 +234,7 @@ you're not sure.
 
 Apart from that one-agent case, the final review doesn't replace inner or outer review.
 Under a `by-request` outer policy, `qa` still runs, but the final review waits for the
-operator to ask.
+operator to ask. Asking for a `review-pr` is asking.
 
 A review bot's comment is a hint, not a verdict: check it in the code, reply, and close it.
 Fix the problems this change caused, and send fixes back to the same reviewers and `qa`
