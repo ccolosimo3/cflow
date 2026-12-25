@@ -89,8 +89,10 @@ is there, and the settings match the answers. A new chat loads it by itself.
 
 ## Update
 
-1. Find the copy by following a skill link. If it has no `.git` of its own, never run git in
-   it: do **Without git** below, then steps 4 to 9.
+1. If the app loads it as a plugin, update that where they added it, then do steps 5 to 9.
+   Otherwise find the copy, the folder that holds `workflow/`, by following a skill link or, in
+   OpenCode, a path in its `skills.paths` setting. If it has no `.git` of its own, never run git
+   in it: do **Without git** below, then steps 4 to 9.
 2. Before fetching, look for tracked files changed by hand, or commits of theirs, shown by
    `git log HEAD --not --remotes --tags`. If there are any, stop and tell them. Other files
    are fine.
@@ -116,10 +118,14 @@ is there, and the settings match the answers. A new chat loads it by itself.
    `AGENTS.md`, the open project's rule files, and the rules in their private plans folder, if
    they have one. List only what contradicts the new version or was replaced by it, such as a
    full review only on request, questions saved up, the repository's own way as the only
-   standard, or work that ends at code review. You can't tell an old rule from a deliberate
-   one, so ask. Recommend keeping what looks chosen: a stricter approval, a model, a lighter
-   review. Where a private file uses an old skill name from step 5, offer the new one. If the
-   project shares a file through Git, report the clash and never edit it.
+   standard, or work that ends at code review. You can't tell an old rule from a deliberate one,
+   so ask. **Recommend removing** a rule that only repeats how v2 worked, such as those four,
+   unless they gave a reason: kept, it switches off what this version adds. Recommend keeping
+   what looks chosen: one with a reason, a stricter approval, a model. If keeping one gives
+   something up, say what in a line. Saved settings, `by-request` included, aren't on this list.
+   Where a private file uses an old skill name from step 5,
+   offer the new one. If the project shares a file through Git, report the clash and never edit
+   it.
 9. **An open chat** keeps the old rules until it reads `references/KERNEL.md` and the
    `SKILL.md` it's using again, in full, from disk, under its new name if it has one. Then it
    says that these replace the ones it read before, and carries on; a running project lead does

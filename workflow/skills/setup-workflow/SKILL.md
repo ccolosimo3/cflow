@@ -18,7 +18,9 @@ Find this skill's real folder first if you came through a link. Then read
 `../../docs/SETUP.md` before you touch their computer; it has the steps for each app. If
 you can't run commands on their computer, or it's a new setup in any other app, say: "I
 can't set this up from here. On your computer, open the Claude app's Code tab, the Codex app
-or OpenCode, and send me the same message there."
+or OpenCode, and send me the same message there." With nobody there to read that, as in a cloud
+run, leave setup alone. For the task itself, read `../../references/KERNEL.md` and the skill it
+needs, and follow them.
 
 ## First time
 
@@ -32,11 +34,13 @@ Start with:
 > With this on, I plan your work, do it, and have a second AI check it before you see it.
 >
 > **Shall I use the recommended setup?** That's this app with its usual settings, plus an
-> extra check when a mistake would matter.
+> extra check when a mistake would matter. Your code also gets a full final review by eight
+> fresh AI helpers. If you'd like a lighter one, say so.
 >
 > Yes, use it (recommended) · Let me choose
 
-**Yes** is the OK to install and save. **Let me choose** leads to these three:
+**Yes** is the OK to install and save. If they want the lighter review, save it as
+`../../docs/SETUP.md` says. **Let me choose** leads to these three:
 
 | Ask | Answers | Saves |
 |---|---|---|
@@ -75,8 +79,9 @@ Get the newest version and keep their settings. Say in up to three plain bullets
 changed for them, or that nothing did. Ask nothing unless something blocks it.
 
 **Coming from v2,** do two more things:
-- One bullet always says that finished work, and pull requests they review for others, now get
-  longer checks that use more of their plan, and how to lighten them.
+- One bullet always says that finished code, and pull requests they review for others, now get
+  QA and a full review by eight fresh helpers before they see the result, and how to pick a
+  lighter one.
 - Look for old rules of theirs that clash with the new version (step 8). Show a short list:
   **their rule**, **what happens now**, and **keep** or **remove** with your pick. Ask once for
   the whole list, after the update itself. Don't touch their rules before a yes. After it,

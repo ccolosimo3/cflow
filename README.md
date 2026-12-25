@@ -36,7 +36,7 @@ flowchart TD
 2. **Build it,** with tests.
 3. **Code review** by a fresh agent. When there's real risk, a second one reviews it too.
 4. **QA.** A fresh agent uses the finished version the way people will: a short look for a small fix, a thorough one for a risky change. If your agent can't run your project, it says so and asks whether to go on.
-5. **Final review.** One last look at the whole change: does it do what was asked, and is it built the right way? For a code change it's usually **full:** seven agents each look for one kind of problem, and an eighth checks what they found. It's **focused** when one look settles it, such as one price or one label. Your agent tells you the size first, because a full one is slower and uses more of your subscription. To spend less, say "use the lighter final review"; bigger changes to money, access or saved data still get the full one.
+5. **Final review.** One last look at the whole change: does it do what was asked, and is it built the right way? For a code change it's usually **full:** seven agents each look for one kind of problem, and an eighth checks what they found. It's **focused** when one look settles it, such as one price or one label. Your agent tells you the size first. Want it lighter? Say "use the lighter final review"; bigger changes to money, access or saved data still get the full one.
 6. **Draft PR.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
 7. **Human review.** Your agent asks you who should review it. Once it's merged, your agent clears away what the work left on your computer.
 
@@ -58,13 +58,13 @@ Ask in your own words, or name a skill. If you've already built something, ask y
 | `qa` | Uses the product the way people do and reports what's wrong. Works on one change or a whole area |
 | `final-review` | The final review of your own finished work. Picks the size, does the focused one itself, and hands a full one to `full-spectrum-review` |
 | `full-spectrum-review` | The full review, whenever you want it |
-| `review-pr` | Reviews someone else's pull request: give it the link. A code change gets the full review, unless one look settles it. It posts nothing without your OK |
+| `review-pr` | Reviews someone else's pull request: give it the link. It reads the change, uses it, tries to disprove every finding, and suggests only what's worth raising. It posts nothing without your OK |
 
 There are smaller helpers too, such as `how` and `why` for understanding code and `show-me` for pictures.
 
 ## What's new in v3
 
-Better research, QA by a fresh agent, and a full final review for most code changes. That uses more of your subscription. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
+Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, and reviews of other people's pull requests that prove what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
 
 ## Your plans and project facts
 

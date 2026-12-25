@@ -17,8 +17,8 @@ plan -> explore or spike, when needed -> spec -> spec review
 - **Inner review** is the code or spec review that nearly all work gets, always by a fresh
   agent.
 - **Outer review** is a second reviewer: `broad`, `selective` (default) or `by-request`.
-- **Someone else's pull request** goes to `review-pr`. A code change gets the full review,
-  unless one look settles it.
+- **Someone else's pull request** goes to `review-pr`. A code change gets the full review and
+  `qa`, unless one look settles it, and it tries to disprove a finding before suggesting it.
 
 The [front page](../README.md) explains each step, and `references/WORKFLOW.md` owns the
 details.

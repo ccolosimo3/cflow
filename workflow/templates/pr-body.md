@@ -29,10 +29,16 @@ they carry information a reviewer needs; omit empty headings.
 ## Screenshots
 <optional visual proof; layout and upload in "Visual proof" below>
 
+## QA
+A fresh agent used this at `<commit>` on <devices or browsers>, with test data.
+- **Tried:** <what a person would do, and what happened>
+- **Found:** <problems, and whether each was fixed or left>
+- **Not tried:** <what still needs a look>
+
 ## Verification
 <affected local gate summary using only checks that actually passed>
 - <focused behavior proof> — <result>
-- <blocked, manual, visual, or operator check> — <status, when relevant>
+- <blocked or operator check> — <status, when relevant>
 
 ## Docs impact
 - <optional tracked owner path> — <what changed>
@@ -49,6 +55,11 @@ they carry information a reviewer needs; omit empty headings.
 
 **Title:** say what the change does, in plain words a teammate gets at a glance; leave
 symptoms and numbers for the summary.
+
+**QA** is what `qa` reported, and Verification keeps the automated checks. Leave QA out for
+docs, and for changes there's no way to try. If it should have run and didn't, keep the
+section and say why. If a person did it, say so. A security or privacy problem that's already
+live goes to the operator, not in here.
 
 Report only observed results that apply
 to the candidate. Evidence from an earlier revision may be reused when no change

@@ -6,7 +6,8 @@ as a worker". Nobody needs it: with one app, a fresh agent of that app does ever
 Each maker has a command, and that's how a lead starts an agent from another company's
 model, such as an outer reviewer: `codex` for ChatGPT, `agy` (Google's Antigravity) for
 Gemini, and `claude` for Claude, when the lead is in Codex or OpenCode. Antigravity reviews
-or builds. It never leads: the project lead stays in Claude Code, Codex or OpenCode.
+or builds. It never leads: the project lead stays in Claude Code, Codex or OpenCode. The full
+review's script calls Gemini `neon`, after its model, as in `neon:<model>:<effort>`.
 
 ## Add one
 

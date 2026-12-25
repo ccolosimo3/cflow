@@ -36,6 +36,7 @@ headings:
   and behavioral acceptance including meaningful failures;
 - verification under `TESTING.md`: reuse, first falsifier at the real operation,
   exact selected checks, and remaining operator/platform proof and owner;
+- what `qa` should try: what a person would do with it, and how it could let them down;
 - approval-gated actions, documentation impact, review/implementation state,
   and a tracker-ready summary only when applicable.
 
