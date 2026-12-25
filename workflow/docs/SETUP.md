@@ -119,13 +119,13 @@ is there, and the settings match the answers. A new chat loads it by itself.
    they have one. List only what contradicts the new version or was replaced by it, such as a
    full review only on request, questions saved up, the repository's own way as the only
    standard, or work that ends at code review. You can't tell an old rule from a deliberate one,
-   so ask. **Recommend removing** a rule that only repeats how v2 worked, such as those four,
-   unless they gave a reason: kept, it switches off what this version adds. Recommend keeping
-   what looks chosen: one with a reason, a stricter approval, a model. If keeping one gives
-   something up, say what in a line. Saved settings, `by-request` included, aren't on this list.
-   Where a private file uses an old skill name from step 5,
-   offer the new one. If the project shares a file through Git, report the clash and never edit
-   it.
+   so ask. **Recommend removing** a rule that only repeats how v2 worked or turns off what this
+   version does by default, such as those four, and say in a line what they'd get back. A direct
+   order such as "never" or "only when I ask" isn't a reason: **recommend keeping** a rule only
+   when they wrote why, or when it's plainly their own choice, such as asking before every
+   commit or a model, and say in a line what keeping it gives up. Saved settings, `by-request`
+   included, aren't on this list. Where a private file uses an old skill name from step 5, offer
+   the new one. If the project shares a file through Git, report the clash and never edit it.
 9. **An open chat** keeps the old rules until it reads `references/KERNEL.md` and the
    `SKILL.md` it's using again, in full, from disk, under its new name if it has one. Then it
    says that these replace the ones it read before, and carries on; a running project lead does
