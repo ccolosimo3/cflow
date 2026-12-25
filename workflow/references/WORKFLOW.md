@@ -213,18 +213,19 @@ if its admission conditions hold. It cannot replace a selected full source gate
 or an explicit full-review request. Use the existing gate's reviewer routing and
 same-reviewer correction rules; this mode does not add another review round.
 
-Finish own work with `qa`, then one final review of the whole. In `qa`, a fresh agent
-that didn't build it uses the finished version; the builder trying it doesn't count.
-**Full is the usual size for a code change.** Go focused only when one look settles it, such
-as one price or one label, or when the operator says so. Say which size when the item
-starts, and check it again when it's built. The operator can change it, or skip `qa` by name.
-`HOST.local.md` can make focused the usual size. Then a change one look can't settle is still
-full when a mistake could cost money, access or saved data, or can't be undone, and when
-you're not sure. `review-pr` sizes other people's pull requests by this rule and setting too,
-unless the setting names them apart.
+Finish own work with `qa`, then one final review of the whole. In `qa`, a fresh agent uses
+the finished version; the builder trying it doesn't count.
+**Full is the usual size for a code change.** Go focused only when one look settles it, or
+when the operator says so. One look settles it only when the change is tiny and nothing
+behaves differently: one price, one label, a typo. It never settles new behavior, however few
+lines it takes. Say the size when the item starts, and check it again when it's built. The
+operator can change it, or skip `qa` by name. `HOST.local.md` can make focused the usual size.
+Then a change one look can't settle is still full when a mistake could cost money, access or
+saved data, or can't be undone, and when you're not sure. `review-pr` sizes other people's
+pull requests by this rule and setting, unless the setting names them apart.
 
 - **Full,** `full-spectrum-review`: every other code change, and other work where a mistake
-  would do lasting harm. One line can be full, such as how amounts are rounded.
+  would do lasting harm.
 - **Focused,** `review-delivery`: changes one look settles, and work that isn't code, such as
   a deck or a document for customers. For something as small as one price, one fresh agent
   does the code review, `qa` and this together.
