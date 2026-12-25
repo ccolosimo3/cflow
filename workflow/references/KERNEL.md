@@ -37,10 +37,11 @@ way its reader will. In a code project, `WORKFLOW.md` decides which of these run
 
 ## Authority
 
-Read-only inspection, public research, and ordinary in-scope development are
-allowed. Never put the project's code, names or data into a search. Follow documented
-routes to install pinned dependencies without changing manifests or lockfiles, regenerate
-artifacts, and run local apps and tests.
+Read-only inspection, public research, and ordinary in-scope development are allowed.
+Never put secrets, customer data or the project's private code into a web search; a
+library's own error message is fine. Follow documented routes to install pinned
+dependencies without changing manifests or lockfiles, regenerate artifacts, and run
+local apps and tests.
 Internal mechanism choices within authorized behavior need no direction approval.
 
 Ordinary development includes repository-designated vendor sandbox/test/dev-tenant
@@ -97,9 +98,12 @@ the gated action or material decision waits.
 Never commit secrets, credentials, private operator adapters, personal paths, or
 other untracked local configuration.
 
-Keep the fix for a security or privacy problem quiet until it's live: file or link no
-issue, and use no telling words in a branch, commit, title or pull request. Name it by
-what it touches, and tell the operator directly.
+In a public repository or tracker, keep the fix for a security or privacy problem quiet
+until it's live: file or link no issue, and use no telling words in a branch, commit,
+title or pull request. Name it by what it touches. In a private one, treat it like any
+other fix and say plainly what it fixes. Ask the host which it is, for example with
+`gh repo view --json visibility`; if you can't tell, treat it as public. Either way,
+tell the operator right away if outsiders could use it now.
 
 ## Minimum-sufficient quality
 
