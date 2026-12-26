@@ -38,8 +38,6 @@ way its reader will. In a code project, `WORKFLOW.md` decides which of these run
 ## Authority
 
 Read-only inspection, public research, and ordinary in-scope development are allowed.
-Keep secrets, customer data, private code and the project's names and internal data out
-of web searches. A library's own error message is fine once you remove anything private.
 Follow documented routes to install pinned dependencies without changing manifests or
 lockfiles, regenerate artifacts, and run local apps and tests.
 Internal mechanism choices within authorized behavior need no direction approval.
@@ -97,14 +95,6 @@ the gated action or material decision waits.
 
 Never commit secrets, credentials, private operator adapters, personal paths, or
 other untracked local configuration.
-
-In a public repository or tracker, keep the fix for a security or privacy problem quiet
-until it's live: file or link no issue, and use no telling words in a branch, commit,
-title or pull request. Name it by what it touches. In a private one, treat it like any
-other fix and say plainly what it fixes. Check who can see each repository, tracker or
-pull request before writing there, using what you already know or an allowed read-only
-check with no new sign-in. If you can't tell, treat it as public. Either way, tell the
-operator right away if outsiders could use it now.
 
 ## Minimum-sufficient quality
 
