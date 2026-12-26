@@ -88,14 +88,6 @@ Ask about unsettled observable behavior, Task/risk boundaries, authority, spend,
 safety, or difficult-to-reverse state. Neither reversibility nor a spec's own
 reasoning grants gated authority; operator-approved conditions plus evidence can.
 
-When workflow guidance causes a question, pause, or unfinished requested work,
-link the exact instruction and quote the relevant clause; distinguish an explicit
-requirement from your interpretation. Continue independent authorized work while
-the gated action or material decision waits.
-
-Never commit secrets, credentials, private operator adapters, personal paths, or
-other untracked local configuration.
-
 ## Minimum-sufficient quality
 
 - Choose the simplest complete shape that follows the documented standard way and the
