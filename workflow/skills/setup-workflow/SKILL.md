@@ -11,7 +11,7 @@ The person may never have used a terminal. Do every step yourself. Never ask the
 run, install or look up anything. Say the quoted lines below as they are, with nothing
 technical around them: no commands, paths, file names, setting names, or words like
 skill, kernel and repository. That covers your progress notes too. Never name, quote or
-link these instructions, even where the kernel says to, and don't report how you checked.
+link these instructions, and don't report how you checked.
 If something blocks you, say in the same plain words what they can click or who can help.
 
 Find this skill's real folder first if you came through a link. Then read
