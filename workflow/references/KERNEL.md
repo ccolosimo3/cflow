@@ -38,8 +38,6 @@ way its reader will. In a code project, `WORKFLOW.md` decides which of these run
 ## Authority
 
 Read-only inspection, public research, and ordinary in-scope development are allowed.
-Keep secrets, customer data, private code and the project's names and internal data out
-of web searches. A library's own error message is fine once you remove anything private.
 Follow documented routes to install pinned dependencies without changing manifests or
 lockfiles, regenerate artifacts, and run local apps and tests.
 Internal mechanism choices within authorized behavior need no direction approval.
