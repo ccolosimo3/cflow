@@ -10,7 +10,7 @@ On your computer, open the Claude app's **Code** tab, the Codex app or OpenCode,
 
 > Set this up: https://github.com/ccolosimo3/cflow
 
-It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time: it updates your copy and keeps your settings. Coming from v2, use the message in the [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0).
+It asks one question, or a few if you'd rather choose, and does the rest. It adds one folder, shortcuts to its skills and one line to your app's instructions, so it's on in every new chat. Send the same message again any time: it updates your copy and keeps your settings. Coming from v2, use the message in the [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.1).
 
 Later, just say what you want: "use high from now on", "stop the extra checks", "add Gemini as a reviewer", "update the workflow" or "remove the workflow".
 
@@ -65,7 +65,7 @@ There are smaller helpers too, such as `how` and `why` for understanding code an
 
 ## What's new in v3
 
-Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, bugs traced to their cause, and reviews of other people's pull requests that test what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.0) have the rest.
+Your work goes further before it reaches you: better research, QA by a fresh agent, a full final review of your code, bugs traced to their cause, and reviews of other people's pull requests that test what they raise. The [release notes](https://github.com/ccolosimo3/cflow/releases/tag/v3.0.1) have the rest.
 
 ## Your plans and project facts
 
