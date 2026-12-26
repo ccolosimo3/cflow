@@ -1,6 +1,6 @@
 {
   "name": "agent-workflow-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Take a change from an idea to a pull request a person can review: planning, independent review, hands-on QA and a final review.",
   "author": {
     "name": "Chris Colosimo"
