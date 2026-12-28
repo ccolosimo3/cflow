@@ -106,9 +106,12 @@ CLI only when those aren't available. In Claude, that means Claude's own subagen
 desktop app: fresh, with the model and effort chosen, resumed by message. Start another
 host's agent with its command, as `HOST.local.md` records.
 
-When distinct corrections repeatedly add the same state, coordination, or
-caller workaround, examine their shared assumption, and look up the standard way, before
-adding another layer.
+When distinct fixes keep adding state, coordination or caller workarounds,
+check their shared assumption and look up the standard way before adding another layer.
+If reviews still find new ways for timing or event order to break the same promise
+despite those fixes, keep working unless redirected and tell the operator once per
+approach in one short message what recurs, whether the approach could be the cause
+and whether you recommend continuing or a short Explore with a prototype.
 Distinguish a design problem from an unsupported obligation, a faulty proof,
 an environment/tooling limitation, or separate legitimate edge cases. Reconsider
 only the implicated boundary; preserve the candidate and causally valid evidence.
