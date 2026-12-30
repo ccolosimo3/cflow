@@ -280,7 +280,9 @@ Snags, only if receipts are on: ask the worker what got in its way, even briefly
 
 Use these as semantic contents, not mandatory headings or a new artifact.
 On dispatch, link readable source artifacts and pass only missing facts and the
-receiving skill's phase-specific inputs. The receiver validates them independently;
+receiving skill's phase-specific inputs. Make each helper its own scratch
+folder, named for its task plus random letters (`mktemp -d`), and put its path in the brief.
+The receiver validates its inputs independently;
 narrative status and prior verdicts are not proof. Within one task, retain these
 facts in the existing context or work item rather than manufacturing a handoff.
 
