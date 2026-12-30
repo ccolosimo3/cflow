@@ -118,7 +118,7 @@ The operator's stated or saved preferences override this section.
   now; after, what this changes; what it looks like, with a picture of anything visual;
   what was tested on this exact version and how: automated checks, QA, reviews; what
   wasn't; what else it could affect and how likely; your recommendation and what happens next. End with
-  the one question. Show the exact text of anything that will go out in their name.
+  the one question. Show the exact text of anything you ask them to approve.
   Never forward a worker's report.
 - **Agree on new behavior or wider scope before it is built.** If a fix keeps
   growing, stop and ask.

@@ -41,10 +41,10 @@ minimum necessary route through required preparation, formal spec and its
 declared reviews when the route requires them, implementation, implementation
 review, and the graph's `qa` and final review. It does not select another work
 item, manufacture explore or spike without a positive trigger, authorize a gated
-action or external publication, expand scope, or transfer a product-direction
-choice to the agent. Broad completion language selects this route only when
-current context identifies one work item and completion responsibility;
-otherwise resolve the context before chaining phases.
+action or external publication beyond `KERNEL.md`'s pull request rule, expand scope,
+or transfer a product-direction choice to the agent. Broad completion language selects
+this route only when current context identifies one work item and completion
+responsibility; otherwise resolve the context before chaining phases.
 
 Selecting formal spec or implementation includes its required inner review as
 that phase's completion gate; selecting implementation also includes the `qa` and
@@ -280,7 +280,9 @@ Snags, only if receipts are on: ask the worker what got in its way, even briefly
 
 Use these as semantic contents, not mandatory headings or a new artifact.
 On dispatch, link readable source artifacts and pass only missing facts and the
-receiving skill's phase-specific inputs. The receiver validates them independently;
+receiving skill's phase-specific inputs. Make each helper its own scratch
+folder, named for its task plus random letters (`mktemp -d`), and put its path in the brief.
+The receiver validates its inputs independently;
 narrative status and prior verdicts are not proof. Within one task, retain these
 facts in the existing context or work item rather than manufacturing a handoff.
 
