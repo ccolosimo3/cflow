@@ -110,11 +110,10 @@ otherwise provide the files and captions locally for the operator to attach.
 The [CLI manual](https://cli.github.com/manual/gh_pr_edit) documents attachment
 support. When it is available:
 
-1. Use current-session approval covering publication of the selected body and
-   images to the named PR. If that scope isn't already approved, show the final
-   body and the selected captures, and ask once. That approval covers the
-   temporary Markdown upload body and the final table edit; swapping in the
-   uploaded URLs is mechanical.
+1. `KERNEL.md`'s pull request rule covers the body and its images on the
+   operator's own draft, the temporary upload body included. On one that's already
+   ready, ask first. Upload only captures and recordings of the agreed change, and
+   check each whole file for anything private first.
 2. Upload from the image folder with `gh pr edit <n> -R <owner>/<repo>
    --body-file <upload-body> --attach ./01-state-platform.jpg --attach
    ./02-state-platform.jpg …`, repeating `--attach` for each file. In the upload

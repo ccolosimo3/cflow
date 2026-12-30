@@ -41,10 +41,10 @@ minimum necessary route through required preparation, formal spec and its
 declared reviews when the route requires them, implementation, implementation
 review, and the graph's `qa` and final review. It does not select another work
 item, manufacture explore or spike without a positive trigger, authorize a gated
-action or external publication, expand scope, or transfer a product-direction
-choice to the agent. Broad completion language selects this route only when
-current context identifies one work item and completion responsibility;
-otherwise resolve the context before chaining phases.
+action or external publication beyond `KERNEL.md`'s pull request rule, expand scope,
+or transfer a product-direction choice to the agent. Broad completion language selects
+this route only when current context identifies one work item and completion
+responsibility; otherwise resolve the context before chaining phases.
 
 Selecting formal spec or implementation includes its required inner review as
 that phase's completion gate; selecting implementation also includes the `qa` and

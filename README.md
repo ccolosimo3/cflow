@@ -37,7 +37,7 @@ flowchart TD
 3. **Code review** by a fresh agent. When there's real risk, a second one reviews it too.
 4. **QA.** A fresh agent uses the finished version the way people will: a short look for a small fix, a thorough one for a risky change. If your agent can't run your project, it says so and asks whether to go on.
 5. **Final review.** One last look at the whole change: does it do what was asked, and is it built the right way? For a code change it's usually **full:** seven agents each look for one kind of problem, and an eighth checks what they found. It's **focused** when one look settles it, such as one price or one label. Your agent tells you the size first. Want it lighter? Say "use the lighter final review"; bigger changes to money, access or saved data still get the full one.
-6. **Draft PR.** Your agent opens it once you say yes, answers any review bots and gets the checks green.
+6. **Draft PR.** For work you've agreed to, your agent opens it, answers any review bots and gets the checks green. Anything else it finishes stays on your computer until you've agreed to it.
 7. **Human review.** Your agent asks you who should review it. Once it's merged, your agent clears away what the work left on your computer.
 
 What a check finds gets fixed and checked again. For something tiny, one fresh agent does steps 3 to 5 together. Plain docs, and changes nobody would notice even if they went wrong, skip QA and the final review. Documents for customers don't, and steps people follow for access, money or data are checked like code. You can change the size of a review, or skip a step, by saying so.

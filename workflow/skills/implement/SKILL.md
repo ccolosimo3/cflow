@@ -137,7 +137,7 @@ When `KERNEL.md`'s receipt trigger applies, including to a terminal partial,
 blocked, or abandoned implementation, read `../../references/RECEIPTS.md` and
 append its one line from what you already know.
 
-Do not include findings or an internal ledger. When the item is finished here, offer a
-draft pull request, or say there's no remote to open one on. After a yes, compose its body
-from `../../templates/pr-body.md`; pushing, opening/editing the PR, tracker mutation, or any
-other external action still requires `KERNEL.md` approval.
+Do not include findings or an internal ledger. When the item is finished here, open its
+draft pull request, or push to the one that's open, as `KERNEL.md` allows; otherwise offer
+it, or say there's no remote. Compose its body from `../../templates/pr-body.md`. A delegated
+worker leaves this to its lead.

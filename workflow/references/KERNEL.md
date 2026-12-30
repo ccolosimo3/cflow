@@ -56,8 +56,8 @@ designations never override these protections.
 
 Outside those bounds, get current-session operator approval before destructive
 operations; dependency/lockfile/toolchain changes; handling real-data dumps or
-uncertain data; pushes, publication, messages and the tracker (except the one issue
-`project-lead` files for an approved change), deployments or
+uncertain data; pushes, publication, messages and the tracker (except as **Pull requests**
+says, and the one issue `project-lead` files for an approved change), deployments or
 infrastructure mutations; other authenticated provider traffic, automated
 live-source collection, and metered calls.
 Once work has merged, removing what it left on this machine needs no approval, unless
@@ -66,6 +66,14 @@ Preserve unrelated environments and unowned changes. History rewrite, force
 operations, and safeguard bypasses require explicit approval; never bypass a
 failed hook or policy check. State the exact target, scope, side effects, and
 applicable spend bound before asking.
+
+**Pull requests.** Open a draft without asking for finished work the operator has
+discussed and agreed to, in words you can quote; anything else stays local until they
+have. Once their pull request is open, its upkeep never needs asking: pushing corrections
+that passed their checks to its branch, answering and closing its review bots' notes, and,
+while it's a draft, its text and pictures. Merging, marking ready, asking a person to
+review, force pushes, and any shared branch or somebody else's branch or pull request need
+a yes each time.
 
 Selecting a configured host/profile through operator intent or a selected phase's
 declared routing authorizes that bounded substep: work item, profile, invocation
